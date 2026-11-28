@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stylez Cuts Barber Lounge | Sample website by PRXY Designs</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Sample website made by PRXY Designs for Stylez Cuts Barber Lounge: barber cuts, locs and braids in Minneapolis. Not the official site.">
+<meta name="description" content="Sample website made by PRXY Designs for Stylez Cuts Barber Lounge: barber cuts, locs and braids in Crystal, MN, near Minneapolis. Not the official site.">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/img/locs-retwist-style.webp" as="image" type="image/webp">
@@ -193,6 +193,22 @@ section{padding:88px 0}
 .faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
 .faq .a{padding:0 0 22px;color:var(--ink-2);max-width:44rem}
 
+/* Team */
+.team-sec{padding-top:24px}
+.team{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line-2)}
+.tm{display:grid;grid-template-columns:112px 1fr;gap:16px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.tm-ph{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:999px 999px 14px 14px;background:var(--surface)}
+.tm-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.tm-mono{display:grid;place-items:center;border:1px solid rgba(214,168,90,.45);background:radial-gradient(120% 90% at 50% 0%,#2a231b,var(--surface) 70%)}
+.tm-mono span{font:italic 500 34px/1 var(--serif);color:var(--gold);letter-spacing:-.01em}
+.tm-mono-any{color:var(--gold)}
+.tm-mono-any svg{width:40%;height:40%}
+.tm-b{display:grid;gap:8px;align-content:start;min-width:0}
+.tm h3{font:500 22px/1.15 var(--serif);letter-spacing:-.01em;overflow-wrap:anywhere}
+.tm-note{color:var(--ink-2);font-size:14px;line-height:1.45}
+.tm .btn{justify-self:start;min-height:48px;margin-top:4px;padding:8px 18px;font-size:14.5px;line-height:1.25;text-align:center}
+.team-sec .fine{margin-top:20px}
+
 /* Visit */
 .visit-card{border:1px solid var(--line-2);border-radius:28px;padding:28px;background:linear-gradient(180deg,var(--surface),var(--bg-2))}
 .addr{font:400 clamp(22px,5.4vw,32px)/1.2 var(--sans);letter-spacing:-.01em;font-style:normal;margin-top:18px;color:var(--ink-2)}
@@ -250,6 +266,11 @@ html body .pc-panel{bottom:calc(148px + env(safe-area-inset-bottom,0px));max-hei
 .ava svg{width:78%;height:78%}
 .ava-any{place-items:center;border:0;background:var(--gold);color:var(--gold-ink)}
 .ava-any svg{width:22px;height:22px}
+.ava img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.ava:has(img){border:1px solid var(--line-2)}
+.ava-mono{place-items:center;border:1px solid rgba(214,168,90,.5);background:var(--surface);color:var(--gold);font:italic 500 15px/1 var(--serif)}
+.bk-bnote{padding:13px 15px;border-radius:12px;border-left:3px solid var(--gold);background:var(--surface);color:var(--ink-2);font-size:14.5px;line-height:1.45}
+.bk-bnote b{color:var(--ink)}
 
 /* Booking flow (sample): nothing is sent or stored */
 html:has(.bk[open]){overflow:hidden}
@@ -380,6 +401,11 @@ html:has(.bk[open]){overflow:hidden}
   .bk-foot .btn:not(.bk-back){flex:0 1 auto;margin-left:auto;min-width:230px}
   .bk-barbers{grid-template-columns:repeat(4,minmax(0,1fr))}
   .remind .two{grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+  .team{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;border-top:0}
+  .tm{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding:0;border:0}
+  .tm-b{height:100%;grid-template-rows:auto 1fr auto}
+  .tm-note{align-self:start}
+  .tm .btn{align-self:end;grid-row:3}
   :root{--gut:40px}
   .bar{display:none}
   body{padding-bottom:0}
@@ -435,7 +461,6 @@ html:has(.bk[open]){overflow:hidden}
   <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
-  <symbol id="i-person" viewBox="0 0 64 64" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></symbol>
   <symbol id="i-people" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.4c1.6.9 2.7 2.9 3 5.6"/></symbol>
 </svg>
 
@@ -446,6 +471,7 @@ html:has(.bk[open]){overflow:hidden}
     <a class="mark" href="#top" aria-label="Stylez Cuts Barber Lounge, back to top"><b>Stylez Cuts</b><small>Barber Lounge</small></a>
     <nav aria-label="Main"><ul>
       <li><a href="#work">Work</a></li>
+      <li><a href="#barbers">Barbers</a></li>
       <li><a href="#menu">Menu</a></li>
       <li><a href="#reputation">Hours</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -460,7 +486,7 @@ html:has(.bk[open]){overflow:hidden}
     <div class="wrap hero-grid">
       <div class="h-top">
         <h1 id="hero-title" class="rise d1"><span>Stylez</span><span>Cuts</span><em>Barber Lounge</em></h1>
-        <p class="lead rise d3">Barber cuts, locs and braids in Minneapolis.</p>
+        <p class="lead rise d3">Barber cuts, locs and braids in Crystal, MN.</p>
       </div>
       <div class="h-bot">
         <p class="rise d3 more">Line-ups and beard trims, starter locs and re-twists, knotless, boho and kids braids. Book online any time, or call the shop.</p>
@@ -501,6 +527,44 @@ html:has(.bk[open]){overflow:hidden}
         <figure class="shot rv"><div class="ph"><img src="assets/img/locs-retwist-style.webp" srcset="assets/img/locs-retwist-style-560.webp 560w, assets/img/locs-retwist-style.webp 916w" sizes="(min-width:760px) 33vw, 78vw" width="916" height="860" alt="Locs re-twist with style, finished in a high updo" loading="lazy" style="object-position:50% 20%"></div><figcaption><b>Re-twist with style</b><span>$150</span></figcaption></figure>
       </div>
       <p class="reel-hint">Swipe to see more</p>
+    </div>
+  </section>
+
+  <section id="barbers" class="team-sec" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <h2 id="team-title">Meet the <em>barbers.</em></h2>
+        </div>
+        <p class="lead">Seven barbers, one lounge. Pick the one you like, or take the first open chair.</p>
+      </div>
+      <ul class="team">
+        <li class="tm" data-barber="Chuck Tha Barber"><div class="tm-ph"><img src="assets/img/barber-chuck.webp" width="697" height="891" alt="Chuck Tha Barber cutting a young client's hair at the shop" loading="lazy"></div>
+          <div class="tm-b"><h3>Chuck Tha Barber</h3>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="Chuck Tha Barber">Book with Chuck Tha Barber</a></div></li>
+        <li class="tm" data-barber="Barber T"><div class="tm-ph"><img src="assets/img/barber-barber-t.webp" width="711" height="891" alt="Barber T smiling while cutting a client's hair" loading="lazy"></div>
+          <div class="tm-b"><h3>Barber T</h3><p class="tm-note">Mondays, holidays and after 6 PM: +$15.</p>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="Barber T">Book with Barber T</a></div></li>
+        <li class="tm" data-barber="Ant tha barber"><div class="tm-ph tm-mono" role="img" aria-label="Ant tha barber (no photo yet)"><span aria-hidden="true">Ant</span></div>
+          <div class="tm-b"><h3>Ant tha barber</h3>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="Ant tha barber">Book with Ant tha barber</a></div></li>
+        <li class="tm" data-barber="BigFellaaa Da Barberrr"><div class="tm-ph"><img src="assets/img/barber-bigfellaaa.webp" width="593" height="892" alt="BigFellaaa Da Barberrr lining up a client's beard with a razor" loading="lazy"></div>
+          <div class="tm-b"><h3>BigFellaaa Da Barberrr</h3><p class="tm-note">Please arrive 5-10 minutes early. Referrals are rewarded.</p>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="BigFellaaa Da Barberrr">Book with BigFellaaa Da Barberrr</a></div></li>
+        <li class="tm" data-barber="Cutz by Sal"><div class="tm-ph"><img src="assets/img/barber-sal.webp" width="591" height="892" alt="Cutz by Sal at work at the chair" loading="lazy"></div>
+          <div class="tm-b"><h3>Cutz by Sal</h3><p class="tm-note">Electronic payments +$5. Getting a beard trim or line-up? Book beard and haircut.</p>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="Cutz by Sal">Book with Cutz by Sal</a></div></li>
+        <li class="tm" data-barber="JR tha barber"><div class="tm-ph"><img src="assets/img/barber-jr.webp" width="720" height="629" alt="JR tha barber shaping a client's hairline with a trimmer" loading="lazy"></div>
+          <div class="tm-b"><h3>JR tha barber</h3>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="JR tha barber">Book with JR tha barber</a></div></li>
+        <li class="tm" data-barber="Tre Tha Barber"><div class="tm-ph"><img src="assets/img/barber-tre.webp" width="591" height="892" alt="Tre Tha Barber smiling while cutting a client's hair" loading="lazy"></div>
+          <div class="tm-b"><h3>Tre Tha Barber</h3><p class="tm-note">Sundays at regular shop prices. Mondays by request at a higher price.</p>
+          <a class="btn btn-ghost book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="Tre Tha Barber">Book with Tre Tha Barber</a></div></li>
+        <li class="tm tm-any"><div class="tm-ph tm-mono tm-mono-any" aria-hidden="true"><svg><use href="#i-people"/></svg></div>
+          <div class="tm-b"><h3>First available</h3><p class="tm-note">No preference? Take the first open chair.</p>
+          <a class="btn btn-gold book" href="https://app.squarespacescheduling.com/schedule/26e130f0" target="_blank" rel="noopener" data-barber="First available">Book the first open chair</a></div></li>
+      </ul>
+      <p class="fine">Photos and notes are from the shop's own booking page.</p>
     </div>
   </section>
 
@@ -569,7 +633,7 @@ html:has(.bk[open]){overflow:hidden}
       </div>
       <div>
         <h3 class="sub-h" style="margin-bottom:18px">When we're <em>open</em></h3>
-        <p class="status" id="status">Hours are in Minneapolis time.</p>
+        <p class="status" id="status">Hours are in Central time.</p>
         <ul class="hours" id="hours">
           <li data-d="0"><span>Sunday</span><span>11 AM – 4 PM</span></li>
           <li data-d="1" class="closed"><span>Monday</span><span>Closed</span></li>
@@ -608,9 +672,9 @@ html:has(.bk[open]){overflow:hidden}
     <div class="wrap">
       <div class="visit-card">
         <h2 id="visit-title" class="sub-h">Visit the <em>lounge</em></h2>
-        <address class="addr">233 Willow Bend<br>Minneapolis, MN 55428</address>
+        <address class="addr">233 Willow Bend<br>Crystal, MN 55428</address>
         <div class="cta">
-          <a class="btn btn-gold" href="https://maps.apple.com/?q=233+Willow+Bend+Minneapolis+MN+55428" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
+          <a class="btn btn-gold" href="https://maps.apple.com/?q=233+Willow+Bend+Crystal+MN+55428" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
           <a class="btn btn-ghost" href="tel:+17632925174"><svg aria-hidden="true"><use href="#i-phone"/></svg>(763) 292-5174</a>
         </div>
         <ul class="links">
@@ -635,7 +699,7 @@ html:has(.bk[open]){overflow:hidden}
 <footer>
   <div class="wrap">
     <div class="row">
-      <div><b style="color:var(--ink);font:600 18px var(--serif)">Stylez Cuts Barber Lounge</b><br>233 Willow Bend, Minneapolis, MN 55428 · <a href="tel:+17632925174">(763) 292-5174</a></div>
+      <div><b style="color:var(--ink);font:600 18px var(--serif)">Stylez Cuts Barber Lounge</b><br>233 Willow Bend, Crystal, MN 55428 · <a href="tel:+17632925174">(763) 292-5174</a></div>
       <div>Sun 11–4 · Mon closed · Tue–Fri 9–7 · Sat 8–6</div>
     </div>
     <p class="sample" role="note"><b>Sample website</b> made by PRXY Designs for Stylez Cuts Barber Lounge. Not the official site. Photos are the shop's own, from its booking page. Fonts: Bodoni Moda and Inter Tight (SIL Open Font License).</p>
@@ -672,13 +736,10 @@ html:has(.bk[open]){overflow:hidden}
     <div class="bk-step" data-step="2" role="group" aria-labelledby="bk-h2" hidden>
       <p class="bk-kicker">Step 2 of 4</p>
       <h3 class="bk-h" id="bk-h2" tabindex="-1">Pick your barber</h3>
-      <div class="bk-barbers" role="radiogroup" aria-labelledby="bk-h2">
+      <div class="bk-barbers" id="bk-barbers" role="radiogroup" aria-labelledby="bk-h2">
         <label class="bk-card"><input type="radio" name="bk-barber" value="First available" checked><span class="ava ava-any"><svg aria-hidden="true"><use href="#i-people"/></svg></span><span><b>First available</b><small>The first open chair</small></span></label>
-        <label class="bk-card"><input type="radio" name="bk-barber" value="Barber 1"><span class="ava"><svg aria-hidden="true"><use href="#i-person"/></svg></span><span><b>Barber 1</b><small>Owner adds name</small></span><span class="ph-tag">Placeholder</span></label>
-        <label class="bk-card"><input type="radio" name="bk-barber" value="Barber 2"><span class="ava"><svg aria-hidden="true"><use href="#i-person"/></svg></span><span><b>Barber 2</b><small>Owner adds name</small></span><span class="ph-tag">Placeholder</span></label>
-        <label class="bk-card"><input type="radio" name="bk-barber" value="Barber 3"><span class="ava"><svg aria-hidden="true"><use href="#i-person"/></svg></span><span><b>Barber 3</b><small>Owner adds name</small></span><span class="ph-tag">Placeholder</span></label>
       </div>
-      <p class="bk-sample">Placeholder slots. The shop adds each barber's real name and photo.</p>
+      <p class="bk-bnote" data-bnote hidden></p>
     </div>
 
     <div class="bk-step" data-step="3" role="group" aria-labelledby="bk-h3" hidden>
@@ -690,6 +751,7 @@ html:has(.bk[open]){overflow:hidden}
       <div class="bk-times" id="bk-times" role="radiogroup" aria-labelledby="bk-times-l" aria-describedby="bk-e3"></div>
       <p class="bk-none" id="bk-none" hidden></p>
       <p class="bk-err" id="bk-e3" hidden>Pick a day and a time.</p>
+      <p class="bk-bnote" data-bnote hidden></p>
       <p class="bk-sample">Sample times, inside the shop's real hours. The real site shows live open times.</p>
     </div>
 
@@ -711,6 +773,7 @@ html:has(.bk[open]){overflow:hidden}
         <label class="bk-check"><input type="checkbox" id="bk-sms" checked>Text me a confirmation and reminders</label>
         <label class="bk-check"><input type="checkbox" id="bk-em" checked>Email me a confirmation and reminders</label>
       </div>
+      <p class="bk-bnote" data-bnote hidden></p>
       <p class="bk-note"><b>No payment now. You pay at the shop.</b></p>
       <p class="bk-consent">By booking you agree to get appointment texts. Msg &amp; data rates may apply. Reply STOP to opt out.</p>
     </div>
@@ -758,7 +821,7 @@ html:has(.bk[open]){overflow:hidden}
                 <dt>Service</dt><dd data-p="msvc"></dd>
                 <dt>Barber</dt><dd data-p="mbarber"></dd>
                 <dt>When</dt><dd data-p="mwhen"></dd>
-                <dt>Where</dt><dd>233 Willow Bend, Minneapolis, MN 55428</dd>
+                <dt>Where</dt><dd>233 Willow Bend, Crystal, MN 55428</dd>
                 <dt>Payment</dt><dd>Pay at the shop</dd>
               </dl>
               <p class="mail-cal"><b>Add to calendar:</b> <span>Google</span><span>Apple</span><span>Outlook</span></p>
@@ -895,7 +958,7 @@ html:has(.bk[open]){overflow:hidden}
   });
   apply();
 
-  // Hours: today + open now, in Minneapolis time
+  // Hours: today + open now, in Central time (the shop is in Crystal, MN)
   const HRS = {0:[11,16],1:null,2:[9,19],3:[9,19],4:[9,19],5:[9,19],6:[8,18]};
   const fmt = h => (h % 12 || 12) + ' ' + (h < 12 ? 'AM' : 'PM');
   try {
@@ -916,7 +979,7 @@ html:has(.bk[open]){overflow:hidden}
         msg = 'Closed now. Opens ' + name + ' at ' + fmt(HRS[d][0]) + '.'; line = (t ? 'Closed for today' : 'Closed today');
       }
     }
-    document.getElementById('status').textContent = msg + ' Hours are in Minneapolis time.';
+    document.getElementById('status').textContent = msg + ' Hours are in Central time.';
     const tl = document.getElementById('today-line'); tl.innerHTML = '<span class="dot' + (open ? ' on' : '') + '"></span>'; tl.append(line);
   } catch (e) {}
 
@@ -938,13 +1001,28 @@ html:has(.bk[open]){overflow:hidden}
       c.items.forEach(([name, min, price]) => g.append(new Option(name + ' · $' + price + ' · ' + dur(min), SVC.findIndex(s => s.name === name))));
       sel.append(g);
     });
+    // Barber choices come from the "Meet the barbers" cards (one source for name, photo, note)
+    const NOTES = {};
+    document.querySelectorAll('.tm[data-barber]').forEach(c => {
+      const name = c.dataset.barber, img = c.querySelector('img'), note = c.querySelector('.tm-note');
+      if (note) NOTES[name] = note.textContent;
+      const lab = el('label', 'bk-card'), inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'bk-barber'; inp.value = name;
+      const av = el('span', 'ava' + (img ? '' : ' ava-mono')); av.setAttribute('aria-hidden', 'true');
+      if (img) { const i = new Image(); i.src = img.getAttribute('src'); i.alt = ''; i.loading = 'lazy'; av.append(i); } else av.textContent = name.slice(0, 3);
+      const txt = el('span'); txt.append(el('b', null, name)); if (NOTES[name]) txt.append(el('small', null, 'Has a note'));
+      lab.append(inp, av, txt); $('#bk-barbers').append(lab);
+    });
+    const showNote = () => {
+      const n = NOTES[barber()];
+      $$('[data-bnote]').forEach(p => { p.hidden = !n; p.textContent = ''; if (n) { p.append(el('b', null, 'Note from ' + barber() + ': ')); p.append(n); } });
+    };
     const svc = () => SVC[sel.value];
     const barber = () => $('input[name="bk-barber"]:checked').value;
     const bPhrase = () => barber() === 'First available' ? 'the first available barber' : barber();
     const tf = m => (Math.floor(m / 60) % 12 || 12) + ':' + String(m % 60).padStart(2, '0') + ' ' + (m < 720 ? 'AM' : 'PM');
     const err = (id, on) => { const e = $('#' + id); if (e) e.hidden = !on; };
 
-    // Today in Minneapolis time
+    // Today in the shop's time zone (Central)
     const chi = () => {
       try {
         const p = new Intl.DateTimeFormat('en-US', {timeZone:'America/Chicago', year:'numeric', month:'numeric', day:'numeric', hour:'numeric', minute:'numeric', hour12:false}).formatToParts(new Date());
@@ -1009,7 +1087,7 @@ html:has(.bk[open]){overflow:hidden}
         const k = i + 1;
         li.dataset.state = finished || k < step ? 'done' : '';
         if (!finished && k === step) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-        li.querySelector('.bk-pv').textContent = k <= step || finished ? vals[i] : '';
+        li.querySelector('.bk-pv').textContent = k <= step || finished || (k === 2 && vals[1] !== 'First available') ? vals[i] : '';
       });
     };
     const show = (n, focus = true) => {
@@ -1056,8 +1134,8 @@ html:has(.bk[open]){overflow:hidden}
         bub.classList.toggle('skip', skip);
         bub.textContent = skip ? 'Not sent: your visit is less than ' + (mins === 1440 ? '24' : '2') + ' hours away.' : text;
       };
-      rem('24', 1440, '24 hours before', 'Stylez Cuts: Reminder: ' + s.name + ' tomorrow at ' + t + ' with ' + bPhrase() + '. 233 Willow Bend, Minneapolis. Pay at the shop. Reply C to cancel. Reply STOP to opt out.');
-      rem('2', 120, '2 hours before', 'Stylez Cuts: See you today at ' + t + ' for ' + s.name + '. 233 Willow Bend, Minneapolis. Pay at the shop. Reply C to cancel. Reply STOP to opt out.');
+      rem('24', 1440, '24 hours before', 'Stylez Cuts: Reminder: ' + s.name + ' tomorrow at ' + t + ' with ' + bPhrase() + '. 233 Willow Bend, Crystal. Pay at the shop. Reply C to cancel. Reply STOP to opt out.');
+      rem('2', 120, '2 hours before', 'Stylez Cuts: See you today at ' + t + ' for ' + s.name + '. 233 Willow Bend, Crystal. Pay at the shop. Reply C to cancel. Reply STOP to opt out.');
       // Email to the customer
       const em = emI.checked && emailI.value.trim();
       P('mail').hidden = !em; P('nomail').hidden = !!em;
@@ -1090,6 +1168,7 @@ html:has(.bk[open]){overflow:hidden}
     f.addEventListener('change', e => {
       const t = e.target;
       if (t === sel) showCard();
+      if (t.name === 'bk-barber') showNote();
       if (t.name === 'bk-day') { dayI = +t.value; time = null; renderTimes(); }
       if (t.name === 'bk-time') { time = +t.value; err('bk-e3', false); }
       if (t === emI && !emI.checked) check(emailI, 'bk-email-e', true);
@@ -1102,9 +1181,11 @@ html:has(.bk[open]){overflow:hidden}
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); }); // tap outside the panel
     dlg.addEventListener('close', () => { if (opener && opener.isConnected) opener.focus(); });
 
-    const open = (i, from) => {
+    const open = (i, from, who) => {
       opener = from;
       if (i != null) { sel.value = i; showCard(); }
+      if (who) { const r = $$('input[name="bk-barber"]').find(x => x.value === who); if (r) r.checked = true; }
+      showNote();
       if (finished) time = null;
       show(1, false);
       dlg.showModal();
@@ -1115,7 +1196,7 @@ html:has(.bk[open]){overflow:hidden}
     document.addEventListener('click', e => {
       const b = e.target.closest('.book'); if (!b) return;
       if (b.tagName === 'A' && (e.metaKey || e.ctrlKey || e.shiftKey || e.button)) return;
-      e.preventDefault(); open(b.dataset.svc != null ? b.dataset.svc : null, b);
+      e.preventDefault(); open(b.dataset.svc != null ? b.dataset.svc : null, b, b.dataset.barber);
     });
   }
 
