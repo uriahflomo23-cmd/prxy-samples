@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en" data-niche="haircuts">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Persell&#39;s Hair Team: haircuts in Shakopee (sample site by PRXY Designs)</title>
+<meta name="description" content="Book your next cut with Persell&#39;s Hair Team in Shakopee, online at any hour or by phone. A sample website by PRXY Designs.">
+<!-- a sample made to show the owner: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Persell&#39;s Hair Team: haircuts in Shakopee (sample site)">
+<meta property="og:description" content="Sample website made by PRXY Designs for Persell&#39;s Hair Team. Not the official site.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0f12">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> once the client has a domain -->
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---------------------------------------------------------------- tokens (one accent per niche) */
+:root {
+  --dark: #0d0f12; --dark-2: #171a1f; --on-dark: #ffffff; --on-dark-soft: #c3c6cc;
+  --bg: #f3f1ec; --surface: #e8e5de; --card: #ffffff; --ink: #14161a; --muted: #55595f; --line: rgba(20, 22, 26, .12);
+  --accent: #f2a63b; --accent-ink: #14161a; --accent-deep: #8f4f00;
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --gut: clamp(16px, 4.5vw, 56px);
+  --max: 1320px;
+  --r-lg: clamp(20px, 2.4vw, 32px); --r-md: 16px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --bar: 0px;
+}
+html[data-niche="remodeling"] { --dark: #12100e; --dark-2: #1c1916; --accent: #e8925c; --accent-deep: #9b4218; }
+html[data-niche="haircuts"] { --dark: #130f0c; --dark-2: #1e1813; --accent: #e0a46a; --accent-deep: #8a4a1c; --bg: #f4f0ea; --surface: #e9e1d6; }
+html[data-niche="cleaning"] { --dark: #08171a; --dark-2: #0f2226; --accent: #5fd0bd; --accent-deep: #0b6a5d; --bg: #f1f4f3; --surface: #e2e9e7; }
+
+/* ---------------------------------------------------------------- base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--dark); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { color: var(--on-dark); font: 400 17px/1.6 var(--font); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+input, textarea { caret-color: var(--accent-deep); }
+.wrap { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+.ico { width: 1.1em; height: 1.1em; flex: none; }
+
+/* ---------------------------------------------------------------- buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px;
+  font: 600 17px/1 var(--font); text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;
+  transition: transform .35s var(--ease), background-color .25s, box-shadow .35s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--accent { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); }
+.btn--accent:hover { box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .55); }
+.btn--glass { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.btn--glass:hover { background: rgba(255, 255, 255, .2); }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn .arrow { transition: transform .35s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------------------------------------------------------------- header */
+.top { position: absolute; inset: 0 0 auto; z-index: 40; color: #fff; }
+.notice { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px var(--gut); font-size: 13px; line-height: 1.35; text-align: center;
+  background: rgba(0, 0, 0, .55); color: #fff; }
+.notice .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.bar { display: flex; align-items: center; gap: 24px; height: 68px; transition: height .4s var(--ease); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; min-width: 0; }
+.logo span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 17px; flex: none; }
+.links { display: none; gap: 30px; margin-left: auto; font-size: 15.5px; font-weight: 500; }
+.links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
+.links a:hover { opacity: 1; }
+.bar .btn { min-height: 44px; padding: 0 18px; font-size: 15px; margin-left: auto; }
+.bar .call-sm { margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); color: #fff; flex: none; }
+.bar .btn { display: none; }
+@media (min-width: 900px) {
+  .links { display: flex; }
+  .bar .btn { display: inline-flex; margin-left: 8px; }
+  .bar .call-sm { display: none; }
+}
+/* with script: the bar stays on screen and turns solid once the hero has gone by */
+.js .top { position: fixed; transition: background-color .4s, transform .4s var(--ease); }
+.js .top.is-solid { background: color-mix(in srgb, var(--dark) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateY(calc(-1 * var(--notice-h, 0px))); }
+.js .top.is-solid .bar { height: 60px; }
+
+/* ---------------------------------------------------------------- hero */
+.hero { position: relative; min-height: 100svh; min-height: max(100svh, 640px); display: flex; align-items: flex-end; color: #fff; background: var(--dark); overflow: hidden; isolation: isolate; }
+.hero__media { position: absolute; inset: 0; z-index: -2; }
+.hero__media img, .hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media img { object-position: var(--ly-pos, 50% 50%); }
+.hero__media video { opacity: 0; transition: opacity 1.6s var(--ease); }
+.hero__media video.is-ready { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,.30) 48%, color-mix(in srgb, var(--dark) 92%, transparent) 84%, var(--dark) 100%),
+    linear-gradient(90deg, rgba(0,0,0,.45), transparent 70%); }
+.hero__inner { padding: 150px 0 calc(40px + var(--bar)); }
+@media (max-width: 899px) {
+  /* phones: the action bar carries call and quote, so the hero keeps to the name and the words, clear of the chat button */
+  .hero .hero__cta { display: none; }
+  .hero__inner { padding-bottom: calc(var(--bar) + 76px); }
+  .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 24%, rgba(0,0,0,.55) 46%, color-mix(in srgb, var(--dark) 94%, transparent) 80%, var(--dark) 100%); }
+}
+.hero h1 { font-weight: 700; letter-spacing: -.035em; }
+.h-name { display: block; font-size: clamp(2.75rem, 11.6vw, 6rem); line-height: .94; text-transform: uppercase; max-width: 14ch; overflow-wrap: break-word; }
+.h-sub { display: block; margin-top: 18px; font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.02em; color: var(--accent); font-weight: 600; }
+.hero__lead { margin-top: 18px; max-width: 34em; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--on-dark-soft); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.rating-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 14px 8px 10px; border-radius: 999px;
+  background: rgba(0, 0, 0, .38); border: 1px solid rgba(255, 255, 255, .2); font-size: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.stars { position: relative; display: inline-block; width: 86px; height: 16px; flex: none;
+  background: linear-gradient(90deg, var(--accent) calc(var(--r, 5) / 5 * 100%), rgba(255,255,255,.3) 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 16'%3E%3Cg%3E%3Cpath id='s' d='M8 .6l2.2 4.7 5.1.6-3.8 3.5 1 5.1L8 12l-4.5 2.5 1-5.1L.7 5.9l5.1-.6z'/%3E%3Cuse href='%23s' x='17.5'/%3E%3Cuse href='%23s' x='35'/%3E%3Cuse href='%23s' x='52.5'/%3E%3Cuse href='%23s' x='70'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 16'%3E%3Cg%3E%3Cpath id='s' d='M8 .6l2.2 4.7 5.1.6-3.8 3.5 1 5.1L8 12l-4.5 2.5 1-5.1L.7 5.9l5.1-.6z'/%3E%3Cuse href='%23s' x='17.5'/%3E%3Cuse href='%23s' x='35'/%3E%3Cuse href='%23s' x='52.5'/%3E%3Cuse href='%23s' x='70'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.dock { display: none; }
+@media (min-width: 900px) {
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; padding-bottom: 64px; }
+  .dock { display: grid; gap: 2px; width: 300px; padding: 6px; border-radius: 20px; background: rgba(120, 128, 136, .22); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .dock div { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 15px; font-size: 15px; }
+  .dock div:first-child { background: rgba(255,255,255,.1); }
+  .dock .ico { color: var(--accent); width: 20px; height: 20px; }
+}
+
+/* hero entrance: the photo settles, the name rises out of its slot word by word, the rest follows */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media { animation: settle 2.2s var(--ease) both; }
+  @keyframes settle { from { transform: scale(1.12); filter: blur(6px) brightness(.6); } }
+  .hero.go .sw-o { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .08em .1em; margin: -.06em -.08em -.1em; }
+  .hero.go .sw-i { display: inline-block; animation: pull 1.15s var(--ease) both; animation-delay: calc(.25s + var(--i) * 90ms); }
+  @keyframes pull { from { transform: translateY(105%); } }
+  .hero .rise { animation: rise 1s var(--ease) both; animation-delay: calc(.55s + var(--d, 0) * 110ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+}
+
+/* ---------------------------------------------------------------- shared section bits */
+.sheet { position: relative; background: var(--bg); color: var(--ink); border-radius: var(--r-lg) var(--r-lg) 0 0; margin-top: calc(-1 * var(--r-lg)); z-index: 2; }
+.sec { padding: clamp(72px, 10vw, 140px) 0; }
+.h2 { font-size: clamp(2rem, 5.4vw, 4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 18ch; }
+.lede { margin-top: 18px; font-size: clamp(1.02rem, 1.4vw, 1.2rem); color: var(--muted); max-width: 40em; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% cover 28%; }
+    @keyframes reveal { from { opacity: .15; transform: translateY(48px); } }
+  }
+}
+
+/* ---------------------------------------------------------------- how it works */
+.statement { font-size: clamp(1.6rem, 4.6vw, 3.4rem); line-height: 1.14; letter-spacing: -.03em; font-weight: 600; max-width: 24ch; }
+.statement strong { color: var(--accent-deep); font-weight: 700; }
+.steps { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: clamp(48px, 7vw, 88px); counter-reset: step; }
+.step { position: relative; padding: 26px 24px 28px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--line); counter-increment: step;
+  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 18px 40px -28px rgba(20,22,26,.35); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.step:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 26px 50px -26px rgba(20,22,26,.4); }
+.step::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 22px; }
+.step h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; }
+.step p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 18px; } .step:nth-child(2) { --stagger: 1; } .step:nth-child(3) { --stagger: 2; } }
+
+/* ---------------------------------------------------------------- services */
+.svc { display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.rows { list-style: none; padding: 0; margin-top: 34px; border-top: 1px solid var(--line); }
+.rows li { border-bottom: 1px solid var(--line); }
+.rows a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px; text-decoration: none;
+  font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 600; letter-spacing: -.02em; transition: padding .45s var(--ease), color .25s; }
+.rows a:hover { padding-left: 14px; color: var(--accent-deep); }
+.rows .arrow { flex: none; width: 40px; height: 40px; padding: 11px; border-radius: 50%; background: var(--surface); transition: background-color .25s, color .25s, transform .45s var(--ease); }
+.rows a:hover .arrow { background: var(--accent); color: var(--accent-ink); transform: rotate(-45deg); }
+.photo-card { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface); }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card figcaption { position: absolute; left: 14px; bottom: 14px; right: 14px; display: flex; }
+.photo-card figcaption span { padding: 10px 14px; border-radius: 12px; background: rgba(13, 15, 18, .72); color: #fff; font-size: 14px; font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@media (min-width: 900px) { .svc { grid-template-columns: 1fr 1fr; } .photo-card { position: sticky; top: 96px; aspect-ratio: 5 / 6; } }
+
+/* big photographs: zoom out as they come into view, and drift (scroll-linked, CSS only) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom img { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
+    @keyframes zoom { from { transform: scale(1.22); } to { transform: scale(1); } }
+    .drift img { animation: drift linear both; animation-timeline: view(); scale: 1.18; }
+    .drift--b img { animation-name: drift-b; }
+    @keyframes drift { from { translate: 0 -7%; } to { translate: 0 7%; } }
+    @keyframes drift-b { from { translate: 0 7%; } to { translate: 0 -7%; } }
+  }
+}
+
+/* ---------------------------------------------------------------- styles menu board (salon only) */
+.board { position: relative; border-radius: var(--r-lg); padding: clamp(28px, 6vw, 80px) clamp(20px, 6vw, 88px) clamp(28px, 5vw, 64px); color: var(--on-dark);
+  background: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.06), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(255,255,255,.04), transparent 60%), var(--dark-2);
+  box-shadow: 0 40px 80px -50px rgba(20,22,26,.7); }
+/* a thin inner frame, like the edge of a menu board */
+.board::before { content: ""; position: absolute; inset: clamp(8px, 1.2vw, 14px); border: 1px solid rgba(255,255,255,.14); border-radius: calc(var(--r-lg) - 8px); pointer-events: none; }
+.board__head { text-align: center; }
+.board__eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.board__eyebrow::before, .board__eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.board .h2 { margin: 14px auto 0; text-transform: uppercase; letter-spacing: -.02em; max-width: none; }
+.board__line { margin-top: 12px; color: var(--on-dark-soft); }
+.board__cols { margin-top: clamp(32px, 5vw, 64px); }
+.mb-group { break-inside: avoid; padding-bottom: clamp(28px, 4vw, 44px); }
+.mb-group h3 { display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.mb-group ul { list-style: none; padding: 0; }
+.mb-group li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.mb-name { font-size: clamp(1.08rem, 1.6vw, 1.25rem); font-weight: 600; letter-spacing: -.01em; min-width: 0; overflow-wrap: anywhere; }
+.mb-dots { flex: 1 1 16px; min-width: 16px; height: 1px; align-self: center; margin-top: .45em; background-image: radial-gradient(circle, rgba(255,255,255,.34) 1px, transparent 1.4px); background-size: 7px 3px; background-repeat: repeat-x; }
+.mb-book { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; position: relative; transition: background-color .25s, color .25s; }
+.mb-book::after { content: ""; position: absolute; inset: -6px -4px; } /* a 48px tap target around the small pill */
+.mb-book:hover { background: var(--accent); color: var(--accent-ink); }
+.board__foot { display: grid; gap: 18px; justify-items: center; text-align: center; margin-top: clamp(4px, 1vw, 12px); padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255,255,255,.2); }
+.board__note { color: var(--on-dark-soft); font-size: 15px; }
+.board__foot .hero__cta { margin-top: 0; justify-content: center; }
+@media (max-width: 420px) { .board__foot .btn { width: 100%; } .board__foot .hero__cta { width: 100%; } }
+@media (min-width: 900px) { .board__cols { columns: 2; column-gap: clamp(56px, 7vw, 112px); } }
+
+/* ---------------------------------------------------------------- checklist pair */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(36px, 5vw, 64px); }
+.pair figure { margin: 0; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface); }
+.pair figure:nth-child(2) { margin-top: 48px; }
+.pair img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .check { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+  .pair { margin-top: 0; gap: 20px; }
+  .pair figure { border-radius: var(--r-lg); }
+  .pair figure:nth-child(2) { margin-top: 96px; }
+}
+
+/* ---------------------------------------------------------------- review */
+.review { background: var(--dark); color: #fff; }
+.review .wrap { display: grid; gap: 40px; }
+.review blockquote { font-size: clamp(1.5rem, 3.8vw, 2.9rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 600; max-width: 28ch; }
+.review .qmark { width: 56px; height: 56px; color: var(--accent); margin-bottom: 20px; }
+.review figcaption { margin-top: 24px; color: var(--on-dark-soft); font-size: 15px; }
+.review figcaption a { color: #fff; text-underline-offset: 4px; }
+.score { display: flex; align-items: center; gap: 22px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.16); }
+.score__num { font-size: clamp(4rem, 12vw, 7rem); line-height: .9; font-weight: 700; letter-spacing: -.04em; }
+.score__txt { display: grid; gap: 8px; font-size: 15px; color: var(--on-dark-soft); }
+.score__txt b { color: #fff; font-weight: 600; font-size: 17px; }
+@media (min-width: 900px) { .review .wrap { grid-template-columns: 8fr 4fr; align-items: end; gap: 72px; } .score { border-top: 0; padding-top: 0; flex-direction: column; align-items: flex-start; } }
+
+/* ---------------------------------------------------------------- quote form */
+.quote { position: relative; color: #fff; background: var(--dark); overflow: hidden; isolation: isolate; }
+.quote__bg { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.quote__bg img { width: 100%; height: 100%; object-fit: cover; }
+.quote::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--dark) 74%, transparent), color-mix(in srgb, var(--dark) 92%, transparent)); }
+.quote .wrap { display: grid; gap: 40px; }
+.quote .h2 { font-size: clamp(2.4rem, 7vw, 5.2rem); max-width: 12ch; }
+.quote .lede { color: var(--on-dark-soft); }
+.quote__call { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.quote__call .ico { width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.form { display: grid; gap: 16px; padding: clamp(22px, 3vw, 36px); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+.field { display: grid; gap: 7px; }
+.field label { font-weight: 600; font-size: 15px; }
+.field input, .field textarea { width: 100%; font: 400 17px/1.4 var(--font); color: var(--ink); background: var(--card); border: 1.5px solid #c9c6bf; border-radius: 12px; padding: 14px 15px; transition: border-color .2s, box-shadow .2s; }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:hover, .field textarea:hover { border-color: #9d9a93; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+.field [aria-invalid="true"] { border-color: #b3261e; }
+.field__error { color: #b3261e; font-size: 14px; font-weight: 500; }
+.form .btn { width: 100%; margin-top: 4px; }
+.form__status { font-weight: 600; color: var(--accent-deep); min-height: 1.4em; }
+.form__status:empty { display: none; }
+@media (min-width: 600px) { .form { grid-template-columns: 1fr 1fr; } .field--full, .form .btn, .form__status { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .quote .wrap { grid-template-columns: 1fr minmax(0, 520px); align-items: center; gap: 80px; } }
+
+/* a long business name ellipsizes in the footer instead of widening the page */
+.foot__grid { grid-template-columns: minmax(0, 1fr); }
+.foot__grid > div { min-width: 0; }
+.foot .logo { max-width: 100%; }
+
+/* ---------------------------------------------------------------- placeholder slots (booking niches): what the owner's real site fills in */
+.ph-tag { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.ph-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-deep); }
+.ava { display: grid; place-items: end center; overflow: hidden; border-radius: 50%; background: var(--surface); border: 1.5px dashed #a29d94; color: #b4aea4; }
+.ava svg { width: 78%; height: 78%; }
+
+/* ---------------------------------------------------------------- team (placeholder barbers) */
+.team__head { display: grid; gap: 0; }
+.team { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: clamp(36px, 5vw, 64px); }
+.tm { display: grid; gap: 14px; align-content: start; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 18px 40px -30px rgba(20,22,26,.35); }
+.tm__photo { position: relative; display: grid; place-items: end center; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; color: #bdb7ad;
+  background: repeating-linear-gradient(135deg, var(--surface) 0 14px, color-mix(in srgb, var(--surface) 70%, var(--bg)) 14px 28px); border: 1.5px dashed #b0aba2; }
+.tm__photo svg { width: 46%; height: 82%; }
+.tm__photo .ph-tag { position: absolute; left: 12px; top: 12px; background: var(--card); }
+.tm h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
+.tm__spec { color: var(--muted); font-size: 16px; margin-top: -8px; }
+.tm__rev { padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #c3beb5; color: var(--muted); font-size: 15px; }
+.tm .btn { width: 100%; min-height: 50px; font-size: 16px; }
+.team__note { display: flex; justify-content: center; margin-top: 22px; }
+@media (min-width: 760px) { .team { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+@media (min-width: 900px) { .team__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 72px; } .team__head .lede { margin-top: 0; } }
+
+/* ---------------------------------------------------------------- work gallery (example photographs) */
+.work__head { display: grid; gap: 0; }
+.work__label { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 28px; padding: 9px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; }
+.work__label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.work__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+.work__tile { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.work__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.work__tile:hover img { transform: scale(1.05); }
+.work__tile::after { content: "Example"; position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px; background: rgba(13, 15, 18, .7); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+@media (min-width: 600px) { .work__grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } .work__tile { border-radius: var(--r-lg); } }
+@media (min-width: 900px) { .work__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 72px; } .work__head .lede { margin-top: 0; } }
+
+/* ---------------------------------------------------------------- booking flow (sample) */
+.quote--book .wrap { align-items: start; }
+@media (min-width: 900px) { .quote--book .wrap { grid-template-columns: 1fr minmax(0, 560px); } .quote--book .wrap > .reveal { position: sticky; top: 110px; } }
+.bk { display: grid; gap: 22px; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); scroll-margin-top: 84px; min-width: 0; }
+.bk-prog { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bk-prog li { display: grid; gap: 7px; align-content: start; min-width: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.bk-prog li::before { content: ""; height: 4px; border-radius: 4px; background: #d3cec5; transition: background-color .4s var(--ease); }
+.bk-prog li[data-state="done"]::before, .bk-prog li[aria-current]::before { background: var(--accent-deep); }
+.bk-prog li[aria-current] { color: var(--ink); }
+.bk-prog__v { display: block; font-weight: 500; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.bk-prog__v:empty { display: none; }
+.bk-step { display: grid; gap: 18px; min-width: 0; }
+.js .bk-step[hidden], .bk-done[hidden] { display: none; }
+.bk-kicker { color: var(--accent-deep); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bk-h { font-size: clamp(1.45rem, 2.6vw, 1.85rem); line-height: 1.1; letter-spacing: -.025em; margin-top: -10px; }
+.bk-h:focus { outline: none; }
+.bk-h:focus-visible { outline: 3px solid var(--accent-deep); }
+.bk-sub { font-weight: 600; font-size: 15px; }
+.bk-group { display: grid; gap: 8px; }
+.bk-group + .bk-group { margin-top: 14px; }
+.bk-group__t { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* every choice is a real radio button (arrow keys move within a group); the visible chip or card is its label */
+.bk-chip, .bk-card { position: relative; cursor: pointer; }
+.bk-chip input, .bk-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bk-chip span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #c9c6bf; background: var(--card);
+  font-size: 15px; font-weight: 600; line-height: 1.15; text-align: center; transition: background-color .2s, border-color .2s, color .2s; }
+.bk-chip:hover span { border-color: #8f8a82; }
+.bk-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.bk-chip input:focus-visible + span, .bk-card:has(input:focus-visible) { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+.bk-chip input:disabled { cursor: not-allowed; }
+.bk-chip input:disabled + span { opacity: .4; text-decoration: line-through; border-style: dashed; }
+.bk-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.bk-days .bk-chip span { display: grid; gap: 2px; width: 100%; min-height: 60px; padding: 8px 6px; border-radius: 14px; }
+.bk-days b { font-size: 13px; font-weight: 600; }
+.bk-days small { font-size: 16px; font-weight: 700; }
+.bk-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.bk-times .bk-chip span { width: 100%; padding: 0 6px; border-radius: 12px; white-space: nowrap; }
+.bk-sample { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--muted); padding: 10px 12px; border-radius: 12px; background: var(--surface); }
+.bk-sample::before { content: "i"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 11px/1 var(--font); flex: none; margin-top: 1px; }
+.bk-barbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bk-card { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 16px; border: 1.5px solid #c9c6bf; background: var(--card); transition: border-color .2s, box-shadow .2s; }
+.bk-card:hover { border-color: #8f8a82; }
+.bk-card:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.bk-card:has(input:checked)::after { content: ""; position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.bk-card .ava { width: 48px; height: 48px; }
+.bk-card .ava--any { place-items: center; border-style: solid; border-color: transparent; background: var(--ink); color: #fff; }
+.bk-card .ava--any svg { width: 24px; height: 24px; }
+.bk-card b { font-size: 16px; line-height: 1.2; }
+.bk-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.bk-fields { display: grid; gap: 14px; }
+@media (min-width: 600px) { .bk-fields { grid-template-columns: 1fr 1fr; } }
+.bk-nav { display: flex; align-items: center; gap: 10px; }
+.bk-nav .btn { min-height: 52px; }
+.bk-nav [data-next], .bk-nav [type="submit"] { flex: 1; }
+@media (min-width: 600px) { .bk-nav [data-next], .bk-nav [type="submit"] { flex: 0 1 auto; margin-left: auto; min-width: 220px; } }
+.bk-back { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #c9c6bf; background: transparent; color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
+.bk-back:hover { border-color: var(--ink); }
+.bk .field__error { margin-top: -6px; }
+.bk-done { display: grid; gap: 16px; }
+.bk-done:focus { outline: none; }
+.bk-done__ok { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; }
+.bk-done__ok svg { width: 26px; height: 26px; }
+.bk-sum { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.bk-sum dt, .bk-sum dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.bk-sum dt { color: var(--muted); font-size: 15px; padding-right: 20px; }
+.bk-sum dd { font-weight: 600; overflow-wrap: anywhere; }
+.bk-note { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); border: 1px solid color-mix(in srgb, var(--accent-deep) 35%, transparent); font-weight: 600; }
+.bk-done .bk-back { justify-self: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .bk-step:not([hidden]), .bk-done:not([hidden]) { animation: bkin .5s var(--ease) both; }
+  @keyframes bkin { from { opacity: 0; transform: translateY(10px); } }
+}
+
+/* ---------------------------------------------------------------- close + footer */
+.close { background: var(--dark); color: #fff; padding: clamp(16px, 2vw, 24px) 0 0; }
+.close__frame { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 70svh; display: flex; align-items: flex-end; isolation: isolate; margin-inline: clamp(8px, 1.5vw, 24px); }
+.close__frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.close__frame::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.15) 10%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.88)), linear-gradient(90deg, rgba(0,0,0,.45), transparent 75%); }
+.close__body { padding: clamp(28px, 5vw, 72px); width: 100%; }
+.close .h2 { font-size: clamp(2.2rem, 6.4vw, 5rem); max-width: 14ch; }
+.close .lede { color: var(--on-dark-soft); }
+.close .hero__cta { margin-top: 28px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .close__frame { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes open { from { clip-path: inset(8% 6% 0 6% round var(--r-lg)); } to { clip-path: inset(0 0 0 0 round var(--r-lg)); } }
+  }
+}
+.foot { padding: 56px 0 calc(40px + var(--bar)); color: var(--on-dark-soft); font-size: 15px; }
+.foot__grid { display: grid; gap: 32px; }
+.foot .logo { color: #fff; }
+.foot h3 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 14px; }
+.legal span { color: #fff; }
+@media (min-width: 760px) { .foot__grid { grid-template-columns: 2fr 1fr 1fr; } }
+
+/* ---------------------------------------------------------------- mobile action bar */
+.actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--dark) 90%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,.1); }
+.actionbar .btn { min-height: 52px; padding: 0 14px; font-size: 16px; }
+@media (max-width: 899px) { :root { --bar: 74px; } }
+@media (min-width: 900px) { .actionbar { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .actionbar { animation: barin .8s var(--ease) 1.2s both; }
+  @keyframes barin { from { transform: translateY(110%); } }
+}
+/* the sample chat sits above the action bar on phones */
+@media (max-width: 899px) {
+  html body .pc-btn { bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); padding: 11px 15px 11px 12px; font-size: 14px; }
+  html body .pc-panel { bottom: calc(env(safe-area-inset-bottom, 0px) + 148px); max-height: calc(100svh - 210px); }
+}
+html body .pc-btn { background: var(--ink); color: #fff; font-family: var(--font); }
+html body .pc-you { color: var(--accent-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-top>
+  <p class="notice"><span class="dot" aria-hidden="true"></span>Sample website made by PRXY Designs for Persell&#39;s Hair Team. Not the official site.</p>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mono" aria-hidden="true" data-initial>Persell&#39;s Hair Team</span><span>Persell&#39;s Hair Team</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#styles">Styles</a>
+      <a href="#team">Team</a>
+      <a href="#work">Work</a>
+      <a href="#quote">Book</a>
+    </nav>
+    <a class="btn btn--accent" href="tel:+19524456080"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(952) 445-6080</a>
+    <a class="call-sm" href="tel:+19524456080" aria-label="Call Persell&#39;s Hair Team at (952) 445-6080"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__media">
+      <img src="assets/img/photo-f116618024.webp" srcset="assets/img/photo-f116618024-500.webp 500w, assets/img/photo-f116618024-960.webp 960w, assets/img/photo-f116618024-1280.webp 1280w, assets/img/photo-f116618024.webp 1920w" sizes="(max-aspect-ratio: 3/4) calc(100vw * 3.26), (max-width: 1023px) calc(100vw * 1.50), 100vw" width="1920" height="1280" alt="A barber trimming the hair at the back of a client&#39;s neck with scissors" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="barber trimming a neckline" style="--ly-pos: 58% 40%">
+      <!-- a short muted loop made from the same licensed photographs; script picks the shape and plays it, and
+           without script or with reduced motion the photograph stays -->
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video-p="assets/video/salon-p.mp4" data-video-l="assets/video/salon-l.mp4"></video>
+    </div>
+    <div class="wrap hero__inner">
+      <div>
+        <h1 id="hero-h"><span class="h-name" data-split>Persell&#39;s Hair Team</span><span class="h-sub rise" style="--d:1">Haircuts and styling in Shakopee</span></h1>
+        <p class="hero__lead rise" style="--d:2">Pick a style, pick your barber, pick a time. Book your next cut with Persell&#39;s Hair Team in about a minute, day or night.</p>
+        <div class="hero__cta rise" style="--d:3">
+          <a class="btn btn--accent" href="#quote">Book your next cut<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--glass" href="tel:+19524456080">Call (952) 445-6080</a>
+        </div>
+        
+      </div>
+      <div class="dock rise" style="--d:4">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Ask for a time that suits you</div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ask any time, day or night</div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Based in Shakopee</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <section class="sec" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 class="sr-only" id="how-h">How it works</h2>
+        <p class="statement reveal">Remember you need a cut at eleven at night? Book it then. Pick the style, the barber and the time, and it goes straight into Persell&#39;s Hair Team&#39;s <strong>calendar</strong>.</p>
+        <ol class="steps">
+          <li class="step reveal"><h3>Pick a style</h3><p>From the menu, at any hour. Booking takes about a minute.</p></li>
+          <li class="step reveal"><h3>Pick your barber</h3><p>Choose who cuts your hair, or take the first open chair.</p></li>
+          <li class="step reveal"><h3>Pick a time</h3><p>Choose a day and a time, and it goes straight into Persell&#39;s Hair Team's calendar.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="services" aria-labelledby="services-h" style="padding-top: 0">
+      <div class="wrap svc">
+        <div>
+          <h2 class="h2 reveal" id="services-h">Cuts and styling at Persell&#39;s Hair Team</h2>
+          <p class="lede">Pick any of these when you book, or ask the chat about anything else.</p>
+          <ul class="rows">
+            <li><a href="#quote"><span>Beauty Salons</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#quote"><span>Hair Stylists</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            
+          </ul>
+        </div>
+        <figure class="photo-card zoom"><img src="assets/img/photo-f116674925.webp" srcset="assets/img/photo-f116674925-500.webp 500w, assets/img/photo-f116674925-960.webp 960w, assets/img/photo-f116674925.webp 1280w" sizes="(max-width: 899px) calc(100vw * 1.88), calc(50vw * 1.81)" width="1280" height="853" alt="A barber with tattooed hands shaping a seated client&#39;s hairline" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber shaping a hairline" style="object-position: 78% 50%"><figcaption><span>Haircuts and styling in Shakopee</span></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="sec" id="styles" aria-labelledby="styles-h" style="padding-top: 0">
+      <div class="wrap">
+        <div class="board reveal">
+          <div class="board__head">
+            <p class="board__eyebrow">On the board</p>
+            <h2 class="h2" id="styles-h">Styles menu</h2>
+            <p class="board__line">Pick a style and tap Book. Your barber and time come next.</p>
+          </div>
+          <div class="board__cols">
+          <div class="mb-group"><h3>Cuts</h3><ul><li><span class="mb-name">Classic cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Classic cut">Book<span class="sr-only">: Classic cut</span></a></li><li><span class="mb-name">Skin fade</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Skin fade">Book<span class="sr-only">: Skin fade</span></a></li><li><span class="mb-name">Taper fade</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Taper fade">Book<span class="sr-only">: Taper fade</span></a></li><li><span class="mb-name">Buzz cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Buzz cut">Book<span class="sr-only">: Buzz cut</span></a></li><li><span class="mb-name">Crew cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Crew cut">Book<span class="sr-only">: Crew cut</span></a></li><li><span class="mb-name">Scissor cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Scissor cut">Book<span class="sr-only">: Scissor cut</span></a></li><li><span class="mb-name">Kids cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Kids cut">Book<span class="sr-only">: Kids cut</span></a></li></ul></div>
+          <div class="mb-group"><h3>Beard &amp; shave</h3><ul><li><span class="mb-name">Beard trim</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Beard trim">Book<span class="sr-only">: Beard trim</span></a></li><li><span class="mb-name">Line-up</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Line-up">Book<span class="sr-only">: Line-up</span></a></li><li><span class="mb-name">Hot towel shave</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Hot towel shave">Book<span class="sr-only">: Hot towel shave</span></a></li></ul></div>
+          <div class="mb-group"><h3>Color &amp; styling</h3><ul><li><span class="mb-name">Color</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Color">Book<span class="sr-only">: Color</span></a></li><li><span class="mb-name">Highlights</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Highlights">Book<span class="sr-only">: Highlights</span></a></li><li><span class="mb-name">Blowout</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Blowout">Book<span class="sr-only">: Blowout</span></a></li><li><span class="mb-name">Styling</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Styling">Book<span class="sr-only">: Styling</span></a></li></ul></div>
+          </div>
+          <div class="board__foot">
+            <p class="board__note">Prices and times from Persell&#39;s Hair Team: call or book.</p>
+            <div class="hero__cta">
+              <a class="btn btn--accent" href="#quote">Book your next cut<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+              <a class="btn btn--glass" href="tel:+19524456080">Call (952) 445-6080</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- the team: three placeholder slots. We know none of the shop's barbers, so no names, faces or reviews. -->
+    <section class="sec" id="team" aria-labelledby="team-h" style="padding-top: 0">
+      <div class="wrap">
+        <div class="team__head">
+          <h2 class="h2 reveal" id="team-h">Meet the team</h2>
+          <p class="lede">Pick the barber you like, or book with whoever has the first open chair.</p>
+        </div>
+        <ul class="team">
+          <li class="tm reveal">
+            <div class="tm__photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg><span class="ph-tag">Photo goes here</span></div>
+            <h3>Barber name</h3>
+            <p class="tm__spec">Specialties</p>
+            <p class="tm__rev">Reviews from Google go here</p>
+            <a class="btn btn--ink" href="#quote" data-book-barber="1">Book with this barber<span class="sr-only"> (barber slot 1)</span></a>
+          </li>
+          <li class="tm reveal">
+            <div class="tm__photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg><span class="ph-tag">Photo goes here</span></div>
+            <h3>Barber name</h3>
+            <p class="tm__spec">Specialties</p>
+            <p class="tm__rev">Reviews from Google go here</p>
+            <a class="btn btn--ink" href="#quote" data-book-barber="2">Book with this barber<span class="sr-only"> (barber slot 2)</span></a>
+          </li>
+          <li class="tm reveal">
+            <div class="tm__photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg><span class="ph-tag">Photo goes here</span></div>
+            <h3>Barber name</h3>
+            <p class="tm__spec">Specialties</p>
+            <p class="tm__rev">Reviews from Google go here</p>
+            <a class="btn btn--ink" href="#quote" data-book-barber="3">Book with this barber<span class="sr-only"> (barber slot 3)</span></a>
+          </li>
+        </ul>
+        <p class="team__note"><span class="ph-tag">Your real team, photos and reviews go here.</span></p>
+      </div>
+    </section>
+
+    <!-- the work: the niche's licensed stand-in photographs (credited on credits.html), labeled as examples -->
+    <section class="sec" id="work" aria-labelledby="work-h" style="padding-top: 0">
+      <div class="wrap">
+        <div class="work__head">
+          <h2 class="h2 reveal" id="work-h">Our work</h2>
+          <p class="lede">Fresh cuts, fades and color from the chair.</p>
+        </div>
+        <p class="work__label">Example photos. Your real cuts go here.</p>
+        <div class="work__grid">
+          <figure class="work__tile"><img src="assets/img/photo-f116674925.webp" srcset="assets/img/photo-f116674925-500.webp 500w, assets/img/photo-f116674925-960.webp 960w, assets/img/photo-f116674925.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="A barber with tattooed hands shaping a seated client&#39;s hairline" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber shaping a hairline" style="object-position: 78% 50%"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f115366318.webp" srcset="assets/img/photo-f115366318-500.webp 500w, assets/img/photo-f115366318-960.webp 960w, assets/img/photo-f115366318.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="A barber in a mask cutting a smiling client&#39;s hair, seen past another client in a striped cape" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber at work" style="object-position: 62% 50%"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f116674937.webp" srcset="assets/img/photo-f116674937-500.webp 500w, assets/img/photo-f116674937-960.webp 960w, assets/img/photo-f116674937.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="Close view of hands pulling strands of hair through a highlighting cap" loading="lazy" decoding="async" data-source="stand-in" data-subject="hair color under a highlight cap"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f63286540.webp" srcset="assets/img/photo-f63286540-500.webp 500w, assets/img/photo-f63286540-960.webp 960w, assets/img/photo-f63286540.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="Black and white photo of a stylist working on a client&#39;s long curly hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="stylist working on curly hair"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f116618024.webp" srcset="assets/img/photo-f116618024-500.webp 500w, assets/img/photo-f116618024-960.webp 960w, assets/img/photo-f116618024-1280.webp 1280w, assets/img/photo-f116618024.webp 1920w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1920" height="1280" alt="A barber trimming the hair at the back of a client&#39;s neck with scissors" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber trimming a neckline" style="object-position: 58% 40%"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f66692090.webp" srcset="assets/img/photo-f66692090-500.webp 500w, assets/img/photo-f66692090-960.webp 960w, assets/img/photo-f66692090.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.67), calc(33vw * 1.67)" width="1280" height="960" alt="Two black hair-washing basins with chrome taps on a wooden counter" loading="lazy" decoding="async" data-source="stand-in" data-subject="salon wash basins"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="checklist" aria-labelledby="checklist-h" style="padding-top: 0">
+      <div class="wrap check">
+        <div>
+          <h2 class="h2 reveal" id="checklist-h">Not sure what to ask for?</h2>
+          <p class="lede">Ask the chat at any hour, or book a time and talk it through in the chair. If you have a photo of a style you like, bring it along.</p>
+        </div>
+        <div class="pair">
+          <figure class="drift"><img src="assets/img/photo-f116674937.webp" srcset="assets/img/photo-f116674937-500.webp 500w, assets/img/photo-f116674937-960.webp 960w, assets/img/photo-f116674937.webp 1280w" sizes="(max-width: 899px) calc(50vw * 2.00), calc(30vw * 2.00)" width="1280" height="853" alt="Close view of hands pulling strands of hair through a highlighting cap" loading="lazy" decoding="async" data-source="stand-in" data-subject="hair color under a highlight cap"></figure>
+          <figure class="drift drift--b"><img src="assets/img/photo-f66692090.webp" srcset="assets/img/photo-f66692090-500.webp 500w, assets/img/photo-f66692090-960.webp 960w, assets/img/photo-f66692090.webp 1280w" sizes="(max-width: 899px) calc(50vw * 1.78), calc(30vw * 1.78)" width="1280" height="960" alt="Two black hair-washing basins with chrome taps on a wooden counter" loading="lazy" decoding="async" data-source="stand-in" data-subject="salon wash basins"></figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  
+
+  <section class="sec quote quote--book" id="quote" aria-labelledby="quote-h">
+    <figure class="quote__bg drift"><img src="assets/img/photo-f63286540.webp" srcset="assets/img/photo-f63286540-500.webp 500w, assets/img/photo-f63286540-960.webp 960w, assets/img/photo-f63286540.webp 1280w" sizes="(max-width: 899px) calc(100vw * 3.75), 100vw" width="1280" height="853" alt="Black and white photo of a stylist working on a client&#39;s long curly hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="stylist working on curly hair"></figure>
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="h2" id="quote-h">Book your next cut</h2>
+        <p class="lede">Three quick steps: a style, a barber and a time. Then your name and number, and you are booked.</p>
+        <a class="quote__call" href="tel:+19524456080"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Or call (952) 445-6080</a>
+      </div>
+      <!-- The sample booking flow. Nothing is ever sent: script stops the submit and shows what the real site
+           would do; the name and phone fields have no names, and without script the browser opens sample-form.html.
+           The barbers are empty slots and the times are samples: we know neither. -->
+      <form class="bk" id="book" action="sample-form.html" method="get" novalidate data-booking aria-label="Book a cut (sample)">
+        <ol class="bk-prog" aria-label="Booking progress">
+          <li data-step-dot="1" aria-current="step"><span>1. Style</span><span class="bk-prog__v" data-dot-v></span></li>
+          <li data-step-dot="2"><span>2. Barber</span><span class="bk-prog__v" data-dot-v></span></li>
+          <li data-step-dot="3"><span>3. Time</span><span class="bk-prog__v" data-dot-v></span></li>
+        </ol>
+        <div class="bk-step" data-step="1" role="group" aria-labelledby="bk-h1">
+          <p class="bk-kicker">Step 1 of 3</p>
+          <h3 class="bk-h" id="bk-h1" tabindex="-1">Pick a style</h3>
+          <div role="radiogroup" aria-labelledby="bk-h1" aria-describedby="bk-e1">
+            <div class="bk-group"><p class="bk-group__t">Cuts</p><div class="bk-chips"><label class="bk-chip"><input type="radio" name="bk-style" value="Classic cut"><span>Classic cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Skin fade"><span>Skin fade</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Taper fade"><span>Taper fade</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Buzz cut"><span>Buzz cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Crew cut"><span>Crew cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Scissor cut"><span>Scissor cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Kids cut"><span>Kids cut</span></label></div></div>
+            <div class="bk-group"><p class="bk-group__t">Beard &amp; shave</p><div class="bk-chips"><label class="bk-chip"><input type="radio" name="bk-style" value="Beard trim"><span>Beard trim</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Line-up"><span>Line-up</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Hot towel shave"><span>Hot towel shave</span></label></div></div>
+            <div class="bk-group"><p class="bk-group__t">Color &amp; styling</p><div class="bk-chips"><label class="bk-chip"><input type="radio" name="bk-style" value="Color"><span>Color</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Highlights"><span>Highlights</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Blowout"><span>Blowout</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Styling"><span>Styling</span></label></div></div>
+          </div>
+          <p class="field__error" id="bk-e1" hidden>Pick a style to go on.</p>
+          <div class="bk-nav"><button class="btn btn--ink" type="button" data-next>Next: your barber<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="bk-step" data-step="2" role="group" aria-labelledby="bk-h2">
+          <p class="bk-kicker">Step 2 of 3</p>
+          <h3 class="bk-h" id="bk-h2" tabindex="-1">Pick your barber</h3>
+          <div class="bk-barbers" role="radiogroup" aria-labelledby="bk-h2" aria-describedby="bk-e2">
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Barber slot 1" data-barber="1"><span class="ava"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg></span><span><b>Your barber here<span class="sr-only"> (slot 1)</span></b><small>Name, specialty and reviews go here</small></span></label>
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Barber slot 2" data-barber="2"><span class="ava"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg></span><span><b>Your barber here<span class="sr-only"> (slot 2)</span></b><small>Name, specialty and reviews go here</small></span></label>
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Barber slot 3" data-barber="3"><span class="ava"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg></span><span><b>Your barber here<span class="sr-only"> (slot 3)</span></b><small>Name, specialty and reviews go here</small></span></label>
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Any barber"><span class="ava ava--any"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.4c1.6.9 2.7 2.9 3 5.6"/></svg></span><span><b>Any barber</b><small>The first open chair</small></span></label>
+          </div>
+          <p class="field__error" id="bk-e2" hidden>Pick a barber, or Any barber.</p>
+          <div class="bk-nav"><button class="bk-back" type="button" data-back><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><button class="btn btn--ink" type="button" data-next>Next: a time<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="bk-step" data-step="3" role="group" aria-labelledby="bk-h3">
+          <p class="bk-kicker">Step 3 of 3</p>
+          <h3 class="bk-h" id="bk-h3" tabindex="-1">Pick a time</h3>
+          <p class="bk-sub" id="bk-days-l">Day</p>
+          <div class="bk-days" role="radiogroup" aria-labelledby="bk-days-l" data-bk-days></div>
+          <p class="bk-sub" id="bk-times-l">Time</p>
+          <div class="bk-times" role="radiogroup" aria-labelledby="bk-times-l"><label class="bk-chip"><input type="radio" name="bk-time" value="9:00 AM" data-min="540"><span>9:00 AM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="10:00 AM" data-min="600"><span>10:00 AM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="11:30 AM" data-min="690"><span>11:30 AM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="1:00 PM" data-min="780"><span>1:00 PM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="2:30 PM" data-min="870"><span>2:30 PM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="4:00 PM" data-min="960"><span>4:00 PM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="5:30 PM" data-min="1050"><span>5:30 PM</span></label></div>
+          <p class="bk-sample">Sample times. Your real schedule connects here.</p>
+          <p class="field__error" id="bk-e3" hidden>Pick a day and a time.</p>
+          <div class="bk-fields">
+            <div class="field"><label for="bk-name">Your name</label>
+              <input id="bk-name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+              <p class="field__error" id="bk-name-err" hidden>Write your name, so they know who is booking.</p></div>
+            <div class="field"><label for="bk-phone">Phone number</label>
+              <input id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="bk-phone-err">
+              <p class="field__error" id="bk-phone-err" hidden>Write a phone number they can reach you on.</p></div>
+          </div>
+          <div class="bk-nav"><button class="bk-back" type="button" data-back><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><button class="btn btn--accent" type="submit">Book it<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="bk-done" data-bk-done hidden tabindex="-1" aria-labelledby="bk-done-h">
+          <span class="bk-done__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 class="bk-h" id="bk-done-h" style="margin-top:0">Your sample booking</h3>
+          <dl class="bk-sum">
+            <dt>Style</dt><dd data-sum="style"></dd>
+            <dt>Barber</dt><dd data-sum="barber"></dd>
+            <dt>When</dt><dd data-sum="when"></dd>
+          </dl>
+          <p class="bk-note">This is a sample. On Persell&#39;s Hair Team's real site, this books straight into their calendar.</p>
+          <p class="bk-sub" style="font-weight:400;color:var(--muted)">Nothing you typed was sent anywhere.</p>
+          <button class="bk-back" type="button" data-bk-restart>Start over</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-bk-live></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="close" id="contact" aria-labelledby="close-h">
+  <div class="close__frame">
+    <img src="assets/img/photo-f115366318.webp" srcset="assets/img/photo-f115366318-500.webp 500w, assets/img/photo-f115366318-960.webp 960w, assets/img/photo-f115366318.webp 1280w" sizes="(max-width: 899px) calc(100vw * 2.50), 100vw" width="1280" height="853" alt="A barber in a mask cutting a smiling client&#39;s hair, seen past another client in a striped cape" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber at work" style="object-position: 62% 50%">
+    <div class="close__body">
+      <h2 class="h2" id="close-h">Book your next cut with Persell&#39;s Hair Team</h2>
+      <p class="lede">Booking takes about a minute and works at any hour.</p>
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="#quote">Book your next cut<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--glass" href="tel:+19524456080">Call (952) 445-6080</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <div class="foot__grid">
+      <div><a class="logo" href="#top"><span class="mono" aria-hidden="true" data-initial>Persell&#39;s Hair Team</span><span>Persell&#39;s Hair Team</span></a><p style="margin-top:12px">Haircuts and styling in Shakopee</p></div>
+      <div><h3>Pages</h3><ul><li><a href="#styles">Styles</a></li><li><a href="#team">Team</a></li><li><a href="#work">Work</a></li><li><a href="#quote">Book</a></li></ul></div>
+      <div><h3>Phone</h3><ul><li><a href="tel:+19524456080">(952) 445-6080</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>Sample website made by PRXY Designs for Persell&#39;s Hair Team. Not the official site.</span>
+      <a href="credits.html">Photographs via Wikimedia Commons</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--accent" href="tel:+19524456080"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+  <a class="btn btn--glass" href="#quote">Book a cut</a>
+</nav>
+
+<script>
+// Page motion and the form check. Everything here only adds to a page that already reads fully without it.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // monogram: the first letter of the business name
+  document.querySelectorAll('[data-initial]').forEach(el => { el.textContent = (el.textContent.trim().match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase(); });
+
+  // the hero name: shrink until its longest word fits, then split into words that rise out of their slot
+  const name = document.querySelector('[data-split]');
+  const fit = () => { name.style.fontSize = ''; let s = parseFloat(getComputedStyle(name).fontSize);
+    while (name.scrollWidth > name.clientWidth + 1 && s > 26) { s -= 2; name.style.fontSize = s + 'px'; } };
+  fit(); addEventListener('resize', fit);
+  if (!reduce) {
+    let i = 0; const words = name.textContent.trim().split(/\s+/); name.textContent = '';
+    const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = words.join(' '); name.append(said);
+    words.forEach((w, n) => { const o = document.createElement('span'); o.className = 'sw-o'; o.setAttribute('aria-hidden', 'true'); const s = document.createElement('span'); s.className = 'sw-i'; s.textContent = w;
+      s.style.setProperty('--i', i++); o.append(s); name.append(o); if (n < words.length - 1) name.append(' '); });
+    name.closest('.hero').classList.add('go');
+  }
+
+  // the hero loop: the portrait cut on phones, the wide one elsewhere; paused off screen; never with reduced motion
+  const v = document.querySelector('.hero video');
+  if (v && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+    v.muted = true;
+    v.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? v.dataset.videoP : v.dataset.videoL;
+    v.preload = 'auto';
+    v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
+    new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+  }
+
+  // header: turns solid once the hero has gone by
+  const top = document.querySelector('[data-top]'), hero = document.querySelector('.hero');
+  const notice = top.querySelector('.notice');
+  const setH = () => top.style.setProperty('--notice-h', notice.offsetHeight + 'px'); setH(); addEventListener('resize', setH);
+  // solid once less than 140px of the hero is left on screen, so the sample notice is always seen first
+  new IntersectionObserver(([e]) => top.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-140px 0px 0px 0px', threshold: 0 })
+    .observe(hero);
+
+  // real numbers only: the rating counts up from zero the first time it is seen (the number is in the page already)
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const end = parseFloat(el.dataset.count); if (reduce || !Number.isFinite(end)) return;
+    const dec = (el.dataset.count.split('.')[1] || '').length;
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const tick = t => { const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
+        el.textContent = (end * ease).toFixed(dec); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); }, { threshold: .6 }).observe(el);
+  });
+
+  // styles menu: a Book link starts the request with the style's name, if the box is still empty
+  const need = document.getElementById('f-need');
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', () => { if (need && !need.value.trim()) need.value = a.dataset.book + ', '; }));
+
+  // the sample form: check the three fields; when they pass, sample-form.js says what the real site would do
+  document.querySelectorAll('form[data-sample-form]').forEach(form => {
+    const fields = [...form.querySelectorAll('[required]')];
+    const check = f => { const ok = f.value.trim().length > (f.type === 'tel' ? 6 : 0);
+      f.setAttribute('aria-invalid', String(!ok)); document.getElementById(f.getAttribute('aria-describedby')).hidden = ok; return ok; };
+    fields.forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
+    form.addEventListener('submit', e => {
+      const bad = fields.filter(f => !check(f));
+      if (bad.length) { e.preventDefault(); bad[0].focus(); }
+    });
+  });
+})();
+</script>
+<!-- the sample form: runs after the check above; when the fields pass, nothing is sent and the status line says what
+     the real site would do -->
+<script type="module" src="sample-form.js"></script>
+<script>
+// The sample booking flow: style, barber, time, then name and phone. Nothing is sent anywhere: the submit is stopped
+// and the panel says what the owner's real site would do. Without script all three steps show and the browser opens
+// sample-form.html.
+(() => {
+  const f = document.querySelector('[data-booking]');
+  if (!f) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = [...f.querySelectorAll('[data-step]')];
+  const dots = [...f.querySelectorAll('[data-step-dot]')];
+  const done = f.querySelector('[data-bk-done]'), live = f.querySelector('[data-bk-live]');
+  const picked = n => f.querySelector(`input[name="${n}"]:checked`);
+  const err = (id, on) => { f.querySelector('#' + id).hidden = !on; };
+  let cur = 1;
+
+  // the next seven days, from the visitor's own date
+  const dayBox = f.querySelector('[data-bk-days]');
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const top = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
+    const lab = document.createElement('label'); lab.className = 'bk-chip';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'bk-day'; inp.dataset.i = i;
+    inp.value = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    inp.setAttribute('aria-label', (i < 2 ? top + ', ' : '') + inp.value);
+    const s = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small');
+    b.textContent = top; sm.textContent = inp.dataset.short = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    s.append(b, sm); lab.append(inp, s); dayBox.append(lab);
+  }
+  // today: sample times already gone (or within half an hour) cannot be picked
+  const times = [...f.querySelectorAll('input[name="bk-time"]')];
+  const fitTimes = () => {
+    const day = picked('bk-day'), nowMin = today.getHours() * 60 + today.getMinutes() + 30;
+    times.forEach(t => { t.disabled = !!day && day.dataset.i === '0' && Number(t.dataset.min) < nowMin; if (t.disabled) t.checked = false; });
+  };
+  dayBox.addEventListener('change', fitTimes);
+
+  const label = el => el ? el.value : '';
+  const when = () => { const d = picked('bk-day'), t = picked('bk-time'); return d && t ? `${d.value}, ${t.value}` : ''; };
+  const whenShort = () => { const d = picked('bk-day'), t = picked('bk-time'); return d && t ? `${d.dataset.short}, ${t.value}` : d ? d.dataset.short : ''; };
+  const paintDots = n => dots.forEach(d => {
+    const k = Number(d.dataset.stepDot);
+    if (k === n) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    d.dataset.state = k < n ? 'done' : '';
+    d.querySelector('[data-dot-v]').textContent = k === 1 ? label(picked('bk-style')) : k === 2 ? label(picked('bk-barber')) : whenShort();
+  });
+  const bringIntoView = () => { if (f.getBoundingClientRect().top < 60) f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+  const show = (n, focus = true) => {
+    cur = n;
+    steps.forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+    done.hidden = true;
+    paintDots(n);
+    live.textContent = `Step ${n} of 3`;
+    if (focus) { bringIntoView(); steps[n - 1].querySelector('.bk-h').focus({ preventScroll: true }); }
+  };
+
+  // each step: Next needs a choice there; choosing clears the step's message
+  f.addEventListener('change', e => {
+    if (e.target.name === 'bk-style') err('bk-e1', false);
+    if (e.target.name === 'bk-barber') err('bk-e2', false);
+    if (picked('bk-day') && picked('bk-time')) err('bk-e3', false);
+    paintDots(cur);
+  });
+  f.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+    if (cur === 1 && !picked('bk-style')) { err('bk-e1', true); f.querySelector('input[name="bk-style"]').focus(); return; }
+    if (cur === 2 && !picked('bk-barber')) { err('bk-e2', true); f.querySelector('input[name="bk-barber"]').focus(); return; }
+    show(cur + 1);
+  }));
+  f.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(cur - 1)));
+
+  // name and phone: the same check as the call-back form
+  const fields = [f.querySelector('#bk-name'), f.querySelector('#bk-phone')];
+  const check = el => { const ok = el.value.trim().length > (el.type === 'tel' ? 6 : 0);
+    el.setAttribute('aria-invalid', String(!ok)); err(el.getAttribute('aria-describedby'), !ok); return ok; };
+  fields.forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); }));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault(); // a sample: nothing leaves the page
+    if (!picked('bk-style')) { show(1); err('bk-e1', true); return; }
+    if (!picked('bk-barber')) { show(2); err('bk-e2', true); return; }
+    const timeOk = !!(picked('bk-day') && picked('bk-time'));
+    err('bk-e3', !timeOk);
+    const bad = fields.filter(el => !check(el));
+    if (!timeOk) { (picked('bk-day') ? f.querySelector('input[name="bk-time"]:not(:disabled)') : f.querySelector('input[name="bk-day"]')).focus(); return; }
+    if (bad.length) { bad[0].focus(); return; }
+    f.querySelector('[data-sum="style"]').textContent = picked('bk-style').value;
+    f.querySelector('[data-sum="barber"]').textContent = picked('bk-barber').value;
+    f.querySelector('[data-sum="when"]').textContent = when();
+    steps.forEach(s => { s.hidden = true; });
+    dots.forEach(d => { d.removeAttribute('aria-current'); d.dataset.state = 'done'; });
+    done.hidden = false;
+    live.textContent = done.querySelector('.bk-note').textContent;
+    bringIntoView(); done.focus({ preventScroll: true });
+  });
+  f.querySelector('[data-bk-restart]').addEventListener('click', () => {
+    f.reset(); fields.forEach(el => el.removeAttribute('aria-invalid')); fitTimes();
+    ['bk-e1', 'bk-e2', 'bk-e3', 'bk-name-err', 'bk-phone-err'].forEach(id => err(id, false));
+    show(1);
+  });
+
+  // jumps from the page: Book on the styles menu picks that style; Book with this barber picks that barber slot
+  const jump = (input, step) => (e) => {
+    if (!input) return;
+    e.preventDefault();
+    input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true }));
+    show(step, false);
+    f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    input.focus({ preventScroll: true });
+  };
+  const styleInputs = [...f.querySelectorAll('input[name="bk-style"]')];
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click',
+    jump(styleInputs.find(i => i.value.toLowerCase() === a.dataset.book.toLowerCase()), 1)));
+  document.querySelectorAll('[data-book-barber]').forEach(a => a.addEventListener('click',
+    jump(f.querySelector(`input[data-barber="${a.dataset.bookBarber}"]`), 2)));
+
+  show(1, false);
+})();
+</script>
+<script defer src="chat.js" data-business="Persell&#39;s Hair Team" data-niche="haircuts" data-phone="(952) 445-6080"></script>
+</body>
+</html>
