@@ -272,6 +272,121 @@ input, textarea { caret-color: var(--accent-deep); }
 @media (min-width: 600px) { .form { grid-template-columns: 1fr 1fr; } .field--full, .form .btn, .form__status { grid-column: 1 / -1; } }
 @media (min-width: 900px) { .quote .wrap { grid-template-columns: 1fr minmax(0, 520px); align-items: center; gap: 80px; } }
 
+/* a long business name ellipsizes in the footer instead of widening the page */
+.foot__grid { grid-template-columns: minmax(0, 1fr); }
+.foot__grid > div { min-width: 0; }
+.foot .logo { max-width: 100%; }
+
+/* ---------------------------------------------------------------- placeholder slots (booking niches): what the owner's real site fills in */
+.ph-tag { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.ph-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent-deep); }
+.ava { display: grid; place-items: end center; overflow: hidden; border-radius: 50%; background: var(--surface); border: 1.5px dashed #a29d94; color: #b4aea4; }
+.ava svg { width: 78%; height: 78%; }
+
+/* ---------------------------------------------------------------- team (placeholder barbers) */
+.team__head { display: grid; gap: 0; }
+.team { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: clamp(36px, 5vw, 64px); }
+.tm { display: grid; gap: 14px; align-content: start; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 18px 40px -30px rgba(20,22,26,.35); }
+.tm__photo { position: relative; display: grid; place-items: end center; aspect-ratio: 4 / 3; border-radius: var(--r-md); overflow: hidden; color: #bdb7ad;
+  background: repeating-linear-gradient(135deg, var(--surface) 0 14px, color-mix(in srgb, var(--surface) 70%, var(--bg)) 14px 28px); border: 1.5px dashed #b0aba2; }
+.tm__photo svg { width: 46%; height: 82%; }
+.tm__photo .ph-tag { position: absolute; left: 12px; top: 12px; background: var(--card); }
+.tm h3 { font-size: 1.35rem; line-height: 1.2; letter-spacing: -.02em; }
+.tm__spec { color: var(--muted); font-size: 16px; margin-top: -8px; }
+.tm__rev { padding: 12px 14px; border-radius: 12px; border: 1.5px dashed #c3beb5; color: var(--muted); font-size: 15px; }
+.tm .btn { width: 100%; min-height: 50px; font-size: 16px; }
+.team__note { display: flex; justify-content: center; margin-top: 22px; }
+@media (min-width: 760px) { .team { grid-template-columns: repeat(3, 1fr); gap: 18px; } }
+@media (min-width: 900px) { .team__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 72px; } .team__head .lede { margin-top: 0; } }
+
+/* ---------------------------------------------------------------- work gallery (example photographs) */
+.work__head { display: grid; gap: 0; }
+.work__label { display: flex; align-items: center; gap: 10px; width: fit-content; margin-top: 28px; padding: 9px 14px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; }
+.work__label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.work__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 18px; }
+.work__tile { position: relative; margin: 0; aspect-ratio: 4 / 5; border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.work__tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.work__tile:hover img { transform: scale(1.05); }
+.work__tile::after { content: "Example"; position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; border-radius: 8px; background: rgba(13, 15, 18, .7); color: #fff; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+@media (min-width: 600px) { .work__grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } .work__tile { border-radius: var(--r-lg); } }
+@media (min-width: 900px) { .work__head { grid-template-columns: 1fr 1fr; align-items: end; gap: 72px; } .work__head .lede { margin-top: 0; } }
+
+/* ---------------------------------------------------------------- booking flow (sample) */
+.quote--book .wrap { align-items: start; }
+@media (min-width: 900px) { .quote--book .wrap { grid-template-columns: 1fr minmax(0, 560px); } .quote--book .wrap > .reveal { position: sticky; top: 110px; } }
+.bk { display: grid; gap: 22px; padding: clamp(20px, 3vw, 32px); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); scroll-margin-top: 84px; min-width: 0; }
+.bk-prog { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.bk-prog li { display: grid; gap: 7px; align-content: start; min-width: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.bk-prog li::before { content: ""; height: 4px; border-radius: 4px; background: #d3cec5; transition: background-color .4s var(--ease); }
+.bk-prog li[data-state="done"]::before, .bk-prog li[aria-current]::before { background: var(--accent-deep); }
+.bk-prog li[aria-current] { color: var(--ink); }
+.bk-prog__v { display: block; font-weight: 500; color: var(--muted); line-height: 1.3; overflow-wrap: anywhere; }
+.bk-prog__v:empty { display: none; }
+.bk-step { display: grid; gap: 18px; min-width: 0; }
+.js .bk-step[hidden], .bk-done[hidden] { display: none; }
+.bk-kicker { color: var(--accent-deep); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bk-h { font-size: clamp(1.45rem, 2.6vw, 1.85rem); line-height: 1.1; letter-spacing: -.025em; margin-top: -10px; }
+.bk-h:focus { outline: none; }
+.bk-h:focus-visible { outline: 3px solid var(--accent-deep); }
+.bk-sub { font-weight: 600; font-size: 15px; }
+.bk-group { display: grid; gap: 8px; }
+.bk-group + .bk-group { margin-top: 14px; }
+.bk-group__t { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.bk-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+/* every choice is a real radio button (arrow keys move within a group); the visible chip or card is its label */
+.bk-chip, .bk-card { position: relative; cursor: pointer; }
+.bk-chip input, .bk-card input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.bk-chip span { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #c9c6bf; background: var(--card);
+  font-size: 15px; font-weight: 600; line-height: 1.15; text-align: center; transition: background-color .2s, border-color .2s, color .2s; }
+.bk-chip:hover span { border-color: #8f8a82; }
+.bk-chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
+.bk-chip input:focus-visible + span, .bk-card:has(input:focus-visible) { outline: 3px solid var(--accent-deep); outline-offset: 2px; }
+.bk-chip input:disabled { cursor: not-allowed; }
+.bk-chip input:disabled + span { opacity: .4; text-decoration: line-through; border-style: dashed; }
+.bk-days { display: grid; grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 8px; }
+.bk-days .bk-chip span { display: grid; gap: 2px; width: 100%; min-height: 60px; padding: 8px 6px; border-radius: 14px; }
+.bk-days b { font-size: 13px; font-weight: 600; }
+.bk-days small { font-size: 16px; font-weight: 700; }
+.bk-times { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+.bk-times .bk-chip span { width: 100%; padding: 0 6px; border-radius: 12px; white-space: nowrap; }
+.bk-sample { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--muted); padding: 10px 12px; border-radius: 12px; background: var(--surface); }
+.bk-sample::before { content: "i"; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: #fff; font: 700 11px/1 var(--font); flex: none; margin-top: 1px; }
+.bk-barbers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.bk-card { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 16px; border: 1.5px solid #c9c6bf; background: var(--card); transition: border-color .2s, box-shadow .2s; }
+.bk-card:hover { border-color: #8f8a82; }
+.bk-card:has(input:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.bk-card:has(input:checked)::after { content: ""; position: absolute; top: 12px; right: 12px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.bk-card .ava { width: 48px; height: 48px; }
+.bk-card .ava--any { place-items: center; border-style: solid; border-color: transparent; background: var(--ink); color: #fff; }
+.bk-card .ava--any svg { width: 24px; height: 24px; }
+.bk-card b { font-size: 16px; line-height: 1.2; }
+.bk-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.bk-fields { display: grid; gap: 14px; }
+@media (min-width: 600px) { .bk-fields { grid-template-columns: 1fr 1fr; } }
+.bk-nav { display: flex; align-items: center; gap: 10px; }
+.bk-nav .btn { min-height: 52px; }
+.bk-nav [data-next], .bk-nav [type="submit"] { flex: 1; }
+@media (min-width: 600px) { .bk-nav [data-next], .bk-nav [type="submit"] { flex: 0 1 auto; margin-left: auto; min-width: 220px; } }
+.bk-back { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; padding: 0 16px; border-radius: 999px; border: 1.5px solid #c9c6bf; background: transparent; color: var(--ink); font: 600 16px/1 var(--font); cursor: pointer; }
+.bk-back:hover { border-color: var(--ink); }
+.bk .field__error { margin-top: -6px; }
+.bk-done { display: grid; gap: 16px; }
+.bk-done:focus { outline: none; }
+.bk-done__ok { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #fff; }
+.bk-done__ok svg { width: 26px; height: 26px; }
+.bk-sum { display: grid; grid-template-columns: auto 1fr; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+.bk-sum dt, .bk-sum dd { margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.bk-sum dt { color: var(--muted); font-size: 15px; padding-right: 20px; }
+.bk-sum dd { font-weight: 600; overflow-wrap: anywhere; }
+.bk-note { padding: 14px 16px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 22%, var(--bg)); border: 1px solid color-mix(in srgb, var(--accent-deep) 35%, transparent); font-weight: 600; }
+.bk-done .bk-back { justify-self: start; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .bk-step:not([hidden]), .bk-done:not([hidden]) { animation: bkin .5s var(--ease) both; }
+  @keyframes bkin { from { opacity: 0; transform: translateY(10px); } }
+}
+
 /* ---------------------------------------------------------------- close + footer */
 .close { background: var(--dark); color: #fff; padding: clamp(16px, 2vw, 24px) 0 0; }
 .close__frame { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 70svh; display: flex; align-items: flex-end; isolation: isolate; margin-inline: clamp(8px, 1.5vw, 24px); }
@@ -331,10 +446,10 @@ html body .pc-you { color: var(--accent-ink); }
   <div class="wrap bar">
     <a class="logo" href="#top"><span class="mono" aria-hidden="true" data-initial>Styl&#39;n by the Lake</span><span>Styl&#39;n by the Lake</span></a>
     <nav class="links" aria-label="Main">
-      <a href="#how">How it works</a>
-      <a href="#services">Services</a>
       <a href="#styles">Styles</a>
-      <a href="#quote">Book a cut</a>
+      <a href="#team">Team</a>
+      <a href="#work">Work</a>
+      <a href="#quote">Book</a>
     </nav>
     <a class="btn btn--accent" href="tel:+16514643062"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>(651) 464-3062</a>
     <a class="call-sm" href="tel:+16514643062" aria-label="Call Styl&#39;n by the Lake at (651) 464-3062"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
@@ -352,7 +467,7 @@ html body .pc-you { color: var(--accent-ink); }
     <div class="wrap hero__inner">
       <div>
         <h1 id="hero-h"><span class="h-name" data-split>Styl&#39;n by the Lake</span><span class="h-sub rise" style="--d:1">Haircuts and styling in Forest Lake</span></h1>
-        <p class="hero__lead rise" style="--d:2">Book your next cut with Styl&#39;n by the Lake. Say what you would like and when suits you, and they call you back to set a time. The form takes a minute, day or night.</p>
+        <p class="hero__lead rise" style="--d:2">Pick a style, pick your barber, pick a time. Book your next cut with Styl&#39;n by the Lake in about a minute, day or night.</p>
         <div class="hero__cta rise" style="--d:3">
           <a class="btn btn--accent" href="#quote">Book your next cut<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="btn btn--glass" href="tel:+16514643062">Call (651) 464-3062</a>
@@ -371,11 +486,11 @@ html body .pc-you { color: var(--accent-ink); }
     <section class="sec" id="how" aria-labelledby="how-h">
       <div class="wrap">
         <h2 class="sr-only" id="how-h">How it works</h2>
-        <p class="statement reveal">Remember you need a cut at eleven at night? Ask then. Leave your name, your number and what you would like done, and the request goes straight to Styl&#39;n by the Lake&#39;s <strong>phone</strong>.</p>
+        <p class="statement reveal">Remember you need a cut at eleven at night? Book it then. Pick the style, the barber and the time, and it goes straight into Styl&#39;n by the Lake&#39;s <strong>calendar</strong>.</p>
         <ol class="steps">
-          <li class="step reveal"><h3>Tell us what you need</h3><p>Use the form or the chat, at any hour. It takes about a minute.</p></li>
-          <li class="step reveal"><h3>Styl&#39;n by the Lake calls you back</h3><p>Your name, number and request go straight to their phone.</p></li>
-          <li class="step reveal"><h3>Settle on a time</h3><p>Say what you would like done and pick a time that works for you.</p></li>
+          <li class="step reveal"><h3>Pick a style</h3><p>From the menu, at any hour. Booking takes about a minute.</p></li>
+          <li class="step reveal"><h3>Pick your barber</h3><p>Choose who cuts your hair, or take the first open chair.</p></li>
+          <li class="step reveal"><h3>Pick a time</h3><p>Choose a day and a time, and it goes straight into Styl&#39;n by the Lake's calendar.</p></li>
         </ol>
       </div>
     </section>
@@ -384,7 +499,7 @@ html body .pc-you { color: var(--accent-ink); }
       <div class="wrap svc">
         <div>
           <h2 class="h2 reveal" id="services-h">Cuts and styling at Styl&#39;n by the Lake</h2>
-          <p class="lede">Name any of these in your request, or say what you want in your own words.</p>
+          <p class="lede">Pick any of these when you book, or ask the chat about anything else.</p>
           <ul class="rows">
             <li><a href="#quote"><span>Hair Stylists</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
             <li><a href="#quote"><span>Barbers</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
@@ -402,7 +517,7 @@ html body .pc-you { color: var(--accent-ink); }
           <div class="board__head">
             <p class="board__eyebrow">On the board</p>
             <h2 class="h2" id="styles-h">Styles menu</h2>
-            <p class="board__line">Pick a style, tap Book, and say when suits you.</p>
+            <p class="board__line">Pick a style and tap Book. Your barber and time come next.</p>
           </div>
           <div class="board__cols">
           <div class="mb-group"><h3>Cuts</h3><ul><li><span class="mb-name">Classic cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Classic cut">Book<span class="sr-only">: Classic cut</span></a></li><li><span class="mb-name">Skin fade</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Skin fade">Book<span class="sr-only">: Skin fade</span></a></li><li><span class="mb-name">Taper fade</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Taper fade">Book<span class="sr-only">: Taper fade</span></a></li><li><span class="mb-name">Buzz cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Buzz cut">Book<span class="sr-only">: Buzz cut</span></a></li><li><span class="mb-name">Crew cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Crew cut">Book<span class="sr-only">: Crew cut</span></a></li><li><span class="mb-name">Scissor cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Scissor cut">Book<span class="sr-only">: Scissor cut</span></a></li><li><span class="mb-name">Kids cut</span><span class="mb-dots" aria-hidden="true"></span><a class="mb-book" href="#quote" data-book="Kids cut">Book<span class="sr-only">: Kids cut</span></a></li></ul></div>
@@ -420,11 +535,64 @@ html body .pc-you { color: var(--accent-ink); }
       </div>
     </section>
 
+    <!-- the team: three placeholder slots. We know none of the shop's barbers, so no names, faces or reviews. -->
+    <section class="sec" id="team" aria-labelledby="team-h" style="padding-top: 0">
+      <div class="wrap">
+        <div class="team__head">
+          <h2 class="h2 reveal" id="team-h">Meet the team</h2>
+          <p class="lede">Pick the barber you like, or book with whoever has the first open chair.</p>
+        </div>
+        <ul class="team">
+          <li class="tm reveal">
+            <div class="tm__photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg><span class="ph-tag">Photo goes here</span></div>
+            <h3>Barber name</h3>
+            <p class="tm__spec">Specialties</p>
+            <p class="tm__rev">Reviews from Google go here</p>
+            <a class="btn btn--ink" href="#quote" data-book-barber="1">Book with this barber<span class="sr-only"> (barber slot 1)</span></a>
+          </li>
+          <li class="tm reveal">
+            <div class="tm__photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg><span class="ph-tag">Photo goes here</span></div>
+            <h3>Barber name</h3>
+            <p class="tm__spec">Specialties</p>
+            <p class="tm__rev">Reviews from Google go here</p>
+            <a class="btn btn--ink" href="#quote" data-book-barber="2">Book with this barber<span class="sr-only"> (barber slot 2)</span></a>
+          </li>
+          <li class="tm reveal">
+            <div class="tm__photo"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg><span class="ph-tag">Photo goes here</span></div>
+            <h3>Barber name</h3>
+            <p class="tm__spec">Specialties</p>
+            <p class="tm__rev">Reviews from Google go here</p>
+            <a class="btn btn--ink" href="#quote" data-book-barber="3">Book with this barber<span class="sr-only"> (barber slot 3)</span></a>
+          </li>
+        </ul>
+        <p class="team__note"><span class="ph-tag">Your real team, photos and reviews go here.</span></p>
+      </div>
+    </section>
+
+    <!-- the work: the niche's licensed stand-in photographs (credited on credits.html), labeled as examples -->
+    <section class="sec" id="work" aria-labelledby="work-h" style="padding-top: 0">
+      <div class="wrap">
+        <div class="work__head">
+          <h2 class="h2 reveal" id="work-h">Our work</h2>
+          <p class="lede">Fresh cuts, fades and color from the chair.</p>
+        </div>
+        <p class="work__label">Example photos. Your real cuts go here.</p>
+        <div class="work__grid">
+          <figure class="work__tile"><img src="assets/img/photo-f116674925.webp" srcset="assets/img/photo-f116674925-500.webp 500w, assets/img/photo-f116674925-960.webp 960w, assets/img/photo-f116674925.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="A barber with tattooed hands shaping a seated client&#39;s hairline" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber shaping a hairline" style="object-position: 78% 50%"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f115366318.webp" srcset="assets/img/photo-f115366318-500.webp 500w, assets/img/photo-f115366318-960.webp 960w, assets/img/photo-f115366318.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="A barber in a mask cutting a smiling client&#39;s hair, seen past another client in a striped cape" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber at work" style="object-position: 62% 50%"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f116674937.webp" srcset="assets/img/photo-f116674937-500.webp 500w, assets/img/photo-f116674937-960.webp 960w, assets/img/photo-f116674937.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="Close view of hands pulling strands of hair through a highlighting cap" loading="lazy" decoding="async" data-source="stand-in" data-subject="hair color under a highlight cap"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f63286540.webp" srcset="assets/img/photo-f63286540-500.webp 500w, assets/img/photo-f63286540-960.webp 960w, assets/img/photo-f63286540.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1280" height="853" alt="Black and white photo of a stylist working on a client&#39;s long curly hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="stylist working on curly hair"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f116618024.webp" srcset="assets/img/photo-f116618024-500.webp 500w, assets/img/photo-f116618024-960.webp 960w, assets/img/photo-f116618024-1280.webp 1280w, assets/img/photo-f116618024.webp 1920w" sizes="(max-width: 599px) calc(50vw * 1.88), calc(33vw * 1.88)" width="1920" height="1280" alt="A barber trimming the hair at the back of a client&#39;s neck with scissors" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber trimming a neckline" style="object-position: 58% 40%"></figure>
+          <figure class="work__tile"><img src="assets/img/photo-f66692090.webp" srcset="assets/img/photo-f66692090-500.webp 500w, assets/img/photo-f66692090-960.webp 960w, assets/img/photo-f66692090.webp 1280w" sizes="(max-width: 599px) calc(50vw * 1.67), calc(33vw * 1.67)" width="1280" height="960" alt="Two black hair-washing basins with chrome taps on a wooden counter" loading="lazy" decoding="async" data-source="stand-in" data-subject="salon wash basins"></figure>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="checklist" aria-labelledby="checklist-h" style="padding-top: 0">
       <div class="wrap check">
         <div>
-          <h2 class="h2 reveal" id="checklist-h">What to put in a booking request</h2>
-          <p class="lede">What you would like done, the days and times that suit you, and whether you have a barber or stylist in mind. If you have a photo of a style you like, say so.</p>
+          <h2 class="h2 reveal" id="checklist-h">Not sure what to ask for?</h2>
+          <p class="lede">Ask the chat at any hour, or book a time and talk it through in the chair. If you have a photo of a style you like, bring it along.</p>
         </div>
         <div class="pair">
           <figure class="drift"><img src="assets/img/photo-f116674937.webp" srcset="assets/img/photo-f116674937-500.webp 500w, assets/img/photo-f116674937-960.webp 960w, assets/img/photo-f116674937.webp 1280w" sizes="(max-width: 899px) calc(50vw * 2.00), calc(30vw * 2.00)" width="1280" height="853" alt="Close view of hands pulling strands of hair through a highlighting cap" loading="lazy" decoding="async" data-source="stand-in" data-subject="hair color under a highlight cap"></figure>
@@ -436,28 +604,78 @@ html body .pc-you { color: var(--accent-ink); }
 
   
 
-  <section class="sec quote" id="quote" aria-labelledby="quote-h">
+  <section class="sec quote quote--book" id="quote" aria-labelledby="quote-h">
     <figure class="quote__bg drift"><img src="assets/img/photo-f63286540.webp" srcset="assets/img/photo-f63286540-500.webp 500w, assets/img/photo-f63286540-960.webp 960w, assets/img/photo-f63286540.webp 1280w" sizes="(max-width: 899px) calc(100vw * 3.75), 100vw" width="1280" height="853" alt="Black and white photo of a stylist working on a client&#39;s long curly hair" loading="lazy" decoding="async" data-source="stand-in" data-subject="stylist working on curly hair"></figure>
     <div class="wrap">
       <div class="reveal">
         <h2 class="h2" id="quote-h">Book your next cut</h2>
-        <p class="lede">Send your name, your number and a line about the cut you want, so Styl&#39;n by the Lake can call you back with a time.</p>
+        <p class="lede">Three quick steps: a style, a barber and a time. Then your name and number, and you are booked.</p>
         <a class="quote__call" href="tel:+16514643062"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Or call (651) 464-3062</a>
       </div>
-      <!-- The sample form: no field has a name, so nothing typed can ever be sent anywhere. Without script the
-           browser opens sample-form.html, which says what the status line says after a submit. -->
-      <form class="form" action="sample-form.html" method="get" novalidate data-sample-form>
-        <div class="field"><label for="f-name">Your name</label>
-          <input id="f-name" type="text" autocomplete="name" required aria-describedby="f-name-err">
-          <p class="field__error" id="f-name-err" hidden>Write your name, so they know who is asking.</p></div>
-        <div class="field"><label for="f-phone">Phone number</label>
-          <input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err">
-          <p class="field__error" id="f-phone-err" hidden>Write a phone number they can call you back on.</p></div>
-        <div class="field field--full"><label for="f-need">What you need</label>
-          <textarea id="f-need" rows="4" required aria-describedby="f-need-err"></textarea>
-          <p class="field__error" id="f-need-err" hidden>Write a line about what you would like, like a fade and a beard trim on Saturday morning.</p></div>
-        <button class="btn btn--accent" type="submit">Send my booking request<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-        <p class="form__status" role="status" data-form-status></p>
+      <!-- The sample booking flow. Nothing is ever sent: script stops the submit and shows what the real site
+           would do; the name and phone fields have no names, and without script the browser opens sample-form.html.
+           The barbers are empty slots and the times are samples: we know neither. -->
+      <form class="bk" id="book" action="sample-form.html" method="get" novalidate data-booking aria-label="Book a cut (sample)">
+        <ol class="bk-prog" aria-label="Booking progress">
+          <li data-step-dot="1" aria-current="step"><span>1. Style</span><span class="bk-prog__v" data-dot-v></span></li>
+          <li data-step-dot="2"><span>2. Barber</span><span class="bk-prog__v" data-dot-v></span></li>
+          <li data-step-dot="3"><span>3. Time</span><span class="bk-prog__v" data-dot-v></span></li>
+        </ol>
+        <div class="bk-step" data-step="1" role="group" aria-labelledby="bk-h1">
+          <p class="bk-kicker">Step 1 of 3</p>
+          <h3 class="bk-h" id="bk-h1" tabindex="-1">Pick a style</h3>
+          <div role="radiogroup" aria-labelledby="bk-h1" aria-describedby="bk-e1">
+            <div class="bk-group"><p class="bk-group__t">Cuts</p><div class="bk-chips"><label class="bk-chip"><input type="radio" name="bk-style" value="Classic cut"><span>Classic cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Skin fade"><span>Skin fade</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Taper fade"><span>Taper fade</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Buzz cut"><span>Buzz cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Crew cut"><span>Crew cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Scissor cut"><span>Scissor cut</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Kids cut"><span>Kids cut</span></label></div></div>
+            <div class="bk-group"><p class="bk-group__t">Beard &amp; shave</p><div class="bk-chips"><label class="bk-chip"><input type="radio" name="bk-style" value="Beard trim"><span>Beard trim</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Line-up"><span>Line-up</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Hot towel shave"><span>Hot towel shave</span></label></div></div>
+            <div class="bk-group"><p class="bk-group__t">Color &amp; styling</p><div class="bk-chips"><label class="bk-chip"><input type="radio" name="bk-style" value="Color"><span>Color</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Highlights"><span>Highlights</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Blowout"><span>Blowout</span></label><label class="bk-chip"><input type="radio" name="bk-style" value="Styling"><span>Styling</span></label></div></div>
+          </div>
+          <p class="field__error" id="bk-e1" hidden>Pick a style to go on.</p>
+          <div class="bk-nav"><button class="btn btn--ink" type="button" data-next>Next: your barber<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="bk-step" data-step="2" role="group" aria-labelledby="bk-h2">
+          <p class="bk-kicker">Step 2 of 3</p>
+          <h3 class="bk-h" id="bk-h2" tabindex="-1">Pick your barber</h3>
+          <div class="bk-barbers" role="radiogroup" aria-labelledby="bk-h2" aria-describedby="bk-e2">
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Barber slot 1" data-barber="1"><span class="ava"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg></span><span><b>Your barber here<span class="sr-only"> (slot 1)</span></b><small>Name, specialty and reviews go here</small></span></label>
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Barber slot 2" data-barber="2"><span class="ava"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg></span><span><b>Your barber here<span class="sr-only"> (slot 2)</span></b><small>Name, specialty and reviews go here</small></span></label>
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Barber slot 3" data-barber="3"><span class="ava"><svg viewBox="0 0 64 64" aria-hidden="true" fill="currentColor"><circle cx="32" cy="23" r="12"/><path d="M8 62c1.6-14 11.4-22 24-22s22.4 8 24 22z"/></svg></span><span><b>Your barber here<span class="sr-only"> (slot 3)</span></b><small>Name, specialty and reviews go here</small></span></label>
+            <label class="bk-card"><input type="radio" name="bk-barber" value="Any barber"><span class="ava ava--any"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-6 6.5-6s5.9 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.4c1.6.9 2.7 2.9 3 5.6"/></svg></span><span><b>Any barber</b><small>The first open chair</small></span></label>
+          </div>
+          <p class="field__error" id="bk-e2" hidden>Pick a barber, or Any barber.</p>
+          <div class="bk-nav"><button class="bk-back" type="button" data-back><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><button class="btn btn--ink" type="button" data-next>Next: a time<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="bk-step" data-step="3" role="group" aria-labelledby="bk-h3">
+          <p class="bk-kicker">Step 3 of 3</p>
+          <h3 class="bk-h" id="bk-h3" tabindex="-1">Pick a time</h3>
+          <p class="bk-sub" id="bk-days-l">Day</p>
+          <div class="bk-days" role="radiogroup" aria-labelledby="bk-days-l" data-bk-days></div>
+          <p class="bk-sub" id="bk-times-l">Time</p>
+          <div class="bk-times" role="radiogroup" aria-labelledby="bk-times-l"><label class="bk-chip"><input type="radio" name="bk-time" value="9:00 AM" data-min="540"><span>9:00 AM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="10:00 AM" data-min="600"><span>10:00 AM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="11:30 AM" data-min="690"><span>11:30 AM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="1:00 PM" data-min="780"><span>1:00 PM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="2:30 PM" data-min="870"><span>2:30 PM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="4:00 PM" data-min="960"><span>4:00 PM</span></label><label class="bk-chip"><input type="radio" name="bk-time" value="5:30 PM" data-min="1050"><span>5:30 PM</span></label></div>
+          <p class="bk-sample">Sample times. Your real schedule connects here.</p>
+          <p class="field__error" id="bk-e3" hidden>Pick a day and a time.</p>
+          <div class="bk-fields">
+            <div class="field"><label for="bk-name">Your name</label>
+              <input id="bk-name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+              <p class="field__error" id="bk-name-err" hidden>Write your name, so they know who is booking.</p></div>
+            <div class="field"><label for="bk-phone">Phone number</label>
+              <input id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="bk-phone-err">
+              <p class="field__error" id="bk-phone-err" hidden>Write a phone number they can reach you on.</p></div>
+          </div>
+          <div class="bk-nav"><button class="bk-back" type="button" data-back><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</button><button class="btn btn--accent" type="submit">Book it<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        </div>
+        <div class="bk-done" data-bk-done hidden tabindex="-1" aria-labelledby="bk-done-h">
+          <span class="bk-done__ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3 class="bk-h" id="bk-done-h" style="margin-top:0">Your sample booking</h3>
+          <dl class="bk-sum">
+            <dt>Style</dt><dd data-sum="style"></dd>
+            <dt>Barber</dt><dd data-sum="barber"></dd>
+            <dt>When</dt><dd data-sum="when"></dd>
+          </dl>
+          <p class="bk-note">This is a sample. On Styl&#39;n by the Lake's real site, this books straight into their calendar.</p>
+          <p class="bk-sub" style="font-weight:400;color:var(--muted)">Nothing you typed was sent anywhere.</p>
+          <button class="bk-back" type="button" data-bk-restart>Start over</button>
+        </div>
+        <p class="sr-only" aria-live="polite" data-bk-live></p>
       </form>
     </div>
   </section>
@@ -468,7 +686,7 @@ html body .pc-you { color: var(--accent-ink); }
     <img src="assets/img/photo-f115366318.webp" srcset="assets/img/photo-f115366318-500.webp 500w, assets/img/photo-f115366318-960.webp 960w, assets/img/photo-f115366318.webp 1280w" sizes="(max-width: 899px) calc(100vw * 2.50), 100vw" width="1280" height="853" alt="A barber in a mask cutting a smiling client&#39;s hair, seen past another client in a striped cape" loading="lazy" decoding="async" data-source="stand-in" data-subject="barber at work" style="object-position: 62% 50%">
     <div class="close__body">
       <h2 class="h2" id="close-h">Book your next cut with Styl&#39;n by the Lake</h2>
-      <p class="lede">Asking for a time costs nothing, and the form works at any hour.</p>
+      <p class="lede">Booking takes about a minute and works at any hour.</p>
       <div class="hero__cta">
         <a class="btn btn--accent" href="#quote">Book your next cut<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn--glass" href="tel:+16514643062">Call (651) 464-3062</a>
@@ -478,7 +696,7 @@ html body .pc-you { color: var(--accent-ink); }
   <div class="wrap foot">
     <div class="foot__grid">
       <div><a class="logo" href="#top"><span class="mono" aria-hidden="true" data-initial>Styl&#39;n by the Lake</span><span>Styl&#39;n by the Lake</span></a><p style="margin-top:12px">Haircuts and styling in Forest Lake</p></div>
-      <div><h3>Pages</h3><ul><li><a href="#how">How it works</a></li><li><a href="#services">Services</a></li><li><a href="#quote">Booking form</a></li></ul></div>
+      <div><h3>Pages</h3><ul><li><a href="#styles">Styles</a></li><li><a href="#team">Team</a></li><li><a href="#work">Work</a></li><li><a href="#quote">Book</a></li></ul></div>
       <div><h3>Phone</h3><ul><li><a href="tel:+16514643062">(651) 464-3062</a></li></ul></div>
     </div>
     <div class="legal">
@@ -562,6 +780,124 @@ html body .pc-you { color: var(--accent-ink); }
 <!-- the sample form: runs after the check above; when the fields pass, nothing is sent and the status line says what
      the real site would do -->
 <script type="module" src="sample-form.js"></script>
+<script>
+// The sample booking flow: style, barber, time, then name and phone. Nothing is sent anywhere: the submit is stopped
+// and the panel says what the owner's real site would do. Without script all three steps show and the browser opens
+// sample-form.html.
+(() => {
+  const f = document.querySelector('[data-booking]');
+  if (!f) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const steps = [...f.querySelectorAll('[data-step]')];
+  const dots = [...f.querySelectorAll('[data-step-dot]')];
+  const done = f.querySelector('[data-bk-done]'), live = f.querySelector('[data-bk-live]');
+  const picked = n => f.querySelector(`input[name="${n}"]:checked`);
+  const err = (id, on) => { f.querySelector('#' + id).hidden = !on; };
+  let cur = 1;
+
+  // the next seven days, from the visitor's own date
+  const dayBox = f.querySelector('[data-bk-days]');
+  const today = new Date();
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+    const top = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short' });
+    const lab = document.createElement('label'); lab.className = 'bk-chip';
+    const inp = document.createElement('input'); inp.type = 'radio'; inp.name = 'bk-day'; inp.dataset.i = i;
+    inp.value = d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    inp.setAttribute('aria-label', (i < 2 ? top + ', ' : '') + inp.value);
+    const s = document.createElement('span'), b = document.createElement('b'), sm = document.createElement('small');
+    b.textContent = top; sm.textContent = inp.dataset.short = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    s.append(b, sm); lab.append(inp, s); dayBox.append(lab);
+  }
+  // today: sample times already gone (or within half an hour) cannot be picked
+  const times = [...f.querySelectorAll('input[name="bk-time"]')];
+  const fitTimes = () => {
+    const day = picked('bk-day'), nowMin = today.getHours() * 60 + today.getMinutes() + 30;
+    times.forEach(t => { t.disabled = !!day && day.dataset.i === '0' && Number(t.dataset.min) < nowMin; if (t.disabled) t.checked = false; });
+  };
+  dayBox.addEventListener('change', fitTimes);
+
+  const label = el => el ? el.value : '';
+  const when = () => { const d = picked('bk-day'), t = picked('bk-time'); return d && t ? `${d.value}, ${t.value}` : ''; };
+  const whenShort = () => { const d = picked('bk-day'), t = picked('bk-time'); return d && t ? `${d.dataset.short}, ${t.value}` : d ? d.dataset.short : ''; };
+  const paintDots = n => dots.forEach(d => {
+    const k = Number(d.dataset.stepDot);
+    if (k === n) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
+    d.dataset.state = k < n ? 'done' : '';
+    d.querySelector('[data-dot-v]').textContent = k === 1 ? label(picked('bk-style')) : k === 2 ? label(picked('bk-barber')) : whenShort();
+  });
+  const bringIntoView = () => { if (f.getBoundingClientRect().top < 60) f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
+  const show = (n, focus = true) => {
+    cur = n;
+    steps.forEach(s => { s.hidden = Number(s.dataset.step) !== n; });
+    done.hidden = true;
+    paintDots(n);
+    live.textContent = `Step ${n} of 3`;
+    if (focus) { bringIntoView(); steps[n - 1].querySelector('.bk-h').focus({ preventScroll: true }); }
+  };
+
+  // each step: Next needs a choice there; choosing clears the step's message
+  f.addEventListener('change', e => {
+    if (e.target.name === 'bk-style') err('bk-e1', false);
+    if (e.target.name === 'bk-barber') err('bk-e2', false);
+    if (picked('bk-day') && picked('bk-time')) err('bk-e3', false);
+    paintDots(cur);
+  });
+  f.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', () => {
+    if (cur === 1 && !picked('bk-style')) { err('bk-e1', true); f.querySelector('input[name="bk-style"]').focus(); return; }
+    if (cur === 2 && !picked('bk-barber')) { err('bk-e2', true); f.querySelector('input[name="bk-barber"]').focus(); return; }
+    show(cur + 1);
+  }));
+  f.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => show(cur - 1)));
+
+  // name and phone: the same check as the call-back form
+  const fields = [f.querySelector('#bk-name'), f.querySelector('#bk-phone')];
+  const check = el => { const ok = el.value.trim().length > (el.type === 'tel' ? 6 : 0);
+    el.setAttribute('aria-invalid', String(!ok)); err(el.getAttribute('aria-describedby'), !ok); return ok; };
+  fields.forEach(el => el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); }));
+
+  f.addEventListener('submit', e => {
+    e.preventDefault(); // a sample: nothing leaves the page
+    if (!picked('bk-style')) { show(1); err('bk-e1', true); return; }
+    if (!picked('bk-barber')) { show(2); err('bk-e2', true); return; }
+    const timeOk = !!(picked('bk-day') && picked('bk-time'));
+    err('bk-e3', !timeOk);
+    const bad = fields.filter(el => !check(el));
+    if (!timeOk) { (picked('bk-day') ? f.querySelector('input[name="bk-time"]:not(:disabled)') : f.querySelector('input[name="bk-day"]')).focus(); return; }
+    if (bad.length) { bad[0].focus(); return; }
+    f.querySelector('[data-sum="style"]').textContent = picked('bk-style').value;
+    f.querySelector('[data-sum="barber"]').textContent = picked('bk-barber').value;
+    f.querySelector('[data-sum="when"]').textContent = when();
+    steps.forEach(s => { s.hidden = true; });
+    dots.forEach(d => { d.removeAttribute('aria-current'); d.dataset.state = 'done'; });
+    done.hidden = false;
+    live.textContent = done.querySelector('.bk-note').textContent;
+    bringIntoView(); done.focus({ preventScroll: true });
+  });
+  f.querySelector('[data-bk-restart]').addEventListener('click', () => {
+    f.reset(); fields.forEach(el => el.removeAttribute('aria-invalid')); fitTimes();
+    ['bk-e1', 'bk-e2', 'bk-e3', 'bk-name-err', 'bk-phone-err'].forEach(id => err(id, false));
+    show(1);
+  });
+
+  // jumps from the page: Book on the styles menu picks that style; Book with this barber picks that barber slot
+  const jump = (input, step) => (e) => {
+    if (!input) return;
+    e.preventDefault();
+    input.checked = true; input.dispatchEvent(new Event('change', { bubbles: true }));
+    show(step, false);
+    f.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    input.focus({ preventScroll: true });
+  };
+  const styleInputs = [...f.querySelectorAll('input[name="bk-style"]')];
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click',
+    jump(styleInputs.find(i => i.value.toLowerCase() === a.dataset.book.toLowerCase()), 1)));
+  document.querySelectorAll('[data-book-barber]').forEach(a => a.addEventListener('click',
+    jump(f.querySelector(`input[data-barber="${a.dataset.bookBarber}"]`), 2)));
+
+  show(1, false);
+})();
+</script>
 <script defer src="chat.js" data-business="Styl&#39;n by the Lake" data-niche="haircuts" data-phone="(651) 464-3062"></script>
 </body>
 </html>
