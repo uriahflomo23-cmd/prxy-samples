@@ -12,8 +12,14 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/v2.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__prxyReady)document.documentElement.classList.add('no-reveal')},2500);</script>
+<script type="importmap">
+{ "imports": {
+    "three": "./assets/vendor/three/three.module.min.js",
+    "three/addons/": "./assets/vendor/three/"
+} }
+</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -22,7 +28,7 @@
   "description": "Websites, Google Ads and monthly website care for local businesses.",
   "telephone": "+1-763-501-5582",
   "email": "prxydesigns@gmail.com",
-  "address": { "@type": "PostalAddress", "addressLocality": "Anoka", "addressRegion": "MN", "addressCountry": "US" },
+  "address": { "@type": "PostalAddress", "streetAddress": "7776 Bunker Lake Blvd", "addressLocality": "Anoka", "addressRegion": "MN", "postalCode": "55303", "addressCountry": "US" },
   "areaServed": [
     { "@type": "AdministrativeArea", "name": "Anoka County, Minnesota" },
     { "@type": "Place", "name": "Twin Cities, Minnesota" }
@@ -34,7 +40,6 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<!-- Icon sprite -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -42,7 +47,6 @@
     <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
     <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="10.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 16.5c.6-1.6 2-2.5 3.5-2.5s2.9.9 3.5 2.5M15 9.5h3M15 13h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
-    <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20.5 20.5-4.5-4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5v5.5M12 16.5v.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
@@ -50,177 +54,143 @@
   </defs>
 </svg>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="#top" aria-label="PRXY Designs, back to top">
-        <svg aria-hidden="true"><use href="#i-mark"/></svg>
-        <span class="brand-word"><b>PRXY</b><span>Designs</span></span>
-      </a>
-      <nav class="pill-nav" aria-label="Main">
-        <span class="slider" aria-hidden="true"></span>
-        <a href="#how">How it works</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">Questions</a>
-        <a href="#start">Contact</a>
-      </nav>
-      <a class="top-call" href="tel:+17635015582"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>(763) 501-5582</span></a>
-      <a class="btn btn-ink" href="#start">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+<header class="top" id="topbar">
+  <a class="brand" href="#top" aria-label="PRXY Designs, back to top">
+    <svg aria-hidden="true"><use href="#i-mark"/></svg>
+    <span class="brand-word"><b>PRXY</b><span>Designs</span></span>
+  </a>
+  <nav class="pill-nav" aria-label="Main">
+    <span class="slider" aria-hidden="true"></span>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#faq">Questions</a>
+    <a href="#start">Contact</a>
+  </nav>
+  <a class="top-call" href="tel:+17635015582"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>(763) 501-5582</span></a>
+  <a class="btn btn-ink btn-sm" href="#start">Free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+</header>
+
+<section class="hero" id="top" aria-labelledby="hero-h">
+  <div class="stage" data-hero>
+    <p class="wordmark" aria-hidden="true"><span>PRXY</span></p>
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <img class="hero-poster" src="assets/img/hero-poster.webp" width="1200" height="1200" alt="" aria-hidden="true" decoding="async">
+
+    <div class="tag tag-tl" aria-hidden="true">
+      <span class="tiny">(01) Websites &nbsp;(02) Google Ads &nbsp;(03) Monthly care</span>
+      <span class="tiny">We build websites<br>that answer for you.</span>
+    </div>
+    <div class="tag tag-tr" aria-hidden="true">
+      <span class="thin">$0</span>
+      <span class="tiny">To see your sample site.<br>Built for your business,<br>before you pay a cent.</span>
     </div>
 
-    <div class="hero-grid">
-      <div class="hero-copy">
-        <h1 class="h-display">
-          <span class="ln"><span>See your new</span></span>
-          <span class="ln"><span>website before</span></span>
-          <span class="ln"><span>you pay<span style="color:var(--accent)">.</span></span></span>
-        </h1>
-        <p class="lede">We build a free sample website for your business. Like it, and we finish it and put it on Google. Don't, and you owe nothing.</p>
-        <div class="cta-row">
-          <a class="btn btn-ink" href="#start">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
-          <a class="btn btn-ghost" href="tel:+17635015582"><svg aria-hidden="true"><use href="#i-phone"/></svg> Call (763) 501-5582</a>
-        </div>
-        <div class="terms" aria-label="What you pay">
-          <div><b>$0</b><span>for your sample site</span></div>
-          <div><b>$500</b><span>when you say go</span></div>
-          <div><b>$500</b><span>when it's live</span></div>
-        </div>
+    <div class="hero-copy">
+      <h1 id="hero-h">See your new website before you pay<span class="dot">.</span></h1>
+      <p class="lede">We build a free sample website for your business. Like it, and we finish it and put it on Google. Don't, and you owe nothing.</p>
+      <div class="cta-row">
+        <a class="btn btn-accent" href="#start">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+        <a class="btn btn-ghost" href="tel:+17635015582"><svg aria-hidden="true"><use href="#i-phone"/></svg> (763) 501-5582</a>
       </div>
+    </div>
 
-      <figure class="mock" aria-label="Example: what a sample site for a made-up roofing company could look like, with a chat that collects a customer's name and number.">
-        <div class="browser" aria-hidden="true">
-          <div class="b-bar"><i></i><i></i><i></i><span class="b-url">Sample site · your domain here</span></div>
-          <div class="s-head">
-            <span class="s-logo"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#22313b"/><path d="M5 13 12 7l7 6M7.5 11.5V18h9v-6.5" fill="none" stroke="#f2b24a" stroke-width="1.8" stroke-linejoin="round"/></svg>Your Roofing Co.</span>
-            <span class="s-call">Call now</span>
-          </div>
-          <div class="s-hero">
-            <svg class="roof" viewBox="0 0 240 150" fill="none">
-              <path d="M8 86 120 18l112 68" stroke="#f2b24a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
-              <path d="M30 76v74M210 76v74" stroke="rgba(244,241,234,.35)" stroke-width="3"/>
-              <path d="M164 46V22h18v35" stroke="rgba(244,241,234,.35)" stroke-width="3"/>
-              <rect x="58" y="96" width="34" height="30" rx="3" stroke="rgba(244,241,234,.35)" stroke-width="3"/>
-              <rect x="134" y="96" width="34" height="54" rx="3" stroke="rgba(244,241,234,.35)" stroke-width="3"/>
-              <path d="M40 86h160" stroke="rgba(244,241,234,.18)" stroke-width="2" stroke-dasharray="6 7"/>
-            </svg>
-            <div class="s-txt">
-              <p class="s-h">Roof repair and replacement</p>
-              <p>Leaks, storm damage and new roofs. Tell us what you need.</p>
-              <span class="s-btn">Get a free quote</span>
-            </div>
-          </div>
-          <div class="s-tiles"><div>Repairs</div><div>New roofs</div><div>Gutters</div></div>
-        </div>
-
-        <div class="phone" aria-hidden="true">
-          <div class="p-screen">
-            <div class="p-top"><i><svg viewBox="0 0 24 24"><path d="M5 13 12 7l7 6M7.5 11.5V18h9v-6.5" fill="none" stroke="#f2b24a" stroke-width="2.2" stroke-linejoin="round"/></svg></i><div><b>Your Roofing Co.</b><span>Replies right away</span></div></div>
-            <div class="chat">
-              <div class="msg them">Do you fix storm damage?</div>
-              <div class="msg bot">Yes, we do. Want a free quote? Leave your name and number and we'll call you back.</div>
-              <div class="msg form"><span>Name: <b>Sam</b></span><span>Phone: <b>(763) 555-0123</b></span></div>
-              <div class="msg bot">Thanks, Sam. We'll call you soon.</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lead" aria-hidden="true">
-          <span class="label"><i></i>New lead for the owner</span>
-          <b>Sam · (763) 555-0123</b>
-          <p>Storm damage on the roof. Wants a quote.</p>
-        </div>
-
-        <figcaption class="mock-tag"><i></i>Example · made-up business</figcaption>
-      </figure>
+    <div class="hero-foot" aria-hidden="true">
+      <span class="tiny">Anoka, MN · Twin Cities + Anoka County</span>
+      <span class="tiny scroll-hint"><i></i>Scroll</span>
+      <span class="tiny hide-s">Move your mouse. The sites are samples for made-up businesses.</span>
     </div>
   </div>
-</header>
+</section>
 
 <main id="main">
   <div class="dark">
-    <div class="bar">
-      <div class="wrap">
-        <span class="label hide-s">Anoka, <em>Minnesota</em></span>
-        <a class="label" href="#why"><i><svg aria-hidden="true"><use href="#i-down"/></svg></i><span class="hide-s">Scroll down</span><span class="sr">Skip to why it matters</span></a>
-        <span class="label"><em>Twin Cities +</em> Anoka County</span>
-      </div>
-    </div>
-
     <section class="statement" id="why" aria-label="Why it matters">
       <div class="wrap">
+        <span class="kicker reveal">(Why it matters)</span>
         <p class="big">When someone needs a roofer, a cleaner or a place to eat tonight, they look you up first. No website, or an old one that's a pain on a phone, and they call the next name on the list. We build the site that gets you that call.</p>
-        <p class="after reveal">Built fast, for owners who are busy doing the work.<br><span>You see it before you pay.</span></p>
+        <p class="after reveal">Built fast, for owners who are busy doing the work. <span>You see it before you pay.</span></p>
       </div>
     </section>
 
-    <section class="get" id="what" aria-labelledby="what-h">
-      <div class="wrap">
-        <div class="panel reveal">
-          <div class="panel-intro">
-            <h2 class="h-display" id="what-h">What your site does while you work</h2>
-            <p>Every website comes with all of this, up to 5 pages, built around your business.</p>
-            <p class="fine">Want more calls on top of that? We can run your Google Ads too.</p>
-          </div>
-          <div class="cards">
-            <article class="card accent reveal d1">
-              <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
-              <h3>Answers customers 24/7</h3>
-              <p>A chat on your site answers the usual questions at 6 a.m., at 11 p.m., and while you're up on a ladder.</p>
-            </article>
-            <article class="card reveal d2">
-              <svg class="ic" aria-hidden="true"><use href="#i-user"/></svg>
-              <h3>Gets you their name and number</h3>
-              <p>Anyone interested can leave their name and phone number. The site collects it for you, so you can call them back.</p>
-            </article>
-            <article class="card reveal d2">
-              <svg class="ic" aria-hidden="true"><use href="#i-mobile"/></svg>
-              <h3>Works on any phone</h3>
-              <p>Easy to read on a small screen, with a quote form and your number one tap away.</p>
-            </article>
-            <article class="card light reveal d3">
-              <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
-              <h3>Set up on Google</h3>
-              <p>We do the Google setup, so people searching for what you do can find you.</p>
-            </article>
-          </div>
+    <section class="does" id="what" aria-labelledby="what-h">
+      <div class="wrap does-grid">
+        <div class="does-copy">
+          <span class="kicker reveal">(What it does)</span>
+          <h2 class="h2 reveal" id="what-h">Your site works while you&nbsp;work.</h2>
+          <p class="sub reveal">Every website comes with all of this, up to 5 pages, built around your business.</p>
+          <ol class="feats">
+            <li class="reveal">
+              <span class="n">A</span>
+              <div><h3>Gets you the call</h3><p>Your number one tap away on every page, plus a quote form that's easy on a phone.</p></div>
+            </li>
+            <li class="reveal">
+              <span class="n">B</span>
+              <div><h3>Answers customers 24/7</h3><p>A chat on your site answers the usual questions at 6 a.m., at 11 p.m., and while you're up on a ladder.</p></div>
+            </li>
+            <li class="reveal">
+              <span class="n">C</span>
+              <div><h3>Collects their name and number</h3><p>Anyone interested can leave their name and phone number. The site collects it for you, so you can call them back.</p></div>
+            </li>
+            <li class="reveal">
+              <span class="n">D</span>
+              <div><h3>Set up on Google</h3><p>We do the Google setup, so people searching for what you do can find you. Want more calls? We can run your Google Ads too.</p></div>
+            </li>
+          </ol>
         </div>
+
+        <figure class="demo" aria-label="Example chat on a sample site for a made-up roofing company. A customer asks about storm damage, the chat answers and collects their name and number, and the owner gets a new lead.">
+          <div class="phone" aria-hidden="true">
+            <div class="p-top"><i></i><div><b>Your Roofing Co.</b><span>Replies right away</span></div></div>
+            <div class="chat">
+              <div class="msg them">Do you fix storm damage?</div>
+              <div class="msg bot">Yes, we do. Want a free quote? Leave your name and number and we'll call you back.</div>
+              <div class="msg them form"><span>Name: <b>Sam</b></span><span>Phone: <b>(763) 555-0123</b></span></div>
+              <div class="msg bot">Thanks, Sam. We'll call you soon.</div>
+            </div>
+          </div>
+          <div class="lead-pop" aria-hidden="true">
+            <span class="tiny"><i></i>New lead for the owner</span>
+            <b>Sam · (763) 555-0123</b>
+            <span>Storm damage on the roof. Wants a quote.</span>
+          </div>
+          <figcaption class="tiny">Example · made-up business</figcaption>
+        </figure>
       </div>
     </section>
   </div>
 
   <div class="sheet">
-    <section class="sec" id="how" aria-labelledby="how-h">
+    <section class="sec how" id="how" aria-labelledby="how-h">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <h2 class="h-display" id="how-h">Four steps.<br>You see it first.</h2>
-          </div>
-          <p>You never pay for something you haven't seen.</p>
+        <div class="sec-head">
+          <span class="kicker reveal">(How it works)</span>
+          <h2 class="h2 reveal" id="how-h">Four steps. You see it&nbsp;first.</h2>
+          <p class="reveal">You never pay for something you haven't seen.</p>
         </div>
-        <ol class="steps">
+        <ol class="steps" data-steps>
           <li class="reveal">
             <span class="n">01</span>
+            <div class="pay"><b>$0</b><span>Free</span></div>
             <h3>We build your sample site</h3>
             <p>A real website for your business, built free, so you can click around and decide for yourself.</p>
-            <div class="pay"><b>$0</b><span>Free</span></div>
           </li>
-          <li class="reveal d1">
+          <li class="reveal">
             <span class="n">02</span>
+            <div class="pay"><b>$500</b><span>Deposit to start</span></div>
             <h3>You like it. We finish it.</h3>
             <p>Pay the $500 deposit and we finish the site with your details.</p>
-            <div class="pay"><b>$500</b><span>Deposit to start</span></div>
           </li>
-          <li class="reveal d2">
+          <li class="reveal">
             <span class="n">03</span>
+            <div class="pay"><b>$500</b><span>At launch</span></div>
             <h3>It goes live</h3>
             <p>Your site goes live on your own domain and on Google. Then you pay the other $500.</p>
-            <div class="pay"><b>$500</b><span>At launch</span></div>
           </li>
-          <li class="reveal d3">
+          <li class="reveal">
             <span class="n">04</span>
+            <div class="pay"><b class="opt">Optional</b><span>Monthly, your call</span></div>
             <h3>We look after it</h3>
             <p>Monthly care and Google Ads, if you want them.</p>
-            <div class="pay"><b class="opt">Optional</b><span>Monthly, your call</span></div>
           </li>
         </ol>
       </div>
@@ -228,15 +198,14 @@
 
     <section class="sec" id="pricing" aria-labelledby="price-h">
       <div class="wrap">
-        <div class="sec-head reveal">
-          <div>
-            <h2 class="h-display" id="price-h">Three prices.<br>That's the list.</h2>
-          </div>
-          <p>The website is a one-time cost. Care and ads are monthly, and both are optional.</p>
+        <div class="sec-head">
+          <span class="kicker reveal">(Pricing)</span>
+          <h2 class="h2 reveal" id="price-h">Three prices. That's the&nbsp;list.</h2>
+          <p class="reveal">The website is a one-time cost. Care and ads are monthly, and both are optional.</p>
         </div>
         <div class="prices">
-          <article class="price main reveal">
-            <span class="label">Website</span>
+          <article class="price main reveal" data-tilt>
+            <span class="tiny">Website</span>
             <div class="amt"><b>$1,000</b><span>one time</span></div>
             <p class="split">$500 to start. $500 when it goes live.</p>
             <ul>
@@ -246,10 +215,10 @@
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>AI chat that answers customers 24/7</li>
               <li><svg aria-hidden="true"><use href="#i-check"/></svg>Google setup</li>
             </ul>
-            <a class="btn btn-bone" href="#start">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            <a class="btn btn-accent" href="#start">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
           </article>
-          <article class="price reveal d1">
-            <span class="label">Care plan</span>
+          <article class="price reveal" data-tilt>
+            <span class="tiny">Care plan</span>
             <div class="amt"><b>$149</b><span>/ month</span></div>
             <p class="split">We keep your site running and up to date.</p>
             <ul>
@@ -260,8 +229,8 @@
             </ul>
             <p class="note">Optional.</p>
           </article>
-          <article class="price reveal d2">
-            <span class="label">Google Ads</span>
+          <article class="price reveal" data-tilt>
+            <span class="tiny">Google Ads</span>
             <div class="amt"><b>$175</b><span>/ month + ad spend</span></div>
             <p class="split">We set up and run your Google Ads.</p>
             <ul>
@@ -275,26 +244,31 @@
       </div>
     </section>
 
-    <section class="who" aria-labelledby="who-h">
+    <section class="sec who" aria-labelledby="who-h">
       <div class="wrap">
-        <h2 class="sr" id="who-h">Who it's for</h2>
+        <div class="sec-head">
+          <span class="kicker reveal">(Who it's for)</span>
+          <h2 class="h2 reveal" id="who-h">For local businesses that want more&nbsp;calls.</h2>
+        </div>
         <ul class="who-list">
           <li class="reveal"><b>Roofers</b><span>Quote requests while you're up on a job.</span></li>
           <li class="reveal"><b>Contractors</b><span>Show what you do and get the call.</span></li>
-          <li class="reveal"><b>Cleaners</b><span>Take quote requests at any hour.</span></li>
+          <li class="reveal"><b>Cleaning</b><span>Take quote requests at any hour.</span></li>
+          <li class="reveal"><b>Barbers &amp; salons</b><span>Your hours, your prices and a way to book, on one page.</span></li>
           <li class="reveal"><b>Restaurants</b><span>Hours, menu and your number, easy to find.</span></li>
           <li class="reveal more"><b>+ Your shop</b><span>Any local business that wants more calls.</span></li>
         </ul>
       </div>
     </section>
 
-    <section class="faq" id="faq" aria-labelledby="faq-h">
+    <section class="sec faq" id="faq" aria-labelledby="faq-h">
       <div class="wrap faq-grid">
-        <div class="faq-side reveal">
-          <h2 class="h-display" id="faq-h">Straight answers</h2>
-          <p>Something else on your mind? Call or text <a href="tel:+17635015582">(763) 501-5582</a>, or email <a href="mailto:prxydesigns@gmail.com">prxydesigns@gmail.com</a>.</p>
+        <div class="faq-side">
+          <span class="kicker reveal">(Questions)</span>
+          <h2 class="h2 reveal" id="faq-h">Straight answers.</h2>
+          <p class="reveal">Something else on your mind? Call or text <a href="tel:+17635015582">(763) 501-5582</a>, or email <a href="mailto:prxydesigns@gmail.com">prxydesigns@gmail.com</a>.</p>
         </div>
-        <div class="qa reveal d1">
+        <div class="qa reveal">
           <details>
             <summary>Is the sample site really free? <i aria-hidden="true"></i></summary>
             <div class="a"><p>Yes. We build it and show it to you. You only pay if you want us to finish it.</p></div>
@@ -328,16 +302,17 @@
     </section>
   </div>
 
-  <section class="dark sheet contact" id="start" aria-labelledby="start-h">
+  <section class="dark contact" id="start" aria-labelledby="start-h">
     <div class="wrap contact-grid">
-      <div class="contact-copy reveal">
-        <h2 class="h-display" id="start-h">Let's build<br>yours first.</h2>
-        <p>Tell us about your business. We'll build a sample site and show it to you. Rather talk? Call or text.</p>
-        <a class="call-big" href="tel:+17635015582"><small>Call or text</small><b>(763) 501-5582</b></a>
-        <span class="mail">Or email <a href="mailto:prxydesigns@gmail.com">prxydesigns@gmail.com</a></span>
+      <div class="contact-copy">
+        <span class="kicker reveal">(Start here)</span>
+        <h2 class="h2 reveal" id="start-h">Let's build yours&nbsp;first.</h2>
+        <p class="reveal">Tell us about your business. We'll build a sample site and show it to you. Rather talk? Call or text.</p>
+        <a class="call-big reveal" href="tel:+17635015582"><small>Call or text</small><b>(763) 501-5582</b></a>
+        <span class="mail reveal">Or email <a href="mailto:prxydesigns@gmail.com">prxydesigns@gmail.com</a></span>
       </div>
 
-      <form class="form reveal d1" id="lead-form" novalidate>
+      <form class="form reveal" id="lead-form" novalidate>
         <h3>Get my free sample site</h3>
         <p class="sub">Six quick questions. No payment, no card.</p>
         <div class="fields">
@@ -371,7 +346,7 @@
             <input id="f-site" name="currentWebsite" type="text" inputmode="url" autocomplete="url" placeholder="Leave blank if you don't have one">
           </div>
         </div>
-        <button class="btn btn-bone" type="submit"><span class="btn-text">Get my free sample site</span> <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+        <button class="btn btn-accent" type="submit"><span class="btn-text">Get my free sample site</span> <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
         <div class="status" id="form-status" role="status" aria-live="polite"></div>
         <p class="fine">We only use this to get in touch about your sample site. <a href="privacy.html">Privacy</a></p>
       </form>
@@ -399,6 +374,7 @@
         <p>7776 Bunker Lake Blvd<br>Anoka, MN 55303</p>
       </div>
     </div>
+    <p class="foot-mark" aria-hidden="true">PRXY</p>
     <div class="foot-base">
       <span>&copy; <span id="yr">2026</span> PRXY Designs</span>
       <a href="privacy.html">Privacy</a>
@@ -407,11 +383,13 @@
 </footer>
 
 <div class="stick" id="stick" aria-hidden="true">
-  <a class="btn btn-bone" href="#start" tabindex="-1">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+  <a class="btn btn-accent" href="#start" tabindex="-1">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
   <a class="callc" href="tel:+17635015582" tabindex="-1" aria-label="Call (763) 501-5582"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
 </div>
 
 <script src="assets/js/lead.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/motion.js" defer></script>
+<script type="module" src="assets/js/hero3d.js"></script>
 </body>
 </html>
