@@ -4,14 +4,14 @@
  * "activate" email to that inbox; requests are delivered once it is confirmed.
  * On any failure the form shows "Call or text us at (763) 463-0767".
  *
- * data = { businessName, name, phone, email, trade, currentWebsite }
+ * data = { businessName, name, phone, email, trade, currentWebsite, frontDesk }
  */
 function submitLead(data) {
   return fetch('https://formsubmit.co/ajax/prxydesigns@gmail.com', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
     body: JSON.stringify({
-      _subject: 'New sample site request: ' + (data.businessName || 'website form'),
+      _subject: 'New sample site request: ' + (data.businessName || 'website form') + (data.frontDesk ? ' (+ AI Front Desk)' : ''),
       _template: 'table',
       _captcha: 'false',
       _replyto: data.email || '',
@@ -20,7 +20,8 @@ function submitLead(data) {
       'Phone': data.phone || '',
       'Email': data.email || '',
       'What they do': data.trade || '',
-      'Current website': data.currentWebsite || ''
+      'Current website': data.currentWebsite || '',
+      'Wants AI Front Desk info': data.frontDesk ? 'Yes' : 'No'
     })
   }).then(function (r) {
     if (!r.ok) throw new Error('HTTP ' + r.status);

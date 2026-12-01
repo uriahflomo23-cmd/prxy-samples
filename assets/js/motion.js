@@ -30,16 +30,14 @@
   update();
 
   /* Chat demo plays once when it comes into view */
-  var demo = d.querySelector('.demo');
-  if (demo) {
-    if (reduce || !('IntersectionObserver' in window)) demo.classList.add('play');
-    else {
-      var io = new IntersectionObserver(function (e) {
-        if (e[0].isIntersecting) { demo.classList.add('play'); io.disconnect(); }
-      }, { threshold: 0.35 });
-      io.observe(demo);
-    }
-  }
+  /* ...and so do the Front Desk steps and example texts */
+  d.querySelectorAll('.demo, [data-play]').forEach(function (el) {
+    if (reduce || !('IntersectionObserver' in window)) { el.classList.add('play'); return; }
+    var io = new IntersectionObserver(function (e) {
+      if (e[0].isIntersecting) { el.classList.add('play'); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(el);
+  });
 
   /* Gentle 3D tilt on price cards (mouse only) */
   if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

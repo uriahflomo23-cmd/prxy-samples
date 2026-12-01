@@ -88,6 +88,11 @@
   /* Lead form */
   var form = d.getElementById('lead-form');
   if (!form) return;
+
+  /* "Ask about the Front Desk" links tick the box on the form */
+  d.querySelectorAll('[data-fd]').forEach(function (a) {
+    a.addEventListener('click', function () { if (form.elements.frontDesk) form.elements.frontDesk.checked = true; });
+  });
   var status = d.getElementById('form-status');
   var btn = form.querySelector('button[type="submit"]');
   var btnText = btn.querySelector('.btn-text');
@@ -129,7 +134,8 @@
       phone: form.elements.phone.value.trim(),
       email: form.elements.email.value.trim(),
       trade: form.elements.trade.value.trim(),
-      currentWebsite: form.elements.currentWebsite.value.trim()
+      currentWebsite: form.elements.currentWebsite.value.trim(),
+      frontDesk: !!(form.elements.frontDesk && form.elements.frontDesk.checked)
     };
 
     btn.disabled = true;
