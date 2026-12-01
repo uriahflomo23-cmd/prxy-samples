@@ -123,7 +123,8 @@
   const meP = () => Q.person(S.session.user);
 
   /* ---------- website bookings (written by the public demo site) ---------- */
-  const SERVICE = {
+  const PKS = NL.PACK || null;
+  const SERVICE = PKS ? PKS.service : {
     'Storm damage': ['Storm & hail repair', 4500], 'Leak': ['Leak repair', 900], 'New roof': ['Roof replacement', 15000],
     'Siding or gutters': ['Gutters', 2600], 'Ice dams': ['Ice dam removal', 650]
   };
@@ -134,7 +135,8 @@
     let last = null;
     box.forEach(b => {
       if (!b || !b.id || S.imported.includes(b.id)) return;
-      const [type, value] = SERVICE[b.service] || ['Roof inspection', 1500];
+      const [type, value] = SERVICE[b.service] || (PKS ? PKS.defaultType : ['Roof inspection', 1500]);
+      const visit = PKS ? PKS.visit : 'Free inspection';
       let created = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(b.createdAt || '') ? b.createdAt : NL.stamp(now());
       if (new Date() < now() && P(created) < now()) created = NL.stamp(now()); // early-morning demo clock
       const lid = 'L' + (++S.seq.lead), jid = 'J' + (++S.seq.job);
@@ -147,15 +149,15 @@
         jobType: type, value, stage: 'new', created, hot: b.service === 'Leak' || b.service === 'Storm damage',
         note: String(b.notes || '').slice(0, 500) || 'No notes.', jobIds: [jid], quoteAt: null,
         timeline: [
-          { at: created, type: 'globe', text: 'Booked a free inspection on your website (' + b.service + ').', auto: true },
+          { at: created, type: 'globe', text: b.kind === 'request' ? 'Sent a request on your website: "' + String(b.notes || '').slice(0, 120) + '"' : 'Booked a ' + visit.toLowerCase() + ' on your website (' + b.service + ').', auto: true },
           { at: created, type: 'booking', text: 'Added to the calendar: ' + dayLabel(P(date + 'T' + start), true) + ' at ' + hm(start) + '.', auto: true },
           { at: created, type: 'text', text: 'Confirmation text sent to the customer automatically.', auto: true },
           { at: created, type: 'notify', text: 'You were texted a summary of this booking.', auto: true }
         ]
       };
       S.leads.unshift(lead);
-      S.jobs.push({ id: jid, leadId: lid, customer: name, phone: lead.phone, address: addr, date, start, end, title: 'Free inspection', type, crew: ['erik'], bookedBy: 'website', bookedAt: created, status: 'scheduled', note: lead.note });
-      S.messages.push({ id: 'M' + (++S.seq.msg), channel: 'office', from: 'ai', at: created, text: 'New free inspection booked on the website by ' + name + '.', job: jid });
+      S.jobs.push({ id: jid, leadId: lid, customer: name, phone: lead.phone, address: addr, date, start, end, title: visit, type, crew: ['erik'], bookedBy: 'website', bookedAt: created, status: 'scheduled', note: lead.note });
+      S.messages.push({ id: 'M' + (++S.seq.msg), channel: 'office', from: 'ai', at: created, text: 'New ' + visit.toLowerCase() + ' booked on the website by ' + name + '.', job: jid });
       S.imported.push(b.id);
       last = lead;
     });
@@ -213,22 +215,22 @@
       <div>
       <form class="login__card" id="login-form">
         <div class="login__brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#121211"/><path fill="#f1efe9" fill-rule="evenodd" d="M9 7h8.5a6.5 6.5 0 0 1 0 13H13.5v5H9zm4.5 4.2v4.6h4a2.3 2.3 0 0 0 0-4.6z"/><circle cx="23.5" cy="23.5" r="2.6" fill="#ff5a1f"/></svg><span><b>PRXY</b> Command Center</span></div>
-        <h1>Sign in to Northline Roofing</h1>
+        <h1>Sign in to ${esc(NL.BIZ)}</h1>
         <p class="login__sub">Your private back office. Customers never see this.</p>
         <fieldset class="roles" style="border:0;padding:0">
           <legend class="sr">Choose a demo account</legend>
           <label class="role"><input type="radio" name="role" value="owner" checked><span class="av av--erik">EH</span><span><b>Erik Halvorsen · Owner</b><small>Admin. Sees everything: money, leads, calls, the team and Ask AI.</small></span><span class="tick" aria-hidden="true"></span></label>
           <label class="role"><input type="radio" name="role" value="crew"><span class="av av--tony">TR</span><span><b>Tony Ruiz · Employee</b><small>Crew lead. Sees his own jobs, the team chat and the customer contact for his jobs. No money.</small></span><span class="tick" aria-hidden="true"></span></label>
         </fieldset>
-        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" value="erik@northline.example" autocomplete="off" readonly></div>
+        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" value="${NL.SHORT === 'Northline' ? 'erik@northline.example' : 'erik@example.com'}" autocomplete="off" readonly></div>
         <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" value="demo-password" autocomplete="off" readonly></div>
         <button class="btn btn--dark" type="submit">Sign in ${ico('arrow')}</button>
         <p class="login__fine">Demo login with sample accounts. No real accounts or data.</p>
       </form>
-      <p class="login__side">Two sides, one system: customers book on the <a href="../../work/northline-roofing/#quote">public website</a>; the business runs everything from here.</p>
+      <p class="login__side">Two sides, one system: customers book on the <a href="${NL.SITE}">public website</a>; the business runs everything from here.</p>
       </div>`;
     const f = $('#login-form');
-    f.addEventListener('change', () => { f.querySelector('#l-email').value = f.role.value === 'owner' ? 'erik@northline.example' : 'tony@northline.example'; });
+    f.addEventListener('change', () => { f.querySelector('#l-email').value = f.role.value === 'owner' ? (NL.SHORT === 'Northline' ? 'erik@northline.example' : 'erik@example.com') : (NL.SHORT === 'Northline' ? 'tony@northline.example' : 'tony@example.com'); });
     f.addEventListener('submit', e => { e.preventDefault(); signIn(f.role.value); });
   }
   function signIn(r) {
@@ -397,14 +399,14 @@
     const sched = tj.map(j => `<li><time>${hm(j.start)}</time><a href="#/jobs/${j.id}"><b>${esc(j.title)}</b><small>${esc(j.customer)} · ${crewNames(j.crew)}</small>${bookedTag(j) ? `<span class="tags">${bookedTag(j)}</span>` : ''}</a></li>`).join('') || '<li class="empty">Nothing booked today.</li>';
     const act = activity(7).map(e => `<li><a href="${e.href}"><span class="av av--c">${initials(e.who)}</span><span class="t"><p><b>${esc(e.who)}</b> · ${esc(e.text)}</p><small>${ago(e.at)}${e.auto ? `<span class="auto">${ico('zap')}Automatic</span>` : ''}</small></span></a></li>`).join('');
     const team = NL.TEAM.filter(t => t.id !== 'ai').map(t => { const js = Q.jobsOn(dkey(today()), t.id).filter(j => j.status === 'scheduled'); return `<li><span class="av av--${t.id}">${t.initials}</span><span class="t"><b>${esc(t.name)}</b><small>${js.length ? js.map(j => `${esc(j.title)} ${hm(j.start)}`).join(', ') : t.id === 'maria' ? 'In the office' : 'No jobs today'}</small></span><span class="st ${js.length ? 'on' : ''}">${js.length ? pl(js.length, 'job') : t.role === 'Owner' ? 'Owner' : 'Free'}</span></li>`; }).join('');
-    const ql = [['../../work/northline-roofing/#quote', 'globe', 'Customer website', 1], ['#/revenue', 'dollar', 'Unpaid invoices'], ['#/calls', 'phone', 'All calls'], ['#/jobs', 'cal', 'This week'], ['#/ask', 'spark', 'Ask AI'], ['#/settings', 'gear', 'Team access']]
+    const ql = [[NL.SITE, 'globe', 'Customer website', 1], ['#/revenue', 'dollar', 'Unpaid invoices'], ['#/calls', 'phone', 'All calls'], ['#/jobs', 'cal', 'This week'], ['#/ask', 'spark', 'Ask AI'], ['#/settings', 'gear', 'Team access']]
       .map(([h, i, t, ext]) => `<a href="${h}" ${ext ? 'target="_blank" rel="noopener"' : ''}>${ico(i)}${t}</a>`).join('');
     const src = hbars(Q.sources(30).map(r => ({ ...r, label: r.key === 'ai_call' ? 'AI receptionist calls' : r.key === 'referral' ? 'Referrals' : r.label, icon: SRC_ICON[r.key] })), { hl: r => r.key === 'ai_call' });
 
     return `
       <section class="brief" aria-labelledby="brief-h">
         <h1 id="brief-h">${greet('Erik')}</h1>
-        <p class="date">${dateLine} · Northline Roofing</p>
+        <p class="date">${dateLine} · ${esc(NL.BIZ)}</p>
         <p class="brief__text">${brief}</p>
         <p class="brief__foot"><span class="auto">${ico('zap')}Nothing to type in</span>Calls, leads, bookings, texts and payments are logged for you.</p>
       </section>
@@ -430,7 +432,7 @@
     const brief = `You have <b>${pl(td.length, 'job')} today</b> and <b>${tm.length} tomorrow</b>.` + (firstJob ? ` Next up: ${esc(firstJob.title.toLowerCase())} for ${esc(firstJob.customer)} at ${hm(firstJob.start)}${td.includes(firstJob) ? '' : ' tomorrow'}, ${esc(firstJob.address.split(',')[1] || '').trim()}.` : '');
     const list = (arr, label) => `<section class="panel"><div class="panel__h"><h2>${label}</h2></div>${arr.length ? `<div class="panel__b joblist">${arr.map(jobCard).join('')}</div>` : '<p class="empty">No jobs.</p>'}</section>`;
     const msgs = S.messages.filter(m => m.channel === 'crew').slice(-3).map(m => msgHtml(m)).join('');
-    return `<section class="brief"><h1>${greet(me.name)}</h1><p class="date">${dateLine} · Northline Roofing</p><p class="brief__text">${brief}</p><p class="brief__foot"><span class="auto">${ico('lock')}Employee view</span>You see your jobs, the team chat and the customer contact for your jobs.</p></section>
+    return `<section class="brief"><h1>${greet(me.name)}</h1><p class="date">${dateLine} · ${esc(NL.BIZ)}</p><p class="brief__text">${brief}</p><p class="brief__foot"><span class="auto">${ico('lock')}Employee view</span>You see your jobs, the team chat and the customer contact for your jobs.</p></section>
       <div class="today-grid">${list(td, 'Your jobs today')}${list(tm, 'Tomorrow')}</div>
       <section class="panel"><div class="panel__h"><h2>Latest in #crew</h2><a class="link" href="#/team">Open chat ${ico('arrow')}</a></div><div class="msgs" style="padding-top:4px">${msgs}</div></section>`;
   }
@@ -511,7 +513,7 @@
           <button type="button" class="btn btn--sm" data-act="lead-text" data-id="${l.id}">${ico('text')}Text</button>
           ${owner ? `<button type="button" class="btn btn--sm" data-act="lead-quote" data-id="${l.id}">${ico('file')}Send quote</button>` : ''}
         </div>
-        ${comp && comp.kind === 'text' ? `<form class="compose" data-form="text" data-id="${l.id}"><label class="sr" for="c-text">Text message</label><textarea id="c-text" rows="3">Hi ${esc(first(l.name))}, this is Erik with Northline Roofing. </textarea><div class="compose__row"><button type="button" class="btn btn--sm btn--ghost" data-act="compose-cancel">Cancel</button><button class="btn btn--sm btn--dark" type="submit">${ico('send')}Send text</button></div></form>` : ''}
+        ${comp && comp.kind === 'text' ? `<form class="compose" data-form="text" data-id="${l.id}"><label class="sr" for="c-text">Text message</label><textarea id="c-text" rows="3">Hi ${esc(first(l.name))}, this is Erik with ${esc(NL.BIZ)}. </textarea><div class="compose__row"><button type="button" class="btn btn--sm btn--ghost" data-act="compose-cancel">Cancel</button><button class="btn btn--sm btn--dark" type="submit">${ico('send')}Send text</button></div></form>` : ''}
         ${comp && comp.kind === 'quote' ? `<form class="compose" data-form="quote" data-id="${l.id}"><label for="c-amt" style="font-size:13px;font-weight:600">Quote amount ($)</label><input id="c-amt" inputmode="numeric" value="${l.value}"><div class="compose__row"><button type="button" class="btn btn--sm btn--ghost" data-act="compose-cancel">Cancel</button><button class="btn btn--sm btn--dark" type="submit">${ico('send')}Send quote</button></div></form>` : ''}
         <p class="muted" style="font-size:12px;margin-top:10px">Demo: these buttons only add a line to the timeline. Nothing is sent.</p>
       </div>
@@ -539,7 +541,7 @@
         ${l ? `<a href="#/leads/${l.id}"><span class="ic ic--orange">${ico('users')}</span><span class="t"><b>Lead: ${esc(l.name)}</b><small>${esc(l.jobType)} · ${stageName(l.stage)}</small></span>${ico('right', 'chev')}</a>` : ''}
         ${j ? `<a href="#/jobs/${j.id}"><span class="ic ic--good">${ico('cal')}</span><span class="t"><b>Appointment: ${esc(j.title)}</b><small>${dayLabel(P(j.date + 'T' + j.start), true)}, ${hm(j.start)}</small></span>${ico('right', 'chev')}</a>` : ''}
       </div></div>` : ''}
-      ${c.textBack ? `<div class="box"><h3>${ico('text')}Text-back conversation</h3><div class="tx">${c.textBack.map(t => `<p class="${t.dir === 'out' ? 'ai' : 'caller'}"><small>${t.dir === 'out' ? 'Northline (automatic)' : esc(first(c.caller))} · ${clock(P(t.at))}</small>${esc(t.text)}</p>`).join('')}</div></div>` : ''}
+      ${c.textBack ? `<div class="box"><h3>${ico('text')}Text-back conversation</h3><div class="tx">${c.textBack.map(t => `<p class="${t.dir === 'out' ? 'ai' : 'caller'}"><small>${t.dir === 'out' ? esc(NL.SHORT) + ' (automatic)' : esc(first(c.caller))} · ${clock(P(t.at))}</small>${esc(t.text)}</p>`).join('')}</div></div>` : ''}
       ${c.duration ? `<div class="box"><h3>${ico('mic')}Recording</h3><div class="player"><button type="button" disabled aria-label="Play recording (not available in the demo)">${ico('play')}</button><div class="wave" aria-hidden="true">${bars}</div></div><small>Recordings appear here. This demo has no audio.</small></div>` : ''}
       ${c.transcript.length ? `<div class="box"><h3>${ico('file')}Transcript</h3><div class="tx">${c.transcript.map(t => `<p class="${t.who}"><small>${t.who === 'ai' ? 'AI receptionist' : esc(first(c.caller))}</small>${esc(t.text)}</p>`).join('')}</div></div>` : ''}`;
   }
@@ -565,17 +567,20 @@
         <section class="panel calls-pane" aria-label="Call details"><div class="det">${sel ? callDetail(sel) : ''}</div></section>
       </div>`;
   };
-  const SIMS = [
+  const SIMS0 = [
     { caller: 'Laura Benson', ph: '0192', addr: '2615 Thornbush Ct, Andover, MN', town: 'Andover', type: 'Leak repair', value: 900, outcome: 'booked', hot: true, off: 1, start: '15:00', title: 'Leak inspection',
       summary: 'Water stain spreading on the bedroom ceiling. Booked a leak inspection for tomorrow 3:00 PM. Prefers texts.',
-      tr: [['ai', 'Thanks for calling Northline Roofing. This is the virtual assistant. How can I help?'], ['caller', 'Hi, there\'s a water stain spreading on my bedroom ceiling.'], ['ai', 'Sorry about that. I can book an inspection. Tomorrow at 3:00 PM is open. Does that work?'], ['caller', 'Yes, that works. I\'m Laura Benson, 2615 Thornbush Court in Andover.'], ['ai', 'You\'re booked, Laura. You\'ll get a text confirmation in a moment.']] },
+      tr: [['ai', 'Thanks for calling Northline Roofing. This is the virtual assistant. How can I help?'], ['caller', 'Hi, there\'s a water stain spreading on my bedroom ceiling.'], ['ai', 'Sorry about that. I can book an inspection. What day and time works best for you?'], ['caller', 'Tomorrow afternoon if you can.'], ['ai', 'Tomorrow at 3:00 PM is open. Does that work?'], ['caller', 'Yes, that works. I\'m Laura Benson, 2615 Thornbush Court in Andover.'], ['ai', 'You\'re booked, Laura. You\'ll get a text confirmation in a moment.']] },
     { caller: 'Ed Novotny', ph: '0115', addr: '930 Quarry Hill Rd, Ramsey, MN', town: 'Ramsey', type: 'Storm & hail repair', value: 3800, outcome: 'message', hot: false,
       summary: 'Wind tore a few shingles off the back side. Wants a price. Asked for a call after 5 PM.',
       tr: [['ai', 'Thanks for calling Northline Roofing. This is the virtual assistant. How can I help?'], ['caller', 'The wind took some shingles off the back of my house. What would that cost?'], ['ai', 'It depends on the damage, so Erik will call you with a price. When is a good time?'], ['caller', 'After 5. Ed Novotny, 930 Quarry Hill Road, Ramsey.'], ['ai', 'Got it, Ed. Erik will call after 5 PM.']] },
     { caller: 'Sophie Tran', ph: '0127', addr: '48 Lantern Ct, Champlin, MN', town: 'Champlin', type: 'Gutters', value: 2800, outcome: 'booked', hot: false, off: 2, start: '11:00', title: 'Gutter estimate',
       summary: 'Wants new seamless gutters with guards before spring. Booked an estimate.',
-      tr: [['ai', 'Thanks for calling Northline Roofing. This is the virtual assistant. How can I help?'], ['caller', 'I\'d like a quote for new gutters with guards.'], ['ai', 'Happy to help. I can book a free estimate. Is 11:00 AM in two days okay?'], ['caller', 'Sure. Sophie Tran, 48 Lantern Court in Champlin.'], ['ai', 'You\'re all set, Sophie. A confirmation text is on its way.']] }
+      tr: [['ai', 'Thanks for calling Northline Roofing. This is the virtual assistant. How can I help?'], ['caller', 'I\'d like a quote for new gutters with guards.'], ['ai', 'Happy to help. I can book a free estimate. What day and time is good for you?'], ['caller', 'Later this week, late morning.'], ['ai', 'I have 11:00 AM in two days. Does that work?'], ['caller', 'Sure. Sophie Tran, 48 Lantern Court in Champlin.'], ['ai', 'You\'re all set, Sophie. A confirmation text is on its way.']] }
   ];
+  const SIMS = PKS ? PKS.sims.map((x, i) => Object.assign({}, SIMS0[i], { type: x.type, value: x.value, outcome: x.outcome, title: x.title || SIMS0[i].title, summary: x.summary,
+    tr: [['ai', 'Thanks for calling ' + NL.BIZ + '. This is the virtual assistant. How can I help?'], ...x.transcript.map(([w, t]) => [w, String(t).replace(/\{BIZ\}/g, NL.BIZ)])] }))
+    : SIMS0.map(x => Object.assign({}, x, { tr: x.tr.map(([w, t]) => [w, t.replace('Northline Roofing', NL.BIZ)]) }));
   function simulateCall() {
     const k = (S.seq.call - 100) % SIMS.length, s = SIMS[k];
     const at = NL.stamp(now()), cid = 'C' + (++S.seq.call), lid = 'L' + (++S.seq.lead);
@@ -762,7 +767,7 @@
           <li><span class="t"><b>Team chat</b><small>Always on</small></span><button type="button" class="switch" role="switch" aria-checked="true" disabled aria-label="Team chat, always on"></button></li>
         </ul><p class="muted" style="font-size:12.5px;padding:0 16px 14px">Tip: switch to "Employee" in the dark demo bar to see Tony's view.</p></section>
         <section class="panel"><div class="panel__h"><div><h2>Connected</h2><p>What feeds this dashboard (demo)</p></div></div><ul class="conn">
-          ${[['phone', 'good', 'AI receptionist', 'Answers (763) 555-0100 day and night'], ['globe', 'good', 'Website booking + chat', 'northline-roofing example site'], ['text', 'good', 'Texting', 'Missed-call text back and reminders'], ['dollar', 'good', 'Payments', 'Card and bank payments matched to invoices']].map(([i, c, n, d]) => `<li><span class="ic ic--${c}">${ico(i)}</span><span class="t"><b>${n}</b><small>${d}</small></span><span class="pill pill--good">${ico('check')}On</span></li>`).join('')}
+          ${[['phone', 'good', 'AI receptionist', 'Answers (763) 555-0100 day and night'], ['globe', 'good', 'Website booking + chat', NL.BIZ + ' website'], ['text', 'good', 'Texting', 'Missed-call text back and reminders'], ['dollar', 'good', 'Payments', 'Card and bank payments matched to invoices']].map(([i, c, n, d]) => `<li><span class="ic ic--${c}">${ico(i)}</span><span class="t"><b>${n}</b><small>${d}</small></span><span class="pill pill--good">${ico('check')}On</span></li>`).join('')}
         </ul></section>
         <section class="panel"><div class="panel__h"><div><h2>Account</h2><p>Signed in as ${esc(meP().name)}</p></div></div><div class="panel__b"><button type="button" class="btn btn--sm" data-act="signout">${ico('out-door')}Sign out</button></div></section>
       </div>`;
@@ -812,7 +817,7 @@
     const inp = $('#q'), box = $('#results'), q = inp.value.trim().toLowerCase();
     sel = -1;
     if (!q) {
-      box.innerHTML = `<p class="res-empty">Search anything: a name, street, phone number, invoice number or a word someone said on a call. Try <b>hail</b>, <b>Andover</b> or <b>${can('revenue') ? 'INV-' + (1001 + S.invoices.length - 3) : 'Sundberg'}</b>.</p>`;
+      box.innerHTML = `<p class="res-empty">Search anything: a name, street, phone number, invoice number or a word someone said on a call. Try <b>${PKS ? esc(PKS.searchWord) : 'hail'}</b>, <b>Andover</b> or <b>${can('revenue') ? 'INV-' + (1001 + S.invoices.length - 3) : 'Sundberg'}</b>.</p>`;
       box.hidden = false; inp.setAttribute('aria-expanded', 'true'); return;
     }
     const groups = {};

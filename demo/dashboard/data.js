@@ -1,10 +1,20 @@
-/* PRXY Command Center demo: made-up data for "Northline Roofing" (fictional).
+/* PRXY Command Center demo: made-up data for "Northline Roofing" (fictional), or a trade pack (packs/*.js).
    Every person, phone number (555-01xx) and address here is invented.
    Dates are built relative to today so the demo always looks current. */
 (function () {
   const NL = (window.NL = window.NL || {});
-  NL.KEY = 'prxy-cc-northline-v1';
-  NL.INBOX = 'prxy-cc-northline-inbox'; // the public demo site writes bookings here
+  // ?biz=<name>&trade=plumbing|hvac|electrical&site=<sample-folder>&city=<town>: the same demo, branded for one prospect.
+  const qs = new URLSearchParams(location.search);
+  const PK = NL.PACK || null;
+  const slug = (qs.get('site') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80);
+  NL.BIZ = (qs.get('biz') || '').replace(/[<>"]/g, '').trim().slice(0, 60) || 'Northline Roofing';
+  NL.SHORT = NL.BIZ === 'Northline Roofing' ? 'Northline' : NL.BIZ;
+  NL.CITY = (qs.get('city') || '').replace(/[<>"]/g, '').trim().slice(0, 40) || 'Anoka';
+  NL.SITE = slug ? '../../' + slug + '/#quote' : '../../work/northline-roofing/#quote';
+  NL.QS = location.search;
+  NL.KEY = slug ? 'prxy-cc-' + slug + '-v1' : 'prxy-cc-northline-v1';
+  NL.INBOX = slug ? 'prxy-cc-' + slug + '-inbox' : 'prxy-cc-northline-inbox'; // the public demo site writes bookings here
+  const B = t => String(t).replace(/\{BIZ\}/g, NL.SHORT);
 
   const pad = n => String(n).padStart(2, '0');
   const dkey = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -35,7 +45,7 @@
     { id: 'tony', name: 'Tony Ruiz', role: 'Crew lead', initials: 'TR' },
     { id: 'jake', name: 'Jake Sorensen', role: 'Installer', initials: 'JS' },
     { id: 'maria', name: 'Maria Lopez', role: 'Office and estimates', initials: 'ML' },
-    { id: 'ai', name: 'Northline AI', role: 'Automatic updates', initials: 'AI' }
+    { id: 'ai', name: NL.SHORT + ' AI', role: 'Automatic updates', initials: 'AI' }
   ];
   NL.SOURCES = {
     ai_call: 'AI receptionist call',
@@ -88,6 +98,7 @@
     const money = n => '$' + n.toLocaleString('en-US');
 
     const leads = L.map(([id, name, ph, street, town, src, type, value, stage, off, time, hot, note]) => {
+      if (PK && PK.leads[id]) [type, value, note] = PK.leads[id];
       const created = ts(off, time);
       const t = [];
       const add = (o, hm, type, text, auto) => t.push({ at: ts(o, hm), type, text: fill(text), auto: !!auto });
@@ -100,16 +111,16 @@
       }[src];
       if (id === 'L5') {
         add(off, '05:48', 'call', 'Missed call at 5:48 AM (before the office opened).', true);
-        add(off, '05:49', 'text', 'Text-back sent automatically: "Sorry we missed you. This is Northline Roofing. How can we help?"', true);
-        add(off, '06:04', 'text', 'Megan replied: "Ice dam over the garage, water dripping inside. Can someone come out?"', false);
-        add(off, '06:10', 'booking', 'AI offered times by text. Megan picked today 1:00 PM. Ice dam removal booked.', true);
+        add(off, '05:49', 'text', 'Text-back sent automatically: "Sorry we missed you. This is ' + NL.BIZ + '. How can we help?"', true);
+        add(off, '06:04', 'text', (PK ? 'Megan replied: "' + PK.tl.L5reply + '"' : 'Megan replied: "Ice dam over the garage, water dripping inside. Can someone come out?"'), false);
+        add(off, '06:10', 'booking', (PK ? B(PK.tl.L5booked) : 'AI asked Megan by text what time works for her. She picked today 1:00 PM. Ice dam removal booked.'), true);
       } else {
         add(off, time, srcText[0], srcText[1], src !== 'referral');
       }
       add(off, time.replace(/\d\d$/, m => pad(Math.min(59, +m + 1))), 'notify', 'You were texted a summary of this lead.', true);
-      if (id === 'L1') add(off, '06:55', 'booking', 'AI booked a leak inspection for tomorrow 8:00 AM. Confirmation text sent to Karen.', true);
-      if (id === 'L2') add(off, '07:44', 'booking', 'AI booked an inspection {day:3} 10:30 AM, same time as the insurance adjuster.', true);
-      if (id === 'L3') add(off, '21:16', 'booking', 'Chat booked an estimate visit for today 3:30 PM.', true);
+      if (id === 'L1') add(off, '06:55', 'booking', (PK ? B(PK.tl.L1) : 'AI booked a leak inspection for tomorrow 8:00 AM. Confirmation text sent to Karen.'), true);
+      if (id === 'L2') add(off, '07:44', 'booking', (PK ? B(PK.tl.L2) : 'AI booked an inspection {day:3} 10:30 AM, same time as the insurance adjuster.'), true);
+      if (id === 'L3') add(off, '21:16', 'booking', (PK ? B(PK.tl.L3) : 'Chat booked an estimate visit for today 3:30 PM.'), true);
       if (stage !== 'new' || id === 'L6') {
         add(off, time.replace(/\d\d$/, m => pad(Math.min(59, +m + 2))), 'text', 'Welcome text sent automatically with a link to past jobs and reviews.', true);
       }
@@ -150,6 +161,7 @@
     const lead = id => leads.find(l => l.id === id);
     const jobs = J.map(([id, lid, off, s, e, title, crew, by, at]) => {
       const o = bo(off), l = lead(lid);
+      if (PK && PK.jobs[id]) title = PK.jobs[id];
       return {
         id, leadId: lid, customer: l.name, phone: l.phone, address: l.address, date: dkey(addDays(T, o)), start: s, end: e,
         title, type: l.jobType, crew, bookedBy: by, bookedAt: at ? ts(at[0], at[1]) : null,
@@ -159,18 +171,18 @@
     jobs.forEach(j => { const l = lead(j.leadId); (l.jobIds = l.jobIds || []).push(j.id); });
 
     /* ---------- calls from the AI receptionist ---------- */
-    const hi = ['ai', 'Thanks for calling Northline Roofing. This is the virtual assistant. How can I help?'];
+    const hi = ['ai', 'Thanks for calling ' + NL.BIZ + '. This is the virtual assistant. How can I help?'];
     const C = [
       ['C1', 0, '07:40', 'Brian Okafor', '0117', 252, 'booked', 'L2', 'J6',
-        'Hail damage on the north side from last week\'s storm. Insurance adjuster is coming {day:3} at 10:30. Booked a Northline inspection at the same time so a roofer is there. Wants a call before then.',
+        'Hail damage on the north side from last week\'s storm. Insurance adjuster is coming {day:3} at 10:30. Booked a ' + NL.SHORT + ' inspection at the same time so a roofer is there. Wants a call before then.',
         [hi, ['caller', 'Hi, we got hail damage last week. Insurance is sending an adjuster and I\'d like a roofer there too.'], ['ai', 'Sorry about the storm. We can do that. When is the adjuster coming?'], ['caller', '{day:3} at 10:30.'], ['ai', 'I can book an inspection {day:3} at 10:30 at the same time. What\'s your name and address?'], ['caller', 'Brian Okafor, 3310 Ferncliff Avenue in Coon Rapids.'], ['ai', 'Thanks, Brian. You\'re booked for {day:3} at 10:30 AM. You\'ll get a text confirmation, and Erik will call you before then.'], ['caller', 'Perfect, thanks.']]],
       ['C2', 0, '06:52', 'Karen Voss', '0148', 185, 'booked', 'L1', 'J3',
         'Water coming through the kitchen ceiling after the snow melted. Booked a leak inspection for tomorrow 8:00 AM. Bucket under it for now; not an emergency tonight.',
-        [hi, ['caller', 'Hi, I have water dripping through my kitchen ceiling. I think it\'s the roof.'], ['ai', 'I\'m sorry. Is it a steady stream, or dripping?'], ['caller', 'Dripping. I put a bucket under it.'], ['ai', 'Okay. The earliest inspection is tomorrow at 8:00 AM. Would that work?'], ['caller', 'Yes, please.'], ['ai', 'Can I get your name, address and best phone number?'], ['caller', 'Karen Voss, 1428 Juniper Ridge Road in Anoka. This number is fine.'], ['ai', 'You\'re booked for tomorrow at 8:00 AM, Karen. If it gets worse tonight, call back and press 1 for emergency tarping.']]],
+        [hi, ['caller', 'Hi, I have water dripping through my kitchen ceiling. I think it\'s the roof.'], ['ai', 'I\'m sorry. Is it a steady stream, or dripping?'], ['caller', 'Dripping. I put a bucket under it.'], ['ai', 'Okay. We can send someone to take a look. What day and time works best for you?'], ['caller', 'As soon as possible. Tomorrow morning?'], ['ai', 'Tomorrow at 8:00 AM is open. Does that work?'], ['caller', 'Yes, please.'], ['ai', 'Can I get your name, address and best phone number?'], ['caller', 'Karen Voss, 1428 Juniper Ridge Road in Anoka. This number is fine.'], ['ai', 'You\'re booked for tomorrow at 8:00 AM, Karen. If it gets worse tonight, call back and press 1 for emergency tarping.']]],
       ['C3', 0, '05:48', 'Megan Pruitt', '0183', 0, 'missed', 'L5', 'J7', 'Missed call before the office opened. Text-back went out in 1 minute. Megan replied about an ice dam over the garage and booked a time by text.', []],
       ['C4', 0, '07:15', 'Unknown caller', '0104', 108, 'answered', null, null,
-        'Asked if Northline does metal roofs. AI said yes (standing seam and steel shingles) and offered a free estimate. Caller will think about it. Didn\'t leave a name.',
-        [hi, ['caller', 'Do you guys do metal roofs?'], ['ai', 'Yes. Northline installs standing seam metal and steel shingles. Would you like a free estimate?'], ['caller', 'Not yet, just looking around. Thanks.'], ['ai', 'No problem. You can call or text this number any time.']]],
+        'Asked if ' + NL.SHORT + ' does metal roofs. AI said yes (standing seam and steel shingles) and offered a free estimate. Caller will think about it. Didn\'t leave a name.',
+        [hi, ['caller', 'Do you guys do metal roofs?'], ['ai', 'Yes. ' + NL.SHORT + ' installs standing seam metal and steel shingles. Would you like a free estimate?'], ['caller', 'Not yet, just looking around. Thanks.'], ['ai', 'No problem. You can call or text this number any time.']]],
       ['C5', -1, '19:22', 'Janet Moore', '0171', 96, 'answered', null, null,
         'Asked about payment plans after hours. AI said the office can go over options and offered a callback. She said she\'d look at the website first.',
         [hi, ['caller', 'Do you offer any kind of payment plan for a new roof?'], ['ai', 'The office can walk you through payment options. Would you like Erik to call you tomorrow?'], ['caller', 'Maybe. I\'ll look at your website first.'], ['ai', 'Sounds good. The website has a booking page for a free inspection whenever you\'re ready.']]],
@@ -183,46 +195,48 @@
       ['C8', -2, '18:47', 'Unknown caller', '0188', 0, 'missed', null, null, 'Missed call after hours. Text-back sent in 1 minute. No reply yet.', []],
       ['C9', -3, '09:12', 'Steve Mattson', '0174', 140, 'booked', 'L8', 'J8',
         'Leak around the chimney after the last rain. Booked an inspection and added him as a new lead.',
-        [hi, ['caller', 'I\'ve got a leak by my chimney after that rain.'], ['ai', 'Sorry to hear it. I can book an inspection. Does {day:-1} at 9:00 AM work?'], ['caller', 'Yes.'], ['ai', 'Name and address, please?'], ['caller', 'Steve Mattson, 618 Larkspur Lane, Anoka.'], ['ai', 'You\'re all set, Steve. You\'ll get a text confirmation.']]],
+        [hi, ['caller', 'I\'ve got a leak by my chimney after that rain.'], ['ai', 'Sorry to hear it. I can book an inspection. What day and time is good for you?'], ['caller', '{day:-1} morning if you can.'], ['ai', '{day:-1} at 9:00 AM is open. Does that work?'], ['caller', 'Yes.'], ['ai', 'Name and address, please?'], ['caller', 'Steve Mattson, 618 Larkspur Lane, Anoka.'], ['ai', 'You\'re all set, Steve. You\'ll get a text confirmation.']]],
       ['C10', -3, '14:30', 'Dave (shingle supplier)', '0130', 52, 'message', null, null,
         'Supplier: the shingle delivery for the Sundberg job moved to tomorrow morning.',
         [hi, ['caller', 'This is Dave at the supply yard. The Sundberg shingle drop moved to the morning before install.'], ['ai', 'Thanks, Dave. I\'ll pass that to Erik and the crew.']]],
       ['C11', -6, '11:02', 'Chris Bauer', '0133', 201, 'booked', 'L16', 'J13',
         'Gutters overflowing, lots of oak trees. Booked a gutter estimate. Interested in guards.',
-        [hi, ['caller', 'My gutters keep overflowing. Lots of oak trees.'], ['ai', 'Gutter guards help a lot with oak leaves. Want a free estimate?'], ['caller', 'Sure.'], ['ai', 'Booked. You\'ll get a confirmation text with the time.']]],
+        [hi, ['caller', 'My gutters keep overflowing. Lots of oak trees.'], ['ai', 'Gutter guards help a lot with oak leaves. Want a free estimate?'], ['caller', 'Sure.'], ['ai', 'What day and time works for you?'], ['caller', '{day:6}, early afternoon.'], ['ai', '{day:6} at 1:00 PM is open. Does that work?'], ['caller', 'Yes.'], ['ai', 'You\'re booked. You\'ll get a confirmation text.']]],
       ['C12', -5, '20:41', 'Unknown caller', '0155', 0, 'missed', null, null, 'Missed call after hours. Text-back sent. They replied: "Just checking prices, I\'ll call tomorrow."', []],
       ['C13', -4, '13:15', 'Pam Rudd', '0166', 88, 'answered', null, null,
-        'Asked if Northline works in Elk River. AI said yes, all of Anoka County and nearby towns, and offered a free inspection.',
-        [hi, ['caller', 'Do you work in Elk River?'], ['ai', 'Yes. Northline covers Anoka County and nearby towns, including Elk River.'], ['caller', 'Okay, good to know.']]],
+        'Asked if ' + NL.SHORT + ' works in Elk River. AI said yes, all of Anoka County and nearby towns, and offered a free inspection.',
+        [hi, ['caller', 'Do you work in Elk River?'], ['ai', 'Yes. ' + NL.SHORT + ' covers Anoka County and nearby towns, including Elk River.'], ['caller', 'Okay, good to know.']]],
       ['C14', -2, '15:20', 'Linda Carver', '0177', 102, 'answered', 'L15', null,
         'Asked if her quote includes gutters. AI said it covers the roof repair only and offered to add a gutter estimate. She said yes. Flagged for Erik.',
         [hi, ['caller', 'Does my quote include the gutters?'], ['ai', 'Your quote covers the roof repair. Would you like a gutter estimate added?'], ['caller', 'Yes, please.'], ['ai', 'Done. Erik will update your quote.']]],
       ['C15', -1, '10:05', 'Kevin Reyes', '0140', 66, 'message', 'L20', null,
         'Says he mailed the check for the storm repair invoice on Monday.',
         [hi, ['caller', 'Just letting you know I mailed the check for my roof repair.'], ['ai', 'Thank you, Kevin. I\'ll let the office know to watch for it.']]],
-      ['C16', -9, '08:44', 'Mark Ellison', '0145', 233, 'booked', 'L12', null, 'Wants a full replacement quote on a steep two-story. Booked an estimate visit.', [hi, ['caller', 'I need a quote on a new roof.'], ['ai', 'Happy to help. I can book a free estimate visit.']]],
-      ['C17', -14, '07:58', 'Kevin Reyes', '0140', 171, 'booked', 'L20', null, 'Shingles blown off after the wind storm. Booked a repair visit.', [hi, ['caller', 'The wind took a bunch of shingles off.'], ['ai', 'Let\'s get someone out. I can book a repair visit.']]],
-      ['C18', -16, '09:25', 'Heather Sundberg', '0158', 198, 'booked', 'L17', null, 'Old roof, wants a replacement quote. Booked an estimate.', [hi, ['caller', 'I think it\'s time for a new roof.'], ['ai', 'I can book a free estimate visit for you.']]]
+      ['C16', -9, '08:44', 'Mark Ellison', '0145', 233, 'booked', 'L12', null, 'Wants a full replacement quote on a steep two-story. Booked an estimate visit.', [hi, ['caller', 'I need a quote on a new roof.'], ['ai', 'Happy to help. I can book a free estimate visit. What day and time works best for you?'], ['caller', 'Any weekday morning.'], ['ai', 'Got it. You\'re booked, and you\'ll get a text with the time.']]],
+      ['C17', -14, '07:58', 'Kevin Reyes', '0140', 171, 'booked', 'L20', null, 'Shingles blown off after the wind storm. Booked a repair visit.', [hi, ['caller', 'The wind took a bunch of shingles off.'], ['ai', 'Let\'s get someone out. What day and time is good for you?'], ['caller', 'Tomorrow if possible.'], ['ai', 'Tomorrow at 9:00 AM is open. Does that work?'], ['caller', 'Yes.']]],
+      ['C18', -16, '09:25', 'Heather Sundberg', '0158', 198, 'booked', 'L17', null, 'Old roof, wants a replacement quote. Booked an estimate.', [hi, ['caller', 'I think it\'s time for a new roof.'], ['ai', 'I can book a free estimate visit. What day and time works for you?'], ['caller', 'Later this week, in the morning.'], ['ai', 'Thursday at 9:30 AM is open. Does that work?'], ['caller', 'Perfect.']]]
     ];
+    if (PK) C.forEach(c => { const p = PK.calls[c[0]]; if (!p) return; if (p.caller) c[3] = p.caller; c[9] = B(p.summary); c[10] = p.transcript.length ? [hi, ...p.transcript.map(([w, t]) => [w, B(t)])] : []; });
+    const c3 = PK ? [PK.tl.L5reply, 'Sorry about that! What day and time works best for you? We have openings today and tomorrow.'] : ['Ice dam over the garage, water dripping inside. Can someone come out?', 'Sorry about that! What day and time works best for you? We have openings today and tomorrow.'];
     const calls = C.map(([id, off, time, caller, ph, dur, outcome, leadId, jobId, summary, tr]) => ({
       id, at: ts(off, time), caller, phone: '(763) 555-' + ph, duration: dur, outcome, leadId, jobId,
       summary: fill(summary), transcript: tr.map(([who, text]) => ({ who, text: fill(text) })),
       textBack: outcome === 'missed' ? (id === 'C3'
-        ? [['out', 'Sorry we missed you. This is Northline Roofing. How can we help? Reply here or call back any time.', '05:49'], ['in', 'Ice dam over the garage, water dripping inside. Can someone come out?', '06:04'], ['out', 'We can come today at 1:00 PM or tomorrow at 3:00 PM. Which works?', '06:05'], ['in', 'Today at 1 please', '06:09'], ['out', 'You\'re booked for today at 1:00 PM. See you then!', '06:10']]
-        : id === 'C12' ? [['out', 'Sorry we missed you. This is Northline Roofing. How can we help? Reply here or call back any time.', '20:42'], ['in', 'Just checking prices, I\'ll call tomorrow', '20:50']]
-          : [['out', 'Sorry we missed you. This is Northline Roofing. How can we help? Reply here or call back any time.', '18:48']]).map(([d, text, hm]) => ({ dir: d, text, at: ts(off, hm) })) : null
+        ? [['out', 'Sorry we missed you. This is ' + NL.BIZ + '. How can we help? Reply here or call back any time.', '05:49'], ['in', c3[0], '06:04'], ['out', c3[1], '06:05'], ['in', 'Today at 1 please', '06:09'], ['out', 'You\'re booked for today at 1:00 PM. See you then!', '06:10']]
+        : id === 'C12' ? [['out', 'Sorry we missed you. This is ' + NL.BIZ + '. How can we help? Reply here or call back any time.', '20:42'], ['in', 'Just checking prices, I\'ll call tomorrow', '20:50']]
+          : [['out', 'Sorry we missed you. This is ' + NL.BIZ + '. How can we help? Reply here or call back any time.', '18:48']]).map(([d, text, hm]) => ({ dir: d, text, at: ts(off, hm) })) : null
     }));
 
     /* ---------- invoices ---------- */
-    const TYPES = [
+    const TYPES = PK ? PK.types : [
       ['Roof replacement', 9800, 24500], ['Storm & hail repair', 1400, 6800], ['Leak repair', 350, 1450],
       ['Gutters', 1500, 4200], ['Siding', 6500, 17500], ['Ice dam removal', 400, 950]
     ];
     const W = m => { // weights by calendar month (winter: ice dams, fewer roofs)
       const winter = [11, 0, 1, 2].includes(m);
-      return winter ? [1.2, 2, 4, 1, .6, 3] : [3, 3, 3.5, 2, 1.2, 0];
+      return PK ? (winter ? PK.winter : PK.summer) : winter ? [1.2, 2, 4, 1, .6, 3] : [3, 3, 3.5, 2, 1.2, 0];
     };
-    const BASE = [22000, 18000, 30000, 58000, 82000, 96000, 104000, 98000, 112000, 118000, 86000, 41000];
+    const BASE = PK ? PK.base : [22000, 18000, 30000, 58000, 82000, 96000, 104000, 98000, 112000, 118000, 86000, 41000];
     const F = ['Ann', 'Bill', 'Carol', 'Dennis', 'Erin', 'Frank', 'Gail', 'Hank', 'Ingrid', 'Jon', 'Kristin', 'Lars', 'Molly', 'Nate', 'Olivia', 'Pete', 'Rita', 'Sam', 'Tara', 'Vince', 'Wendy', 'Joel', 'Beth', 'Curt', 'Dawn', 'Eli', 'Faye', 'Glen', 'Holly', 'Ivan'];
     const S = ['Aasen', 'Berg', 'Carlson', 'Dahl', 'Ekholm', 'Fischer', 'Gronseth', 'Haugen', 'Iverson', 'Jorgenson', 'Kvale', 'Lund', 'Moe', 'Nygaard', 'Olstad', 'Pederson', 'Quist', 'Rasmussen', 'Skoglund', 'Tvedt', 'Ulland', 'Vang', 'Wahl', 'Zimmer', 'Novak', 'Klein', 'Brandvold', 'Hagen', 'Stroh', 'Lindahl'];
     const pick = a => a[Math.floor(R() * a.length)];
@@ -258,6 +272,7 @@
       ['L19', 'Nicole Ahlstrom', 'Gutters', 1325, -3, null, null, 'deposit'],
       [null, 'Gary Lindahl', 'Storm & hail repair', 3450, -24, null]
     ];
+    if (PK) hand.forEach(h => { const l = h[0] && lead(h[0]); if (l) { h[2] = l.jobType; h[3] = h[7] === 'deposit' ? Math.round(l.value / 2 / 25) * 25 : l.value; } else { h[2] = PK.gary[0]; h[3] = PK.gary[1]; } });
     hand.forEach(([lid, customer, type, amount, iss, paid, method, kind]) => inv.push({
       customer, type, amount, issued: dkey(addDays(T, iss)), due: dkey(addDays(T, iss + 10)),
       paidAt: paid === null ? null : ts(paid, '11:20'), method: method || null, leadId: lid, kind: kind || 'job'
@@ -285,7 +300,7 @@
       ['office', 'ai', 0, '06:12', 'Missed call from Megan Pruitt at 5:48 AM was texted back. She booked a time by text.', 'J7'],
       ['office', 'maria', 0, '07:20', 'Dana Whitfield from the website chat booked an estimate today at 3:30. Erik, that one\'s yours.', 'J2']
     ];
-    const messages = M.map(([ch, who, off, hm, text, job], i) => ({ id: 'M' + (i + 1), channel: ch, from: who, at: ts(off, hm), text: fill(text), job }));
+    const messages = M.map(([ch, who, off, hm, text, job], i) => ({ id: 'M' + (i + 1), channel: ch, from: who, at: ts(off, hm), text: fill(PK && PK.chat[i] ? B(PK.chat[i].replace(/^\w+: /, '')) : text), job }));
 
     return {
       v: 1, anchor: dkey(T), session: null,
