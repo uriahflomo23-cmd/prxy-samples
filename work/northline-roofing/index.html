@@ -211,6 +211,10 @@ fieldset.f{border:0;margin:0;padding:0}
 .form .btn{width:100%;margin-top:22px;min-height:60px;font-size:17px;box-shadow:0 6px 0 -2px #b9470a}
 .done{margin-top:18px;padding:16px 18px;border-radius:4px;background:var(--ink);color:var(--concrete);font-size:15.5px}
 .done:empty{display:none}
+.done b{color:#fff}
+.done a{display:inline-block;margin-top:10px;color:#fff;font-weight:600;text-underline-offset:3px;text-decoration-color:var(--orange);text-decoration-thickness:2px}
+.chips--day span{flex-direction:column;justify-content:center;min-width:64px;line-height:1.15;padding:6px 12px}
+.chips--day small{font-weight:400;font-size:12.5px}
 .fine{margin:14px 0 0;font-size:13px;color:var(--ink-2)}
 
 /* footer */
@@ -413,8 +417,8 @@ fieldset.f{border:0;margin:0;padding:0}
       <p class="hours" data-rv>Office: Mon to Fri 7 to 6, Sat 8 to 12.<br>Emergency tarping: 24/7.</p>
     </div>
     <form class="form" id="qform" novalidate data-rv>
-      <h3>Free inspection</h3>
-      <p class="sub">Takes a minute. We call you back the same day.</p>
+      <h3>Book a free inspection</h3>
+      <p class="sub">Pick a time that works. You get a text to confirm.</p>
       <div class="fields">
         <div class="f"><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" required aria-describedby="e-name"><span class="err" id="e-name"></span></div>
         <div class="f"><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="e-phone"><span class="err" id="e-phone"></span></div>
@@ -423,15 +427,28 @@ fieldset.f{border:0;margin:0;padding:0}
           <div class="chips">
             <label><input type="radio" name="issue" value="Storm damage" checked><span>Storm damage</span></label>
             <label><input type="radio" name="issue" value="Leak"><span>Leak</span></label>
+            <label><input type="radio" name="issue" value="Ice dams"><span>Ice dams</span></label>
             <label><input type="radio" name="issue" value="New roof"><span>New roof</span></label>
             <label><input type="radio" name="issue" value="Siding or gutters"><span>Siding or gutters</span></label>
           </div>
         </fieldset>
+        <fieldset class="f full"><legend>Pick a day</legend>
+          <div class="chips chips--day" id="q-days"><span class="fine" style="margin:0">Days load with the page.</span></div>
+          <span class="err" id="e-day"></span>
+        </fieldset>
+        <fieldset class="f full"><legend>Pick a time</legend>
+          <div class="chips" id="q-times">
+            <label><input type="radio" name="time" value="08:00"><span>8:00 AM</span></label>
+            <label><input type="radio" name="time" value="10:00" checked><span>10:00 AM</span></label>
+            <label><input type="radio" name="time" value="13:00"><span>1:00 PM</span></label>
+            <label><input type="radio" name="time" value="15:00"><span>3:00 PM</span></label>
+          </div>
+        </fieldset>
         <div class="f full"><label for="q-note">Anything else? <span style="font-weight:400">(optional)</span></label><textarea id="q-note" name="note" placeholder="Water stain over the kitchen after the storm"></textarea></div>
       </div>
-      <button class="btn btn-o" type="submit">Request my free inspection <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      <button class="btn btn-o" type="submit">Book my free inspection <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <div class="done" id="q-done" role="status" aria-live="polite"></div>
-      <p class="fine">Example site: this form doesn't send anything.</p>
+      <p class="fine">Example site: nothing is sent to anyone. Your booking stays in this browser so you can watch it land in the sample owner dashboard.</p>
     </form>
   </div>
 </section>
@@ -490,12 +507,27 @@ fieldset.f{border:0;margin:0;padding:0}
   // Form (example: nothing is sent)
   const f = document.getElementById('qform'), out = document.getElementById('q-done');
   const need = { name: v => v ? '' : 'Please add your name.', phone: v => v.replace(/\D/g, '').length >= 10 ? '' : 'Please add a phone number with area code.' };
+  // Next 6 open days (closed Sundays)
+  const pad = n => String(n).padStart(2, '0'), key = d => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  const days = []; for (let i = 1; days.length < 6; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); if (d.getDay() !== 0) days.push(d); }
+  document.getElementById('q-days').innerHTML = days.map((d, i) => `<label><input type="radio" name="day" value="${key(d)}" ${i === 0 ? 'checked' : ''}><span>${d.toLocaleDateString('en-US', { weekday: 'short' })}<small>${d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</small></span></label>`).join('');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   f.addEventListener('submit', e => {
     e.preventDefault(); let first = null;
     for (const k in need) { const i = f.elements[k], m = need[k](i.value.trim()); document.getElementById('e-' + k).textContent = m; m ? i.setAttribute('aria-invalid', 'true') : i.removeAttribute('aria-invalid'); if (m && !first) first = i; }
     if (first) return first.focus();
-    out.textContent = `Thanks, ${f.elements.name.value.trim().split(' ')[0]}. On a real site, Northline gets this right away and calls you back. This is an example, so nothing was sent.`;
-    f.reset();
+    // Demo only: save the booking in this browser so the sample owner dashboard (same site) can show it.
+    // Nothing is sent anywhere, and this page never reads dashboard data.
+    const now = new Date(), b = {
+      id: 'B' + now.getTime().toString(36), createdAt: key(now) + 'T' + pad(now.getHours()) + ':' + pad(now.getMinutes()),
+      service: f.elements.issue.value, date: f.elements.day.value, time: f.elements.time.value,
+      name: f.elements.name.value.trim().slice(0, 60), phone: f.elements.phone.value.trim().slice(0, 24),
+      address: f.elements.address.value.trim().slice(0, 120), notes: f.elements.note.value.trim().slice(0, 500)
+    };
+    try { const k = 'prxy-cc-northline-inbox', box = JSON.parse(localStorage.getItem(k) || '[]'); box.push(b); localStorage.setItem(k, JSON.stringify(box.slice(-20))); } catch (err) { /* private mode: confirmation still shows */ }
+    const when = new Date(b.date + 'T' + b.time).toLocaleString('en-US', { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+    out.innerHTML = `<b>You're booked, ${esc(b.name.split(' ')[0])}:</b> ${esc(when)}. On a real site you'd get a confirmation text now. This is an example, so nothing was sent.<br><a href="../../demo/dashboard/#/booking/${b.id}">(Demo) See it appear in the owner's dashboard &rarr;</a>`;
+    f.reset(); f.elements.day[0].checked = true;
   });
 })();
 </script>
