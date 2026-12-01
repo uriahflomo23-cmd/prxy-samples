@@ -91,7 +91,7 @@
   var status = d.getElementById('form-status');
   var btn = form.querySelector('button[type="submit"]');
   var btnText = btn.querySelector('.btn-text');
-  var PHONE_HTML = '<a href="tel:+17635015582">(763) 501-5582</a>';
+  var PHONE_HTML = '<a href="tel:+17634630767">(763) 463-0767</a>';
   var ALERT = '<svg aria-hidden="true"><use href="#i-alert"/></svg>';
 
   var checks = {

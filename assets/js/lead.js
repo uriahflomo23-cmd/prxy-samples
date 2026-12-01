@@ -2,7 +2,7 @@
  * submitLead(data): sends the free sample site request to prxydesigns@gmail.com
  * through FormSubmit (formsubmit.co). The very first request triggers a one-time
  * "activate" email to that inbox; requests are delivered once it is confirmed.
- * On any failure the form shows "Call or text us at (763) 501-5582".
+ * On any failure the form shows "Call or text us at (763) 463-0767".
  *
  * data = { businessName, name, phone, email, trade, currentWebsite }
  */
