@@ -117,7 +117,7 @@
     var q = function (s) { return document.querySelector(s); };
     q('.demo-bar__label .hide-sm').textContent = '. Sample data, made up to show how it works for ' + N.BIZ + '.';
     q('.demo-bar a.demo-link').href = N.SITE;
-    q('.biz b').textContent = N.BIZ; q('.biz small').textContent = N.CITY + ', MN'; })();
+    q('.biz b').textContent = N.BIZ; q('.biz small').textContent = N.CITY.indexOf(',') > -1 ? N.CITY : N.CITY + ', MN'; })();
 </script>
 <script src="ai.js"></script>
 <script src="app.js"></script>
