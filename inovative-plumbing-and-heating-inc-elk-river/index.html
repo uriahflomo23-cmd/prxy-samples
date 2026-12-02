@@ -113,6 +113,8 @@ input, textarea { caret-color: var(--accent-deep); }
 }
 .hero h1 { font-weight: 700; letter-spacing: -.035em; }
 .h-name { display: block; font-size: clamp(2.75rem, 11.6vw, 6rem); line-height: .94; text-transform: uppercase; max-width: 14ch; overflow-wrap: break-word; }
+.hero__eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin: 0 0 18px; }
+.h-name strong, .h-name .acc { color: var(--accent); font-weight: inherit; }
 .h-sub { display: block; margin-top: 18px; font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.02em; color: var(--accent); font-weight: 600; }
 .hero__lead { margin-top: 18px; max-width: 34em; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--on-dark-soft); }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -351,7 +353,8 @@ html body .pc-you { color: var(--accent-ink); }
     </div>
     <div class="wrap hero__inner">
       <div>
-        <h1 id="hero-h"><span class="h-name" data-split>Inovative Plumbing and Heating Inc</span><span class="h-sub rise" style="--d:1">Plumbing in Elk River</span></h1>
+        <p class="hero__eyebrow rise">Plumbing / Elk River</p>
+        <h1 id="hero-h"><span class="sr-only">Inovative Plumbing and Heating Inc: Plumbing in Elk River. </span><span class="h-name" data-split>Plumbing done <strong>right.</strong></span></h1>
         <p class="hero__lead rise" style="--d:2">Tell Inovative Plumbing and Heating Inc what is leaking, clogged or not heating, and ask for a plumber. The form takes a minute, day or night.</p>
         <div class="hero__cta rise" style="--d:3">
           <a class="btn btn--accent" href="#quote">Get a free quote<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -487,9 +490,9 @@ html body .pc-you { color: var(--accent-ink); }
     while (name.scrollWidth > name.clientWidth + 1 && s > 26) { s -= 2; name.style.fontSize = s + 'px'; } };
   fit(); addEventListener('resize', fit);
   if (!reduce) {
-    let i = 0; const words = name.textContent.trim().split(/\s+/); name.textContent = '';
+    let i = 0; const acc = new Set([...name.querySelectorAll('strong')].flatMap(e => e.textContent.trim().split(/\s+/))); const words = name.textContent.trim().split(/\s+/); name.textContent = '';
     const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = words.join(' '); name.append(said);
-    words.forEach((w, n) => { const o = document.createElement('span'); o.className = 'sw-o'; o.setAttribute('aria-hidden', 'true'); const s = document.createElement('span'); s.className = 'sw-i'; s.textContent = w;
+    words.forEach((w, n) => { const o = document.createElement('span'); o.className = 'sw-o'; o.setAttribute('aria-hidden', 'true'); const s = document.createElement('span'); s.className = 'sw-i'; s.textContent = w; if (acc.has(w)) s.classList.add('acc');
       s.style.setProperty('--i', i++); o.append(s); name.append(o); if (n < words.length - 1) name.append(' '); });
     name.closest('.hero').classList.add('go');
   }
