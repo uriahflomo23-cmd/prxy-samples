@@ -149,7 +149,7 @@
         jobType: type, value, stage: 'new', created, hot: b.service === 'Leak' || b.service === 'Storm damage',
         note: String(b.notes || '').slice(0, 500) || 'No notes.', jobIds: [jid], quoteAt: null,
         timeline: [
-          { at: created, type: 'globe', text: b.kind === 'request' ? 'Sent a request on your website: "' + String(b.notes || '').slice(0, 120) + '"' : 'Booked a ' + visit.toLowerCase() + ' on your website (' + b.service + ').', auto: true },
+          { at: created, type: 'globe', text: b.kind === 'request' ? 'Sent a request on your website: "' + String(b.notes || '').slice(0, 120) + '"' : 'Picked a time and booked a ' + visit.toLowerCase() + ' on your website' + (b.service ? ' (' + b.service + ')' : '') + (b.notes ? ': "' + String(b.notes).slice(0, 120) + '"' : '.'), auto: true },
           { at: created, type: 'booking', text: 'Added to the calendar: ' + dayLabel(P(date + 'T' + start), true) + ' at ' + hm(start) + '.', auto: true },
           { at: created, type: 'text', text: 'Confirmation text sent to the customer automatically.', auto: true },
           { at: created, type: 'notify', text: 'You were texted a summary of this booking.', auto: true }
