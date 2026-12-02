@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ARI Heating & Cooling · Anoka, MN (sample)</title>
+<meta name="description" content="Sample website made by PRXY Designs for ARI Heating & Cooling in Anoka, MN.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080b;--ink:#eef2f5;--mute:#8b96a0;--line:rgba(255,255,255,.12);--ice:#7fe3ff;--warm:#ffb15c}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+.mono{font:500 11px/1.4 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sample{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;background:rgba(10,12,15,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:999px;padding:7px 14px;white-space:nowrap}
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,4vw,44px);mix-blend-mode:normal}
+.logo{text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:14px}
+.logo i{width:22px;height:22px;border:2px solid var(--ink);border-radius:6px;display:grid;place-items:center;font:800 11px/1 "Inter Tight";font-style:normal}
+.links{display:flex;gap:26px}.links a{text-decoration:none;font-size:13px;color:var(--mute)}.links a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 18px;font:600 14px "Inter Tight";text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.pill.solid{background:var(--ink);color:#07090c;border-color:var(--ink)}
+.pill:hover{transform:translateY(-1px)}
+@media(max-width:760px){.links{display:none}}
+
+/* scroll film */
+.film{position:relative;height:420vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.layer{position:absolute;inset:0;background-size:cover;background-position:30% 50%;will-change:opacity,transform}
+.l-unit{background-image:image-set(url(img/unit-1600.webp) 1x)}
+.l-xray{background-image:url(img/unit-xray-1600.webp);opacity:0}
+.l-gauge{background-image:url(img/gauge-1600.webp);opacity:0;background-position:60% 50%}
+@media(max-width:760px){.l-unit{background-image:url(img/unit-900.webp)}.l-xray{background-image:url(img/unit-xray-900.webp)}.l-gauge{background-image:url(img/gauge-900.webp)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,8,11,.85) 0%,rgba(6,8,11,.35) 45%,rgba(6,8,11,0) 70%),linear-gradient(0deg,rgba(6,8,11,.9),rgba(6,8,11,0) 40%)}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--ice),transparent);box-shadow:0 0 24px 6px rgba(127,227,255,.35);opacity:0;top:0}
+.copy{position:absolute;left:clamp(16px,5vw,64px);bottom:clamp(90px,14vh,140px);width:min(660px,calc(100vw - 32px))}
+.film .copy{height:60vh}
+.chap{position:absolute;inset:auto 0 0 0;opacity:0;transform:translateY(24px);transition:none}
+.chap.on{opacity:1;transform:none}
+h1,h2{font-weight:800;letter-spacing:-.045em;line-height:.92}
+h1{font-size:clamp(52px,9vw,128px)}
+h2{font-size:clamp(42px,7vw,96px)}
+.lede{margin-top:18px;font-size:clamp(16px,1.6vw,19px);color:#c9d1d8;max-width:440px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.tick{position:absolute;right:clamp(16px,4vw,44px);bottom:clamp(90px,14vh,140px);display:grid;gap:8px;text-align:right}
+.tick span{display:block}
+.tick .on{color:var(--ink)}
+.prog{position:absolute;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);bottom:60px;height:1px;background:var(--line)}
+.prog b{display:block;height:1px;background:var(--ink);width:0}
+@media(max-width:760px){.tick{display:none}}
+
+/* sections */
+section.s{padding:clamp(90px,14vw,170px) clamp(16px,5vw,64px);border-top:1px solid var(--line)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+
+/* air */
+.air{position:relative;height:100vh;height:100svh;overflow:hidden;border-top:1px solid var(--line)}
+.air canvas{position:absolute;inset:0;width:100%;height:100%}
+.air .copy{bottom:auto;top:50%;transform:translateY(-50%)}
+.air .copy.in{transform:translateY(-50%)}
+
+/* temperature */
+.temp{position:relative;height:220vh}
+.temp .stage{display:grid;place-items:center;text-align:center}
+.deg{font-weight:800;letter-spacing:-.06em;line-height:.85;font-size:clamp(140px,30vw,380px);font-variant-numeric:tabular-nums;transition:color .2s}
+.deg sup{font-size:.35em;vertical-align:top;margin-left:.04em}
+.glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(255,177,92,.0),transparent 70%);pointer-events:none}
+
+/* filter */
+.filter-wrap{border:1px solid var(--line);border-radius:20px;padding:clamp(22px,3vw,34px);background:rgba(255,255,255,.02)}
+.fbox{aspect-ratio:16/10;border-radius:12px;margin-bottom:22px;position:relative;overflow:hidden;background:#d9dde0}
+.fbox:before{content:"";position:absolute;inset:8%;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 2px,transparent 2px 14px),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 10px);border:6px solid #b9bfc4;border-radius:4px}
+.fbox .dirt{position:absolute;inset:8%;background:#3b3128;opacity:0;border-radius:4px;mix-blend-mode:multiply;transition:opacity .25s}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.fnum{display:flex;justify-content:space-between;margin-top:8px}
+.verdict{margin-top:18px;font-size:18px;min-height:3em}
+
+/* picker */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0}
+.tabs button{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:10px 16px;font:600 14px "Inter Tight";cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#07090c;border-color:var(--ink)}
+.pick{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,70px);align-items:end}
+.pick img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+.pick dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.pick dt{color:var(--mute)}
+@media(max-width:860px){.pick{grid-template-columns:1fr}}
+
+/* book */
+.book{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(30px,6vw,90px)}
+@media(max-width:860px){.book{grid-template-columns:1fr}}
+form{display:grid;gap:12px}
+label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input,select,textarea{font:16px "Inter Tight";color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 0;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+select option{background:#0b0e12}
+.big-call{font-weight:800;letter-spacing:-.04em;font-size:clamp(40px,6vw,76px);text-decoration:none;display:block;margin-top:18px}
+footer{padding:40px clamp(16px,5vw,64px) 90px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.film{height:auto}.film .stage{position:relative}.l-xray,.l-gauge,.scan{display:none}.chap{position:relative;opacity:1;transform:none}.chap:not(:first-child){display:none}.temp{height:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#top" aria-label="ARI Heating & Cooling, home"><i>A</i>ARI HEATING &amp; COOLING</a>
+  <div class="links"><a href="#air">How it works</a><a href="#filter">Filters</a><a href="#systems">Systems</a><a href="#book">Book</a></div>
+  <a class="pill solid" href="tel:+17633737451">Call now</a>
+</nav>
+
+<!-- 1. scroll film -->
+<div class="film" id="top">
+  <div class="stage">
+    <div class="layer l-unit" id="lUnit"></div>
+    <div class="layer l-xray" id="lXray"></div>
+    <div class="layer l-gauge" id="lGauge"></div>
+    <div class="scan" id="scan"></div>
+    <div class="shade"></div>
+    <div class="copy">
+      <div class="chap on" data-c="0">
+        <p class="mono">Anoka, MN · Furnace &amp; AC</p>
+        <h1 style="margin-top:14px">Minnesota winter,<br>handled.</h1>
+        <p class="lede">No heat at 2 AM? We answer, we tell you when we'll be there, and we show up.</p>
+        <div class="row"><a class="pill solid" href="#book">Book a visit</a><a class="pill" href="tel:+17633737451">(763) 373-7451</a></div>
+      </div>
+      <div class="chap" data-c="1">
+        <p class="mono">01 · The inspection</p>
+        <h2 style="margin-top:14px">Every part,<br>checked.</h2>
+        <p class="lede">Burners, blower, flue, coil, wiring. We look at the whole system, not just the part that broke.</p>
+      </div>
+      <div class="chap" data-c="2">
+        <p class="mono">02 · The fix</p>
+        <h2 style="margin-top:14px">Found on the<br>first visit.</h2>
+        <p class="lede">You get a plain answer and a price before we touch anything.</p>
+      </div>
+    </div>
+    <div class="tick mono" aria-hidden="true"><span data-t="0" class="on">00 Arrive</span><span data-t="1">01 Inspect</span><span data-t="2">02 Fix</span></div>
+    <div class="prog" aria-hidden="true"><b id="progBar"></b></div>
+  </div>
+</div>
+
+<!-- 2. follow the air -->
+<div class="air" id="air">
+  <canvas id="airCanvas" aria-hidden="true"></canvas>
+  <div class="copy reveal">
+    <p class="mono">03 · Airflow</p>
+    <h2 style="margin-top:14px">Follow<br>the air.</h2>
+    <p class="lede">From the furnace, through the ducts, into every room. When one room is cold, this is where we look.</p>
+  </div>
+</div>
+
+<!-- 3. temperature -->
+<div class="temp" id="temp">
+  <div class="stage">
+    <div class="glow" id="glow"></div>
+    <div>
+      <p class="mono">04 · The result</p>
+      <div class="deg" id="deg">58<sup>°</sup></div>
+      <h2 id="tempLine" style="font-size:clamp(34px,5vw,64px)">Warm. Finally.</h2>
+    </div>
+  </div>
+</div>
+
+<!-- 4. filter -->
+<section class="s" id="filter">
+  <div class="grid2">
+    <div class="reveal">
+      <p class="mono">05 · Quick check</p>
+      <h2 style="margin-top:14px">When did you last change this?</h2>
+      <p class="lede">A clogged filter is the most common reason a furnace works harder than it should. Slide to see.</p>
+    </div>
+    <div class="filter-wrap reveal">
+      <div class="fbox" aria-hidden="true"><div class="dirt" id="dirt"></div></div>
+      <label for="months">Months since last change</label>
+      <input type="range" id="months" min="0" max="12" value="1">
+      <div class="fnum mono"><span>Just now</span><span id="mval">1 month</span><span>12+</span></div>
+      <p class="verdict" id="verdict"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. systems -->
+<section class="s" id="systems">
+  <p class="mono reveal">06 · Systems</p>
+  <h2 class="reveal" style="margin-top:14px">Which one fits<br>your house?</h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="pick reveal">
+    <img id="pImg" src="img/condenser-1600.webp" alt="" width="1600" height="1200" loading="lazy">
+    <div>
+      <h3 id="pName" style="font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em"></h3>
+      <p class="lede" id="pText"></p>
+      <dl id="pList"></dl>
+      <div class="row"><a class="pill solid" href="#book">Ask about this</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. book -->
+<section class="s" id="book">
+  <div class="book">
+    <div class="reveal">
+      <p class="mono">07 · Book</p>
+      <h2 style="margin-top:14px">No heat<br>right now?</h2>
+      <a class="big-call" href="tel:+17633737451">(763) 373-7451</a>
+      <p class="lede">Can't talk? Leave your name and number. We'll text you back with a time.</p>
+    </div>
+    <form class="reveal" id="f" onsubmit="event.preventDefault();this.innerHTML='<h3 style=&quot;font-size:32px;letter-spacing:-.03em&quot;>Got it.</h3><p class=&quot;lede&quot;>This is a sample, so nothing was sent. On the real site, the owner gets your name and number by text within a minute.</p>'">
+      <label>Name<input required autocomplete="name"></label>
+      <label>Phone<input required type="tel" autocomplete="tel"></label>
+      <label>What's going on?<select><option>No heat</option><option>Furnace making noise</option><option>Tune-up</option><option>New system quote</option><option>Something else</option></select></label>
+      <label>Best time<select><option>As soon as possible</option><option>Today</option><option>Tomorrow morning</option><option>Tomorrow afternoon</option><option>This week</option></select></label>
+      <p class="mono" style="text-transform:none;letter-spacing:0;font-size:12px;margin-top:4px">By sending, you agree to get texts about your request. Reply STOP to opt out.</p>
+      <button class="pill solid" style="justify-self:start;margin-top:8px">Send</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div><div class="logo"><i>A</i>ARI HEATING &amp; COOLING</div><p class="mono" style="margin-top:10px">Anoka, MN · (763) 373-7451</p></div>
+  <p class="mono" style="max-width:420px"><a href="https://uriahflomo23-cmd.github.io/prxy-samples/demo/dashboard/?biz=ARI+Heating+%26+Cooling&amp;trade=hvac&amp;site=ari-heating-cooling-anoka&amp;city=Anoka" style="color:var(--ink)">See the owner dashboard →</a><br><br>Sample website made by PRXY Designs. Photos are stand-ins. Not the business's official site.</p>
+</footer>
+<div class="sample mono">Sample by PRXY Designs</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const seg = (p, a, b) => clamp((p - a) / (b - a));
+  const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (r.height - innerHeight)); };
+
+  // reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // film
+  const film = $('.film'), chaps = [...document.querySelectorAll('.chap')], ticks = [...document.querySelectorAll('[data-t]')];
+  const unit = $('#lUnit'), xray = $('#lXray'), gauge = $('#lGauge'), scan = $('#scan'), bar = $('#progBar');
+  const temp = $('#temp'), deg = $('#deg'), glow = $('#glow'), tl = $('#tempLine');
+  let ticking = false;
+  function frame() {
+    ticking = false;
+    const p = prog(film);
+    const x = seg(p, .18, .42), g = seg(p, .62, .82);
+    unit.style.transform = `scale(${1.04 + p * .12}) translateX(${-p * 3}%)`;
+    xray.style.opacity = x * (1 - g); xray.style.transform = unit.style.transform;
+    gauge.style.opacity = g; gauge.style.transform = `scale(${1.12 - g * .08})`;
+    scan.style.opacity = x > 0 && x < 1 ? 1 : 0; scan.style.top = (x * 100) + '%';
+    const c = p < .3 ? 0 : p < .66 ? 1 : 2;
+    chaps.forEach((el, i) => el.classList.toggle('on', i === c));
+    ticks.forEach((el, i) => el.classList.toggle('on', i === c));
+    bar.style.width = (p * 100) + '%';
+    const t = prog(temp), v = Math.round(58 + seg(t, .1, .8) * 12);
+    deg.firstChild.nodeValue = v;
+    const w = seg(t, .1, .8);
+    deg.style.color = `rgb(${238 + 17 * w},${242 - 65 * w},${245 - 153 * w})`;
+    glow.style.background = `radial-gradient(60% 50% at 50% 55%, rgba(255,177,92,${.28 * w}), transparent 70%)`;
+    tl.textContent = v >= 70 ? 'Warm. Finally.' : v >= 64 ? 'Getting there.' : 'Cold house.';
+  }
+  if (!reduce) { addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true }); frame(); }
+  else { deg.firstChild.nodeValue = 70; }
+
+  // air flow lines
+  const cv = $('#airCanvas'), ctx = cv.getContext('2d'); let W, H, pts = [], running = false;
+  function size() { const d = Math.min(devicePixelRatio || 1, 2); W = cv.width = cv.offsetWidth * d; H = cv.height = cv.offsetHeight * d;
+    pts = Array.from({ length: Math.round(W / 9) }, () => ({ x: Math.random() * W, y: Math.random() * H, s: .6 + Math.random() * 1.6, l: Math.random() })); }
+  function draw(tm) {
+    if (!running) return;
+    ctx.fillStyle = 'rgba(6,8,11,.08)'; ctx.fillRect(0, 0, W, H);
+    for (const q of pts) {
+      const a = Math.sin(q.y / H * 6 + tm / 1400) * .5 + Math.cos(q.x / W * 4 - tm / 2100) * .4;
+      const nx = q.x + Math.cos(a) * q.s * 2.2, ny = q.y + Math.sin(a) * q.s * 1.2;
+      ctx.strokeStyle = `rgba(${q.l > .85 ? '255,177,92' : '127,227,255'},${.35 + q.l * .5})`; ctx.lineWidth = q.s * (devicePixelRatio || 1) * .6;
+      ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(nx, ny); ctx.stroke();
+      q.x = nx; q.y = ny; if (q.x > W || q.x < 0 || q.y < 0 || q.y > H) { q.x = Math.random() * W * .2; q.y = Math.random() * H; }
+    }
+    requestAnimationFrame(draw);
+  }
+  size(); addEventListener('resize', size);
+  if (!reduce) new IntersectionObserver(([e]) => { const was = running; running = e.isIntersecting; if (running && !was) requestAnimationFrame(draw); }).observe(cv);
+
+  // filter slider
+  const m = $('#months'), dirt = $('#dirt'), mv = $('#mval'), vd = $('#verdict');
+  function fil() { const n = +m.value; dirt.style.opacity = Math.min(.85, n / 12 * .9);
+    mv.textContent = n === 0 ? 'Just now' : n >= 12 ? '12+ months' : n + (n === 1 ? ' month' : ' months');
+    vd.textContent = n <= 2 ? 'Looks good. Most filters need a change every 1 to 3 months.' : n <= 5 ? 'Time to change it. Your furnace is pushing air through dust.' : 'Change it today. A filter this old can make a furnace overheat and shut off.'; }
+  m.addEventListener('input', fil); fil();
+
+  // systems picker
+  const S = [
+    { n: 'Gas furnace', t: 'The most common heat in Minnesota homes. Fast, strong heat on the coldest nights.', img: 'img/condenser-1600.webp', d: [['Best for', 'Most Minnesota houses with gas'], ['We do', 'Repair, tune-ups, new installs'], ['Ask us', 'Is yours worth fixing or replacing?']] },
+    { n: 'Heat pump', t: 'Heats in winter and cools in summer with one system. Often paired with a furnace for the deep cold.', img: 'img/unit-1600.webp', d: [['Best for', 'Lower bills, one system all year'], ['We do', 'Repair, installs, furnace pairing'], ['Ask us', 'Will it keep up in January?']] },
+    { n: 'Central AC', t: 'Cools the whole house through your existing ducts.', img: 'img/tech-1600.webp', d: [['Best for', 'Homes with ductwork'], ['We do', 'Repair, spring tune-ups, installs'], ['Ask us', 'Why one room stays hot']] },
+    { n: 'Boiler', t: 'Hot water heat through radiators or in the floor. Quiet, even warmth.', img: 'img/gauge-1600.webp', d: [['Best for', 'Older homes with radiators'], ['We do', 'Repair and service'], ['Ask us', 'Banging pipes or cold radiators']] }];
+  const tabs = $('#tabs');
+  S.forEach((s, i) => { const b = document.createElement('button'); b.role = 'tab'; b.textContent = s.n; b.onclick = () => pick(i); tabs.appendChild(b); });
+  function pick(i) { const s = S[i]; [...tabs.children].forEach((b, k) => b.setAttribute('aria-selected', k === i));
+    $('#pName').textContent = s.n; $('#pText').textContent = s.t; $('#pImg').src = s.img;
+    $('#pList').innerHTML = s.d.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(''); }
+  pick(0);
+})();
+</script>
+</body>
+</html>
