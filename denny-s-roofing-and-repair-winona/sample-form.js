@@ -52,11 +52,32 @@
     days.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { sel.date = b.dataset.date; paint(); } });
     times.addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { if (!sel.date) sel.date = days.querySelector('button').dataset.date; sel.time = b.dataset.time; paint(); } });
     form.addEventListener('reset-cal', () => { sel.date = ''; sel.time = ''; paint(); });
+    form.addEventListener('pick-slot', e => { sel.date = e.detail.date; sel.time = e.detail.time; paint(); });
     paint();
   }
 
+  // The soonest open time (next full hour at least 2 hours out, 8 AM-4 PM, closed Sundays).
+  function nextSlot() {
+    const d = new Date(); d.setMinutes(0, 0, 0); d.setHours(d.getHours() + 2);
+    for (let i = 0; i < 400; i++) {
+      if (d.getDay() !== 0 && d.getHours() >= 8 && d.getHours() <= 16) return { date: dkey(d), time: pad(d.getHours()) + ':00', d: new Date(d) };
+      d.setHours(d.getHours() + 1);
+    }
+    return null;
+  }
+  const dayWord = d => { const t = new Date(); t.setHours(0, 0, 0, 0); const x = new Date(d); x.setHours(0, 0, 0, 0); const n = Math.round((x - t) / 864e5);
+    return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : x.toLocaleDateString('en-US', { weekday: 'long' }); };
+
   document.querySelectorAll('form[data-sample-form]').forEach(form => {
     addCalendar(form);
+    // Show the next open time on the phone action bar: one tap books it (the customer just adds name and phone).
+    const ns = nextSlot(), bar = document.querySelector('.actionbar a[href="#quote"]');
+    if (ns && bar && !bar.dataset.slot) {
+      bar.dataset.slot = '1';
+      bar.innerHTML = '<span style="display:grid;line-height:1.15;text-align:center"><small style="font-size:12px;opacity:.75;font-weight:500">Next open</small>' + esc(dayWord(ns.d) + ' ' + hm(ns.time)) + '</span>';
+      bar.setAttribute('aria-label', 'Book the next open time: ' + dayWord(ns.d) + ' at ' + hm(ns.time));
+      bar.addEventListener('click', () => { form.dispatchEvent(new CustomEvent('pick-slot', { detail: ns })); setTimeout(() => { const n = form.querySelector('#f-name'); if (n) n.focus({ preventScroll: true }); }, 600); });
+    }
     form.addEventListener('submit', e => {
       if (e.defaultPrevented) return;
       e.preventDefault();
