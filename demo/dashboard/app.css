@@ -689,3 +689,17 @@ a.kpi:hover{border-color:var(--line-2)}
 @media (max-width:420px){.demo-link .show-sm{display:none}.demo-bar__tools{gap:4px}}
 @media (min-width:1024px){.week .blk .auto{white-space:normal;align-items:flex-start;line-height:1.25;border-radius:8px}.week .blk .auto .i{margin-top:1px}}
 @media (min-width:1024px){.app{background:linear-gradient(90deg,var(--panel) calc(var(--side) - 1px),var(--line) calc(var(--side) - 1px) var(--side),transparent var(--side))}}
+
+/* ---------- phone tab bar: floating glass pill (Dec 2026) ---------- */
+@media (max-width:1023px){
+  .tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));height:var(--tabs);padding:6px;border-radius:22px;
+    background:rgba(255,254,251,.86);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);
+    border:1px solid rgba(255,255,255,.7);box-shadow:0 10px 30px rgba(22,27,32,.16),0 1px 0 rgba(255,255,255,.8) inset}
+  .tabs a,.tabs button{border-radius:16px;transition:color .2s,background .2s,transform .2s}
+  .tabs a:active,.tabs button:active{transform:scale(.94)}
+  .tabs [aria-current=page]{background:rgba(255,106,19,.12);color:var(--ink)}
+  .tabs [aria-current=page]::after{content:"";position:absolute;bottom:4px;left:50%;width:18px;height:3px;margin-left:-9px;border-radius:3px;background:var(--orange);box-shadow:0 0 10px rgba(255,106,19,.7)}
+  .tabs .badge{top:4px}
+  .main{padding-bottom:calc(var(--tabs) + 56px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){.tabs a,.tabs button{transition:none}.tabs a:active,.tabs button:active{transform:none}}
