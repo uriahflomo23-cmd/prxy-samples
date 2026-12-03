@@ -703,3 +703,48 @@ a.kpi:hover{border-color:var(--line-2)}
   .main{padding-bottom:calc(var(--tabs) + 56px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.tabs a,.tabs button{transition:none}.tabs a:active,.tabs button:active{transform:none}}
+
+/* ---------- Dec 3 2026 upgrade: serif accent, hero cards, lift, page enter, insight row ---------- */
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:0;color:var(--orange-ink)}
+.brief h1 .serif,.ph h1 .serif{font-size:1.12em;line-height:.9}
+.kpis .kpi:first-child,.kpi--hero{background:var(--orange);border-color:var(--orange);color:var(--ink)}
+.kpis .kpi:first-child .kpi__l,.kpis .kpi:first-child .kpi__d,.kpi--hero .kpi__l,.kpi--hero .kpi__d{color:#3b1606}
+.kpis .kpi:first-child .kpi__d b{color:var(--ink)}
+.kpis .kpi:first-child .spark polyline{stroke:var(--ink)}
+.kpis:not(.pipe-kpis) .kpi:nth-child(3){background:var(--slate);border-color:var(--slate)}
+.kpis:not(.pipe-kpis) .kpi:nth-child(3) .kpi__v{color:var(--on-slate)}
+.kpis:not(.pipe-kpis) .kpi:nth-child(3) .kpi__l,.kpis:not(.pipe-kpis) .kpi:nth-child(3) .kpi__d{color:var(--on-slate-2)}
+.kpis:not(.pipe-kpis) .kpi:nth-child(3) .spark polyline{stroke:var(--orange)}
+.kpi,.lift,.board .card{transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .15s}
+@media (hover:hover){a.kpi:hover,.lift:hover,.board .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgba(21,25,29,.28)}}
+#main.enter{animation:pageIn .55s var(--ease) both}
+@keyframes pageIn{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:none;transform:none}}
+#main.enter .kpi,#main.enter .insights .panel{animation:pageIn .6s var(--ease) both}
+#main.enter .kpi:nth-child(2),#main.enter .insights .panel:nth-child(2){animation-delay:.05s}
+#main.enter .kpi:nth-child(3),#main.enter .insights .panel:nth-child(3){animation-delay:.1s}
+#main.enter .kpi:nth-child(4){animation-delay:.15s}#main.enter .kpi:nth-child(5){animation-delay:.2s}#main.enter .kpi:nth-child(6){animation-delay:.25s}
+.insights{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:16px}
+@media (min-width:900px){.insights{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}}
+.donut-wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.donut,.ring{position:relative;width:132px;height:132px;flex:none}
+.donut svg,.ring svg{width:100%;height:100%;transform:none}
+.donut__c{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+.donut__c b{font-size:26px;font-weight:600}.donut__c small{font-size:11.5px;color:var(--ink-3)}
+.legend{display:grid;gap:7px;flex:1;min-width:150px;font-size:13.5px}
+.legend li{display:flex;align-items:center;gap:8px}.legend i{width:10px;height:10px;border-radius:3px;flex:none}
+.legend span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.funnel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end;height:150px}
+.funnel__c{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;gap:4px}
+.funnel__bar{display:block;border-radius:8px 8px 4px 4px;background:var(--slate)}
+.funnel__c:nth-child(2) .funnel__bar{background:#4a525a}.funnel__c:nth-child(3) .funnel__bar{background:#8a8378}
+.funnel__bar.is-won{background:var(--orange)}
+.funnel__c b{font-size:18px;font-weight:600}.funnel__c small{font-size:12px;color:var(--ink-3);white-space:nowrap}
+.panel--dark{background:var(--slate);border-color:var(--slate);color:var(--on-slate)}
+.panel--dark .panel__h p,.panel--dark .donut__c small,.panel--dark .ring__t{color:var(--on-slate-2)}
+.panel--dark .panel__h{border-color:var(--slate-3)}
+.panel--dark .ring circle:first-child{stroke:var(--slate-3)}
+.panel--dark .panel__b{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.ring__t{font-size:14px;line-height:1.45;flex:1;min-width:140px}.ring__t b{color:var(--on-slate)}.ring__t .up{color:#7ee2a0}
+.pipe-kpis{margin-top:4px}
+@media (min-width:700px){.pipe-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){#main.enter,#main.enter *{animation:none!important}.kpi,.lift,.board .card{transition:none}}

@@ -264,6 +264,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     main.innerHTML = can(page) ? VIEWS[page](id) : lockedView(page);
     if (can(page) && AFTER[page]) AFTER[page](id);
     document.title = (PAGES.find(p => p.id === page).label) + ' · PRXY Command Center (demo)';
+    if (!keepScroll && !matchMedia('(prefers-reduced-motion: reduce)').matches) { main.classList.remove('enter'); void main.offsetWidth; main.classList.add('enter'); }
     if (keepScroll) window.scrollTo(0, y); else { window.scrollTo(0, 0); if (lastPage) main.focus({ preventScroll: true }); }
     lastPage = page;
     // drawers
@@ -341,8 +342,34 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       <details class="table-view"><summary>Show as table</summary><table><tbody>${rows.map(r => `<tr><td>${esc(r.label)}</td><td>${opt.fmt ? opt.fmt(r.value) : r.value}</td></tr>`).join('')}</tbody></table></details>`;
   }
 
+  /* ================= TODAY: insight row (donut, funnel, pace ring) ================= */
+  const DONUT_C = ['var(--orange)', 'var(--slate)', '#8a8378', '#c9c2b5', '#e4dfd5', '#f0ece5'];
+  function donut(rows) {
+    const tot = rows.reduce((s, r) => s + r.value, 0) || 1, R = 15.915; let off = 25;
+    const segs = rows.filter(r => r.value).map((r, i) => { const p = r.value / tot * 100, el = `<circle r="${R}" cx="21" cy="21" fill="none" stroke="${DONUT_C[i] || '#eee'}" stroke-width="6" stroke-dasharray="${Math.max(0, p - .8).toFixed(2)} ${(100 - p + .8).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/>`; off -= p; return el; }).join('');
+    const legend = rows.filter(r => r.value).slice(0, 5).map((r, i) => `<li><i style="background:${DONUT_C[i]}"></i><span>${esc(r.label)}</span><b class="num">${Math.round(r.value / tot * 100)}%</b></li>`).join('');
+    return `<div class="donut"><svg viewBox="0 0 42 42" aria-hidden="true">${segs}</svg><div class="donut__c"><b class="num">${tot}</b><small>leads</small></div></div><ul class="legend">${legend}</ul>`;
+  }
+  function insights(m12) {
+    const src = Q.sources(30).map(r => ({ ...r, label: r.key === 'ai_call' ? 'AI receptionist' : r.key === 'referral' ? 'Referrals' : r.label }));
+    const st = k => S.leads.filter(l => l.stage === k).length;
+    const fun = [['New', st('new') + st('contacted') + st('quote') + st('won') + st('lost')], ['Talked to', st('contacted') + st('quote') + st('won')], ['Quote sent', st('quote') + st('won')], ['Won', st('won')]];
+    const fmax = Math.max(1, fun[0][1]);
+    const funnel = `<div class="funnel">${fun.map(([l, v], i) => `<div class="funnel__c"><span class="funnel__bar ${i === 3 ? 'is-won' : ''}" style="height:${Math.max(6, v / fmax * 100)}%"></span><b class="num">${v}</b><small>${l}</small></div>`).join('')}</div>`;
+    const cur = m12[11], prev = m12[10], d = today(), dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+    const pct = prev.total ? Math.min(1, cur.total / prev.total) : 0, dayPct = d.getDate() / dim;
+    const ring = `<div class="ring"><svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--sunk)" stroke-width="5"/><circle r="15.915" cx="21" cy="21" fill="none" stroke="var(--orange)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pct * 100).toFixed(1)} ${(100 - pct * 100).toFixed(1)}" stroke-dashoffset="25"/></svg><div class="donut__c"><b class="num">${Math.round(pct * 100)}%</b><small>of ${esc(prev.label)}</small></div></div>
+      <p class="ring__t">${money(cur.total)} paid so far this month. ${pct >= dayPct ? '<b class="up">Ahead of pace</b>' : 'A bit behind pace'} with ${dim - d.getDate()} days left.</p>`;
+    const owner = can('revenue');
+    return `<div class="insights">
+      <section class="panel lift" aria-labelledby="ins-src"><div class="panel__h"><div><h2 id="ins-src">Where leads came from</h2><p>Last 30 days</p></div></div><div class="panel__b donut-wrap">${donut(src)}</div></section>
+      <section class="panel lift" aria-labelledby="ins-fun"><div class="panel__h"><div><h2 id="ins-fun">Lead to job</h2><p>How far leads get</p></div><a class="link" href="#/leads">Pipeline ${ico('arrow')}</a></div><div class="panel__b">${funnel}</div></section>
+      ${owner ? `<section class="panel lift panel--dark" aria-labelledby="ins-pace"><div class="panel__h"><div><h2 id="ins-pace">This month</h2><p>Compared with last month</p></div></div><div class="panel__b">${ring}</div></section>` : ''}
+    </div>`;
+  }
+
   /* ================= TODAY ================= */
-  function greet(name) { const h = now().getHours(); return (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', ' + first(name) + '.'; }
+  function greet(name) { const h = now().getHours(); return (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', <em class="serif">' + esc(first(name)) + '</em>.'; }
   function actionItems() {
     const items = [];
     Q.overdue().slice(0, 2).forEach(i => items.push({ key: 'inv-' + i.id, kind: 'Unpaid', href: '#/revenue/' + i.id, t: `${i.customer} owes ${money(i.amount)}`, s: `${i.id} · ${pl(Q.daysLate(i), 'day')} late · reminder texts already sent` }));
@@ -402,7 +429,6 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     const team = NL.TEAM.filter(t => t.id !== 'ai').map(t => { const js = Q.jobsOn(dkey(today()), t.id).filter(j => j.status === 'scheduled'); return `<li><span class="av av--${t.id}">${t.initials}</span><span class="t"><b>${esc(t.name)}</b><small>${js.length ? js.map(j => `${esc(j.title)} ${hm(j.start)}`).join(', ') : t.id === 'maria' ? 'In the office' : 'No jobs today'}</small></span><span class="st ${js.length ? 'on' : ''}">${js.length ? pl(js.length, 'job') : t.role === 'Owner' ? 'Owner' : 'Free'}</span></li>`; }).join('');
     const ql = [[NL.SITE, 'globe', 'Customer website', 1], ['#/revenue', 'dollar', 'Unpaid invoices'], ['#/calls', 'phone', 'All calls'], ['#/jobs', 'cal', 'This week'], ['#/ask', 'spark', 'Ask AI'], ['#/settings', 'gear', 'Team access']]
       .map(([h, i, t, ext]) => `<a href="${h}" ${ext ? 'target="_blank" rel="noopener"' : ''}>${ico(i)}${t}</a>`).join('');
-    const src = hbars(Q.sources(30).map(r => ({ ...r, label: r.key === 'ai_call' ? 'AI receptionist calls' : r.key === 'referral' ? 'Referrals' : r.label, icon: SRC_ICON[r.key] })), { hl: r => r.key === 'ai_call' });
 
     return `
       <section class="brief" aria-labelledby="brief-h">
@@ -413,11 +439,11 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       </section>
       <h2 class="sr">Key numbers</h2>
       <div class="kpis">${kpis}</div>
+      ${insights(m12)}
       <div class="today-grid">
         <div class="stack">
           <section class="panel" aria-labelledby="rev-h"><div class="panel__h"><div><h2 id="rev-h">Revenue, last 12 months</h2><p>Paid invoices by month</p></div><a class="link" href="#/revenue">Details ${ico('arrow')}</a></div><div class="panel__b">${lineChart(m12)}</div></section>
           <section class="panel" aria-labelledby="act-h"><div class="panel__h"><div><h2 id="act-h">Recent activity</h2><p>Logged automatically as it happens</p></div><a class="link" href="#/calls">Calls ${ico('arrow')}</a></div><ul class="act">${act}</ul></section>
-          <section class="panel" aria-labelledby="src-h"><div class="panel__h"><div><h2 id="src-h">Where leads came from</h2><p>Last 30 days</p></div></div><div class="panel__b">${src}</div></section>
         </div>
         <div class="stack first-sm">
           <section class="panel" aria-labelledby="att-h"><div class="panel__h"><div><h2 id="att-h">Action items</h2><p>${doneN} of ${items.length} done</p></div></div><ul class="todo">${todo}</ul></section>
@@ -469,7 +495,15 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       return `<section class="col ${ui.stage === k ? 'is-active' : ''}" aria-label="${n}"><div class="col__h"><h2>${n} <span class="n">${ls.length}</span></h2>${can('revenue') ? `<small>${moneyK(ls.reduce((s, l) => s + l.value, 0))}</small>` : ''}</div>
         <div class="col__list" data-stage="${k}">${ls.map(leadCard).join('') || '<p class="empty">Nothing here</p>'}</div></section>`;
     }).join('');
-    return `<div class="ph"><div><h1>Leads</h1><p>${pl(open.length, 'open lead')}${can('revenue') ? ' worth ' + money(open.reduce((s, l) => s + l.value, 0)) : ''}. New ones land here on their own.</p></div><p class="muted hide-sm" style="font-size:13px">Drag a card to move it.</p></div>
+    const won30 = S.leads.filter(l => l.stage === 'won' && P(l.created) >= Q.daysAgo(29)), lost30 = S.leads.filter(l => l.stage === 'lost' && P(l.created) >= Q.daysAgo(29));
+    const qv = S.leads.filter(l => l.stage === 'quote');
+    const strip = can('revenue') ? `<div class="kpis kpis--4 pipe-kpis">
+      <div class="kpi kpi--hero"><span class="kpi__l">Open pipeline</span><span class="kpi__v">${moneyK(open.reduce((s, l) => s + l.value, 0))}</span><span class="kpi__d">${pl(open.length, 'lead')} in play</span></div>
+      <div class="kpi"><span class="kpi__l">Quotes out</span><span class="kpi__v">${moneyK(qv.reduce((s, l) => s + l.value, 0))}</span><span class="kpi__d">${pl(qv.length, 'quote')} waiting</span></div>
+      <div class="kpi"><span class="kpi__l">Won, 30 days</span><span class="kpi__v">${moneyK(won30.reduce((s, l) => s + l.value, 0))}</span><span class="kpi__d">${pl(won30.length, 'job')}</span></div>
+      <div class="kpi"><span class="kpi__l">Close rate</span><span class="kpi__v">${won30.length + lost30.length ? Math.round(won30.length / (won30.length + lost30.length) * 100) : 0}%</span><span class="kpi__d">Won vs lost, 30 days</span></div></div>` : '';
+    return `<div class="ph"><div><h1>Leads &amp; <em class="serif">pipeline</em></h1><p>${pl(open.length, 'open lead')}${can('revenue') ? ' worth ' + money(open.reduce((s, l) => s + l.value, 0)) : ''}. New ones land here on their own.</p></div><p class="muted hide-sm" style="font-size:13px">Drag a card to move it.</p></div>
+      ${strip}
       <div class="chips board-tabs" role="group" aria-label="Pipeline stage">${NL.STAGES.map(([k, n]) => `<button type="button" class="chip" data-act="stage-tab" data-stage="${k}" aria-pressed="${ui.stage === k}">${n} <span class="n">${S.leads.filter(l => l.stage === k).length}</span></button>`).join('')}</div>
       <div class="board">${cols}</div>`;
   };
