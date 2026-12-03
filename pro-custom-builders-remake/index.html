@@ -82,6 +82,13 @@ footer{background:var(--navy);color:#b9c4d6;padding:50px clamp(16px,5vw,72px) 11
 .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.hero video{display:none}}
+
+.trust{display:flex;flex-wrap:wrap;gap:12px 40px;padding:22px clamp(16px,5vw,72px);background:var(--navy);color:#fff;font-weight:700}
+.trust span{display:flex;align-items:center;gap:10px}.trust b{color:var(--orange);font-size:22px}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.rev{background:var(--paper);border-radius:18px;padding:24px;display:grid;gap:12px;align-content:start}
+.rev .st{color:var(--orange);letter-spacing:2px}.rev p{font-size:17px}.rev small{color:var(--mute)}
+@media(max-width:860px){.revs{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -104,6 +111,8 @@ footer{background:var(--navy);color:#b9c4d6;padding:50px clamp(16px,5vw,72px) 11
     <div class="row"><a class="btn or" href="#book">Book a free inspection</a><a class="btn ghost" href="tel:+16122501814">Call 612.250.1814</a></div>
   </div>
 </header>
+
+<div class="trust"><span><b>5.0</b> on Google · 49 reviews</span><span><b>1999</b> in exterior remodeling since</span><span><b>4</b> trades: roof · siding · windows · gutters</span></div>
 
 <section class="wrap" id="services">
   <p class="mono kicker reveal">Our services</p>
@@ -133,6 +142,16 @@ footer{background:var(--navy);color:#b9c4d6;padding:50px clamp(16px,5vw,72px) 11
   </div>
 </section>
 
+<section class="wrap" id="reviews" style="padding-bottom:0">
+  <p class="mono kicker reveal">What homeowners say</p>
+  <h2 class="reveal">5.0 stars on Google.</h2>
+  <div class="revs">
+    <figure class="rev reveal"><span class="st">★★★★★</span><p>"Tony got back to me within the hour and was able to come out the next morning and fix it quick for cheap."</p><small>John G. · Google review</small></figure>
+    <figure class="rev reveal"><span class="st">★★★★★</span><p>"Prompt, detail oriented, fair in price and super-friendly. Tony's quote for residing our home with LP siding and installing new gutters was far more comprehensive than any other quote we received."</p><small>Maren M. · Google review</small></figure>
+    <figure class="rev reveal"><span class="st">★★★★★</span><p>"His estimate was very detailed which helped that there were no miscommunication about the work or the payment."</p><small>Elma H. · Google review</small></figure>
+  </div>
+</section>
+
 <section class="wrap" id="process">
   <p class="mono kicker reveal">Our process</p>
   <h2 class="reveal">Six steps.<br>No guessing.</h2>
@@ -152,7 +171,7 @@ footer{background:var(--navy);color:#b9c4d6;padding:50px clamp(16px,5vw,72px) 11
     <div class="reveal">
       <p class="mono kicker">About us</p>
       <h2>Home damage is stressful. We make it simple.</h2>
-      <p class="lede">At Pro Custom Builders, we understand that home damage can be overwhelming. That's why we're committed to making your restoration as smooth and stress-free as possible, with repair and replacement tailored to your home.</p>
+      <p class="lede">In exterior remodeling since 1999. At Pro Custom Builders, we understand that home damage can be overwhelming. That's why we're committed to making your restoration as smooth and stress-free as possible, with repair and replacement tailored to your home.</p>
     </div>
   </div>
 </section>
@@ -178,7 +197,7 @@ footer{background:var(--navy);color:#b9c4d6;padding:50px clamp(16px,5vw,72px) 11
 
 <footer>
   <div><img src="img/Logo-3.png" alt="" width="70" height="70" style="background:#fff;border-radius:12px;padding:4px"><p style="margin-top:12px">Pro Custom Builders · Eden Prairie, MN · 612.250.1814</p></div>
-  <p class="mono" style="max-width:420px;line-height:1.7">Sample website made by PRXY Designs to show a new look for Pro Custom Builders. Not the official site. Words, logo and photos from procustombuilders.net.</p>
+  <p class="mono" style="max-width:420px;line-height:1.7">Sample website made by PRXY Designs to show a new look for Pro Custom Builders. Not the official site. Words, logo and photos from procustombuilders.net; reviews are real Google reviews (Dec 2026).</p>
 </footer>
 <div class="callbar"><a class="btn or" href="tel:+16122501814">Call now</a><a class="btn" style="background:var(--blue);color:#fff" href="#book">Free inspection</a></div>
 
