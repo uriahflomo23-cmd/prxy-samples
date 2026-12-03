@@ -20,7 +20,7 @@
     const q = ' ' + raw.toLowerCase().replace(/[’`]/g, "'").replace(/[?!.,]/g, ' ') + ' ';
     const has = re => re.test(q);
     const canMoney = owner || S.perms.revenue, canLeads = owner || S.perms.leads, canCalls = owner || S.perms.calls;
-    const deny = what => `<p>That one is owner-only. Erik decides who sees ${what} in Settings &rarr; Team.</p><p>I can help with your jobs and schedule, for example "What's on tomorrow?"</p>`;
+    const deny = what => `<p>That one is owner-only. ${NL.TEAM[0].name.split(' ')[0]} decides who sees ${what} in Settings &rarr; Team.</p><p>I can help with your jobs and schedule, for example "What's on tomorrow?"</p>`;
     const me = S.session.user;
 
     /* a customer by name */

@@ -3,7 +3,7 @@
    Dates are built relative to today so the demo always looks current. */
 (function () {
   const NL = (window.NL = window.NL || {});
-  // ?biz=<name>&trade=plumbing|hvac|electrical&site=<sample-folder>&city=<town>: the same demo, branded for one prospect.
+  // ?biz=<name>&trade=plumbing|hvac|electrical|flooring&site=<sample-folder>&city=<town>: the same demo, branded for one prospect.
   const qs = new URLSearchParams(location.search);
   const PK = NL.PACK || null;
   const slug = (qs.get('site') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 80);
@@ -47,6 +47,7 @@
     { id: 'maria', name: 'Maria Lopez', role: 'Office and estimates', initials: 'ML' },
     { id: 'ai', name: NL.SHORT + ' AI', role: 'Automatic updates', initials: 'AI' }
   ];
+  if (PK && PK.team) NL.TEAM.forEach(m => { const o = PK.team[m.id]; if (o) [m.name, m.role, m.initials] = o; });
   NL.SOURCES = {
     ai_call: 'AI receptionist call',
     form: 'Website form',
@@ -124,7 +125,7 @@
       if (stage !== 'new' || id === 'L6') {
         add(off, time.replace(/\d\d$/, m => pad(Math.min(59, +m + 2))), 'text', 'Welcome text sent automatically with a link to past jobs and reviews.', true);
       }
-      if (['contacted', 'quote', 'won', 'lost'].includes(stage)) add(Math.min(0, off + 1), '10:15', 'call', 'Erik called. Talked 6 minutes and set up a visit.', false);
+      if (['contacted', 'quote', 'won', 'lost'].includes(stage)) add(Math.min(0, off + 1), '10:15', 'call', NL.TEAM[0].name.split(' ')[0] + ' called. Talked 6 minutes and set up a visit.', false);
       if (quoteOff[id] !== undefined) {
         const q = quoteOff[id];
         add(q, '19:30', 'quote', 'Quote sent: ' + money(value), false);

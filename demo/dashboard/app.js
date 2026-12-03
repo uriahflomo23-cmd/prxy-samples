@@ -1,3 +1,4 @@
+function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m.name.split(' ')[0].toLowerCase() + (NL.SHORT === 'Northline' ? '@northline.example' : '@example.com'); }
 /* PRXY Command Center: clickable sales demo. No server; state lives in localStorage. */
 (function () {
   'use strict';
@@ -219,10 +220,10 @@
         <p class="login__sub">Your private back office. Customers never see this.</p>
         <fieldset class="roles" style="border:0;padding:0">
           <legend class="sr">Choose a demo account</legend>
-          <label class="role"><input type="radio" name="role" value="owner" checked><span class="av av--erik">EH</span><span><b>Erik Halvorsen · Owner</b><small>Admin. Sees everything: money, leads, calls, the team and Ask AI.</small></span><span class="tick" aria-hidden="true"></span></label>
+          <label class="role"><input type="radio" name="role" value="owner" checked><span class="av av--erik">${esc(NL.TEAM[0].initials)}</span><span><b>${esc(NL.TEAM[0].name)} · Owner</b><small>Admin. Sees everything: money, leads, calls, the team and Ask AI.</small></span><span class="tick" aria-hidden="true"></span></label>
           <label class="role"><input type="radio" name="role" value="crew"><span class="av av--tony">TR</span><span><b>Tony Ruiz · Employee</b><small>Crew lead. Sees his own jobs, the team chat and the customer contact for his jobs. No money.</small></span><span class="tick" aria-hidden="true"></span></label>
         </fieldset>
-        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" value="${NL.SHORT === 'Northline' ? 'erik@northline.example' : 'erik@example.com'}" autocomplete="off" readonly></div>
+        <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" value="${demoEmail('owner')}" autocomplete="off" readonly></div>
         <div class="field"><label for="l-pass">Password</label><input id="l-pass" type="password" value="demo-password" autocomplete="off" readonly></div>
         <button class="btn btn--dark" type="submit">Sign in ${ico('arrow')}</button>
         <p class="login__fine">Demo login with sample accounts. No real accounts or data.</p>
@@ -230,7 +231,7 @@
       <p class="login__side">Two sides, one system: customers book on the <a href="${NL.SITE}">public website</a>; the business runs everything from here.</p>
       </div>`;
     const f = $('#login-form');
-    f.addEventListener('change', () => { f.querySelector('#l-email').value = f.role.value === 'owner' ? (NL.SHORT === 'Northline' ? 'erik@northline.example' : 'erik@example.com') : (NL.SHORT === 'Northline' ? 'tony@northline.example' : 'tony@example.com'); });
+    f.addEventListener('change', () => { f.querySelector('#l-email').value = demoEmail(f.role.value); });
     f.addEventListener('submit', e => { e.preventDefault(); signIn(f.role.value); });
   }
   function signIn(r) {
@@ -239,7 +240,7 @@
     const pg = route().page;
     if (!can(pg) && pg !== 'booking') location.hash = '#/today';
     render();
-    toast(r === 'owner' ? 'Signed in as Erik (owner)' : 'Signed in as Tony (employee)');
+    toast(r === 'owner' ? 'Signed in as ' + NL.TEAM[0].name.split(' ')[0] + ' (owner)' : 'Signed in as Tony (employee)');
   }
 
   /* ---------- router ---------- */
@@ -276,7 +277,7 @@
   }
   function lockedView(page) {
     const p = PAGES.find(x => x.id === page);
-    return `<div class="locked panel"><div class="ic ic--warn">${ico('lock')}</div><h1>${esc(p.label)} is owner-only</h1><p>Erik decides what each person can see in Settings &rarr; Team. Tony's account can't open this page right now.</p><p style="margin-top:16px"><a class="btn btn--sm" href="#/today">Back to Today</a></p></div>`;
+    return `<div class="locked panel"><div class="ic ic--warn">${ico('lock')}</div><h1>${esc(p.label)} is owner-only</h1><p>${esc(NL.TEAM[0].name.split(' ')[0])} decides what each person can see in Settings &rarr; Team. Tony's account can't open this page right now.</p><p style="margin-top:16px"><a class="btn btn--sm" href="#/today">Back to Today</a></p></div>`;
   }
 
   /* ---------- small builders ---------- */
@@ -405,7 +406,7 @@
 
     return `
       <section class="brief" aria-labelledby="brief-h">
-        <h1 id="brief-h">${greet('Erik')}</h1>
+        <h1 id="brief-h">${greet(NL.TEAM[0].name.split(' ')[0])}</h1>
         <p class="date">${dateLine} · ${esc(NL.BIZ)}</p>
         <p class="brief__text">${brief}</p>
         <p class="brief__foot"><span class="auto">${ico('zap')}Nothing to type in</span>Calls, leads, bookings, texts and payments are logged for you.</p>
@@ -513,7 +514,7 @@
           <button type="button" class="btn btn--sm" data-act="lead-text" data-id="${l.id}">${ico('text')}Text</button>
           ${owner ? `<button type="button" class="btn btn--sm" data-act="lead-quote" data-id="${l.id}">${ico('file')}Send quote</button>` : ''}
         </div>
-        ${comp && comp.kind === 'text' ? `<form class="compose" data-form="text" data-id="${l.id}"><label class="sr" for="c-text">Text message</label><textarea id="c-text" rows="3">Hi ${esc(first(l.name))}, this is Erik with ${esc(NL.BIZ)}. </textarea><div class="compose__row"><button type="button" class="btn btn--sm btn--ghost" data-act="compose-cancel">Cancel</button><button class="btn btn--sm btn--dark" type="submit">${ico('send')}Send text</button></div></form>` : ''}
+        ${comp && comp.kind === 'text' ? `<form class="compose" data-form="text" data-id="${l.id}"><label class="sr" for="c-text">Text message</label><textarea id="c-text" rows="3">Hi ${esc(first(l.name))}, this is ${esc(NL.TEAM[0].name.split(' ')[0])} with ${esc(NL.BIZ)}. </textarea><div class="compose__row"><button type="button" class="btn btn--sm btn--ghost" data-act="compose-cancel">Cancel</button><button class="btn btn--sm btn--dark" type="submit">${ico('send')}Send text</button></div></form>` : ''}
         ${comp && comp.kind === 'quote' ? `<form class="compose" data-form="quote" data-id="${l.id}"><label for="c-amt" style="font-size:13px;font-weight:600">Quote amount ($)</label><input id="c-amt" inputmode="numeric" value="${l.value}"><div class="compose__row"><button type="button" class="btn btn--sm btn--ghost" data-act="compose-cancel">Cancel</button><button class="btn btn--sm btn--dark" type="submit">${ico('send')}Send quote</button></div></form>` : ''}
         <p class="muted" style="font-size:12px;margin-top:10px">Demo: these buttons only add a line to the timeline. Nothing is sent.</p>
       </div>
@@ -697,7 +698,7 @@
     const ch = ui.channel, msgs = S.messages.filter(m => m.channel === ch).sort((a, b) => a.at < b.at ? -1 : 1);
     const att = ui.attach && Q.job(ui.attach);
     const pickable = Q.myJobs().filter(j => P(j.date + 'T00:00') >= NL.addDays(today(), -1)).sort((a, b) => (a.date + a.start) < (b.date + b.start) ? -1 : 1);
-    return `<div class="ph"><div><h1>Team chat</h1><p>Erik, Tony, Jake and Maria. New bookings post here on their own.</p></div></div>
+    return `<div class="ph"><div><h1>Team chat</h1><p>${esc(NL.TEAM[0].name.split(' ')[0])}, Tony, Jake and Maria. New bookings post here on their own.</p></div></div>
       <div class="chat-wrap">
         <div class="chips channels" role="group" aria-label="Channels">${[['crew', 'crew'], ['office', 'office']].map(([k, n]) => `<button type="button" class="chip" data-act="channel" data-k="${k}" aria-pressed="${ch === k}">${ico('chat')}#${n}</button>`).join('')}</div>
         <section class="panel chat" aria-label="#${ch} messages">
@@ -935,7 +936,7 @@
       S.session = { role: b.dataset.role, user: b.dataset.role === 'owner' ? 'erik' : 'tony' }; save();
       const r = route(); if (!can(r.page)) location.hash = '#/today';
       closeLayers(true); render();
-      toast(b.dataset.role === 'owner' ? 'Now viewing as Erik (owner)' : 'Now viewing as Tony (employee)');
+      toast(b.dataset.role === 'owner' ? 'Now viewing as ' + NL.TEAM[0].name.split(' ')[0] + ' (owner)' : 'Now viewing as Tony (employee)');
     }
   }));
   $('#reset').addEventListener('click', () => {

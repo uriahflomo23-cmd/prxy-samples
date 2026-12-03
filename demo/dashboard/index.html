@@ -108,7 +108,7 @@
 
 <script>
   // ?trade=plumbing|hvac|electrical loads that trade's made-up sample data before data.js
-  (function () { var t = new URLSearchParams(location.search).get('trade'); if (/^(plumbing|hvac|electrical)$/.test(t || '')) document.write('<script src="packs/' + t + '.js"><\/script>'); })();
+  (function () { var t = new URLSearchParams(location.search).get('trade'); if (/^(plumbing|hvac|electrical|flooring)$/.test(t || '')) document.write('<script src="packs/' + t + '.js"><\/script>'); })();
 </script>
 <script src="data.js"></script>
 <script>
