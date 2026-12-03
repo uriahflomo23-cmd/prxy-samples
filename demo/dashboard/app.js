@@ -350,6 +350,23 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     const legend = rows.filter(r => r.value).slice(0, 5).map((r, i) => `<li><i style="background:${DONUT_C[i]}"></i><span>${esc(r.label)}</span><b class="num">${Math.round(r.value / tot * 100)}%</b></li>`).join('');
     return `<div class="donut"><svg viewBox="0 0 42 42" aria-hidden="true">${segs}</svg><div class="donut__c"><b class="num">${tot}</b><small>leads</small></div></div><ul class="legend">${legend}</ul>`;
   }
+  function sitePanel() {
+    // Website + AI receptionist results, last 30 days. Visits are sample numbers made from the lead count (no real traffic in the demo).
+    const since = Q.daysAgo(29), calls = S.calls.filter(c => P(c.at) >= since), ans = calls.filter(c => c.outcome !== 'missed');
+    const avgS = ans.length ? Math.round(ans.reduce((s, c) => s + (+c.duration || 0), 0) / ans.length) : 0;
+    const booked = S.jobs.filter(j => j.bookedAt && P(j.bookedAt) >= since && ['ai', 'website', 'chat'].includes(j.bookedBy)).length;
+    const leads30 = S.leads.filter(l => P(l.created) >= since).length;
+    let seed = (NL.BIZ.length * 97) % 233 + 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    const days = Array.from({ length: 30 }, (_, i) => { const d = NL.addDays(today(), i - 29), wk = d.getDay() === 0 || d.getDay() === 6 ? .7 : 1; return Math.round((leads30 * 1.4 + 18) * wk * (.65 + rnd() * .7)); });
+    const visits = days.reduce((s, v) => s + v, 0), max = Math.max(...days);
+    const bars = days.map((v, i) => `<i style="height:${(v / max * 100).toFixed(0)}%" title="${v} visits"></i>`).join('');
+    const stat = (v, l, d) => `<div class="site__s"><b class="num">${v}</b><span>${l}</span><small>${d}</small></div>`;
+    return `<section class="panel panel--dark site" aria-labelledby="site-h"><div class="panel__h"><div><h2 id="site-h">Your website &amp; <em class="serif">AI receptionist</em></h2><p>Last 30 days</p></div><span class="live"><i></i>Live</span></div>
+      <div class="panel__b site__b">
+        <div class="site__chart"><div class="site__bars" aria-hidden="true">${bars}</div><p class="site__cap">Website visits per day</p></div>
+        <div class="site__stats">${stat(visits.toLocaleString(), 'Website visits', 'People who looked you up')}${stat(ans.length, 'Calls answered by AI', calls.length - ans.length ? (calls.length - ans.length) + ' missed, all texted back' : 'None missed')}${stat(Math.floor(avgS / 60) + 'm ' + String(avgS % 60).padStart(2, '0') + 's', 'Avg call length', 'Long enough to book')}${stat(booked, 'Jobs booked for you', 'By the AI and your website')}</div>
+      </div></section>`;
+  }
   function insights(m12) {
     const src = Q.sources(30).map(r => ({ ...r, label: r.key === 'ai_call' ? 'AI receptionist' : r.key === 'referral' ? 'Referrals' : r.label }));
     const st = k => S.leads.filter(l => l.stage === k).length;
@@ -440,6 +457,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       <h2 class="sr">Key numbers</h2>
       <div class="kpis">${kpis}</div>
       ${insights(m12)}
+      ${can('revenue') ? sitePanel() : ''}
       <div class="today-grid">
         <div class="stack">
           <section class="panel" aria-labelledby="rev-h"><div class="panel__h"><div><h2 id="rev-h">Revenue, last 12 months</h2><p>Paid invoices by month</p></div><a class="link" href="#/revenue">Details ${ico('arrow')}</a></div><div class="panel__b">${lineChart(m12)}</div></section>
