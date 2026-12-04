@@ -351,7 +351,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
   }
 
   /* ================= TODAY: insight row (donut, funnel, pace ring) ================= */
-  const DONUT_C = ['var(--orange)', 'var(--slate)', '#8a8378', '#c9c2b5', '#e4dfd5', '#f0ece5'];
+  const DONUT_C = ['var(--orange)', '#d8d3ca', '#8f8a82', '#5c5953', '#3d3b37', '#2c2b28'];
   function donut(rows) {
     const tot = rows.reduce((s, r) => s + r.value, 0) || 1, R = 15.915; let off = 25;
     const segs = rows.filter(r => r.value).map((r, i) => { const p = r.value / tot * 100, el = `<circle r="${R}" cx="21" cy="21" fill="none" stroke="${DONUT_C[i] || '#eee'}" stroke-width="6" stroke-dasharray="${Math.max(0, p - .8).toFixed(2)} ${(100 - p + .8).toFixed(2)}" stroke-dashoffset="${off.toFixed(2)}"/>`; off -= p; return el; }).join('');

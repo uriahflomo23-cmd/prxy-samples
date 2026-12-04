@@ -900,3 +900,4 @@ mark{background:rgba(255,90,31,.3)}
 .top{background:rgba(15,15,14,.86);border-bottom-color:var(--line)}
 .seg--dark button[aria-pressed=true]{background:var(--orange);color:#121211}
 .demo-bar{background:#161614}
+.funnel__bar{background:#d8d3ca}.funnel__c:nth-child(2) .funnel__bar{background:#8f8a82}.funnel__c:nth-child(3) .funnel__bar{background:#5c5953}.funnel__bar.is-won{background:var(--orange)}
