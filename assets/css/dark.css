@@ -1,0 +1,59 @@
+/* Dark theme for the whole site (Uriah, Dec 4 2026: "make it dark, no bright contrast").
+   Light sections become deep charcoal, text is soft off-white, orange stays the one accent.
+   Remove this file's <link> in index.html to go back to the light version. */
+:root {
+  --paper: #121211;
+  --paper-2: #1a1a18;
+  --paper-3: #1f1f1d;
+  --ink: #e6e2da;
+  --ink-2: #b9b5ac;
+  --ink-3: #8f8b83;
+  --bone: #e6e2da;
+  --line: rgba(230, 226, 218, .11);
+  --line-d: rgba(230, 226, 218, .1);
+  --line-d2: rgba(230, 226, 218, .2);
+  --surface: #1c1c1a;
+  --surface-2: #252522;
+  color-scheme: dark;
+}
+/* sections */
+.hero, .hero .stage { background: radial-gradient(60% 55% at 56% 46%, #1f1e1b 0%, rgba(31, 30, 27, 0) 70%), linear-gradient(180deg, #151513 0%, #121211 55%, #0e0e0d 100%) !important; }
+.wordmark { color: #1d1d1b; text-shadow: 0 0 1px rgba(230, 226, 218, .05); }
+.sheet { background: var(--paper); }
+.dark { background: var(--night); }
+/* header */
+.top.scrolled { background: rgba(14, 14, 13, .78); box-shadow: 0 1px 0 var(--line); }
+.pill-nav { background: rgba(30, 30, 28, .7); }
+.pill-nav a.on { color: #121211; }
+.pill-nav .slider { background: var(--ink); }
+/* things that used the old dark ink as a fill: give them a raised dark surface instead of a bright one */
+.skip, .btn-ink, .work-go { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.btn-accent .arrow { background: #121211; color: var(--ink); }
+.price.main { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 90, 31, .35), 0 30px 60px rgba(0, 0, 0, .35); }
+.fd-math { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.msg.them { background: #2a2a27; color: var(--ink); }
+.steps li::before { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink-3); }
+.scroll-hint i::after { background: var(--ink-2); }
+.fd-ico { background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-d2); }
+::selection { background: rgba(255, 90, 31, .35); color: var(--ink); }
+
+/* Last bright pieces: demo chat phone, lead pop-up, text notifications */
+.chat { background: #161615; color: var(--ink); }
+.msg.bot { background: #262624; box-shadow: inset 0 0 0 1px rgba(230,226,218,.08); color: var(--ink); }
+.msg.them { background: var(--accent); color: #121211; }
+.lead-pop { background: rgba(30,30,28,.94); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(230,226,218,.12), 0 24px 50px rgba(0,0,0,.6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.fd-note { background: rgba(38,38,36,.9); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(230,226,218,.1), 0 12px 30px rgba(0,0,0,.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.fd-note > span:last-child, .fd-app { color: var(--ink-2); }
+.btn-bone:hover { background: #d9d5cc; }
+.btn-ghost { background: rgba(230,226,218,.06); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(230,226,218,.16); }
+.btn-ghost:hover { box-shadow: inset 0 0 0 1px rgba(230,226,218,.4); }
+
+/* Scroll story: keep text readable now that --ink is light */
+.st-bub.ai { background: #262624; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(230,226,218,.1); }
+.st-note { background: rgba(38,38,36,.95); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(230,226,218,.12), 0 3cqw 6cqw -2cqw rgba(0,0,0,.7); }
+.st-note .app, .st-note span { color: var(--ink-2); }
+.st-cal { background: #1a1a18; color: var(--ink); box-shadow: inset 0 0 0 1px rgba(230,226,218,.1); }
+.st-cal header span, .st-grid .h { color: var(--ink-3); }
+.st-grid .t { color: #6f6b64; }
+.st-grid .s { background: #232321; }
+.st-grid .s.job { background: #34332f; color: var(--ink); }

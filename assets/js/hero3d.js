@@ -1,5 +1,5 @@
 /*
- * Hero centrepiece: a glossy orange core with sample-site "cards" (phones and
+ * Hero centrepiece: the PRXY "Answer P" logo in 3D with sample-site "cards" (phones and
  * browsers for made-up local businesses) and a new-lead bubble in orbit.
  * Mouse/touch parallax, scroll-driven turn, paused off-screen, DPR cap 2.
  * No WebGL or prefers-reduced-motion: the static poster image shows instead.
@@ -164,31 +164,28 @@ async function start() {
   const rig = new THREE.Group(); scene.add(rig);
   const spinner = new THREE.Group(); rig.add(spinner);
 
-  // Core: glossy orange sphere with a dark inner ring
-  const core = new THREE.Mesh(
-    new THREE.SphereGeometry(1, 96, 64),
-    new THREE.MeshPhysicalMaterial({ color: 0xff5a1f, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.4, sheenColor: new THREE.Color(0xffb38a) })
-  );
-  spinner.add(core);
-
+  // Core: the PRXY "Answer P" logo in 3D (a P whose bowl is a speech bubble, orange dot = the answer)
   const black = new THREE.MeshPhysicalMaterial({ color: 0x0d0d0c, roughness: 0.22, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.1 });
-  const bone = new THREE.MeshPhysicalMaterial({ color: 0xf1efe9, roughness: 0.35, clearcoat: 0.6 });
-  const orange = core.material;
-
-  // Orbit rings: thick glossy black bands with bead "links"
-  const rings = [];
-  [[1.75, 0.045, 0.42, 0.2], [2.25, 0.03, -0.62, -0.35]].forEach(([r, t, rx, rz]) => {
-    const g = new THREE.Group(); g.rotation.set(Math.PI / 2 + rx, 0, rz);
-    g.add(new THREE.Mesh(new THREE.TorusGeometry(r, t, 24, 220), black));
-    const beadGeo = new RoundedBoxGeometry(0.16, 0.16, 0.16, 3, 0.04);
-    for (let i = 0; i < 18; i++) {
-      const a = (i / 18) * Math.PI * 2;
-      const m = new THREE.Mesh(beadGeo, i % 6 === 0 ? orange : i % 2 ? black : bone);
-      m.position.set(Math.cos(a) * r, Math.sin(a) * r, 0); m.rotation.z = a;
-      g.add(m);
-    }
-    spinner.add(g); rings.push(g);
+  const bone = new THREE.MeshPhysicalMaterial({ color: 0xe6e2da, roughness: 0.28, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const orange = new THREE.MeshPhysicalMaterial({ color: 0xff5a1f, roughness: 0.18, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.06, sheen: 0.4, sheenColor: new THREE.Color(0xffb38a) });
+  const U = 1 / 22, P = (x, y) => new THREE.Vector3((x - 53) * U, -(y - 50) * U, 0);
+  const arc = (cx, cy, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+  const strokes = [
+    [[28, 80], [28, 30], ...arc(36, 30, 8, Math.PI, Math.PI * 1.5, 10).slice(1), [58, 22], ...arc(58, 42, 20, -Math.PI / 2, Math.PI / 2, 28).slice(1), [44, 62], [28, 76]]
+  ];
+  const core = new THREE.Group();
+  const TR = 5.2 * U;
+  strokes.forEach((pts) => {
+    const path = new THREE.CurvePath();
+    for (let i = 1; i < pts.length; i++) path.add(new THREE.LineCurve3(P(...pts[i - 1]), P(...pts[i])));
+    core.add(new THREE.Mesh(new THREE.TubeGeometry(path, 420, TR, 32, false), bone));
+    const joint = new THREE.SphereGeometry(TR, 32, 20);
+    [pts[0], pts[1], [44, 62], pts[pts.length - 1]].forEach((q) => { const m = new THREE.Mesh(joint, bone); m.position.copy(P(...q)); core.add(m); });
   });
+  const dot = new THREE.Mesh(new THREE.SphereGeometry(6.6 * U, 48, 32), orange);
+  dot.position.copy(P(56, 42)); dot.position.z = 0.05; core.add(dot);
+  core.scale.setScalar(1.25);
+  spinner.add(core);
 
   // Cards
   const aniso = renderer.capabilities.getMaxAnisotropy();
@@ -297,9 +294,9 @@ async function start() {
     rig.rotation.y = mx * 0.32 + p * 1.1 + (1 - ie) * -0.8;
     rig.rotation.x = my * 0.16 + p * 0.25;
     rig.scale.setScalar(0.85 + 0.15 * ie + p * 0.12);
-    spinner.rotation.y = t * 0.18;
-    rings[0].rotation.z = 0.2 + t * 0.25; rings[1].rotation.z = -0.35 - t * 0.17;
-    core.scale.setScalar(1 + Math.sin(t * 1.6) * 0.015);
+    spinner.rotation.y = Math.sin(t * 0.45) * 0.38;
+    spinner.rotation.x = Math.sin(t * 0.3) * 0.08;
+    dot.scale.setScalar(1 + Math.sin(t * 2.2) * 0.06);
 
     camera.getWorldPosition(camPos);
     // cards orbit, spread out on scroll, and turn to face the viewer
@@ -316,7 +313,7 @@ async function start() {
       c.obj.scale.setScalar(ie * (mobile ? 0.95 : 1));
     });
     // lead bubble: drifts in front of the core, lifts forward as you scroll
-    const lp = new THREE.Vector3(mobile ? 0.15 : 1.25, (mobile ? -1.9 : -1.45) + Math.sin(t * 1.1) * 0.06 + p * 0.5, 2.2 + p * 0.9);
+    const lp = new THREE.Vector3(mobile ? 0.15 : 1.25, (mobile ? -1.45 : -1.45) + Math.sin(t * 1.1) * 0.06 + p * 0.5, 2.2 + p * 0.9);
     leadGroup.position.copy(lp);
     m4.lookAt(camPos, lp, up); q.setFromRotationMatrix(m4); leadGroup.quaternion.slerp(q, posterMode ? 1 : 0.15);
     const ls = Math.max(0, Math.min(1, ((now - t0) - 1100) / 700));
