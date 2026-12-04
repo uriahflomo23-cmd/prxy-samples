@@ -189,8 +189,14 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
   }
   function renderShell(page) {
     const pages = PAGES.filter(p => can(p.id));
+    const sub = p => p.id !== 'leads' || page !== 'leads' ? '' : `<div class="nav__sub" role="group" aria-label="Pipeline stages">${NL.STAGES.map(([k, n]) =>
+      `<a href="#/leads" data-act="nav-stage" data-stage="${k}" ${page === 'leads' && ui.stage === k ? 'aria-current="true"' : ''}><span>${n}</span><span class="count">${S.leads.filter(l => l.stage === k).length}</span></a>`).join('')}</div>`;
     $('#nav').innerHTML = pages.map(p => (p.id === 'settings' ? '<div class="sep" role="separator"></div>' : '') +
-      `<a href="#/${p.id}" ${p.id === page ? 'aria-current="page"' : ''}><span>${label(p)}</span>${badge(p.id, true)}</a>`).join('');
+      `<a href="#/${p.id}" title="${label(p)}" ${p.id === page ? 'aria-current="page"' : ''}>${ico(p.icon)}<span class="nav__t">${label(p)}</span>${badge(p.id, true)}</a>` + sub(p)).join('');
+    const today = S.calls.filter(c => daysFromToday(P(c.at)) === 0), ans = today.filter(c => c.outcome !== 'missed').length, booked = today.filter(c => c.outcome === 'booked').length;
+    $('#notice').innerHTML = `<div class="notice__card"><p class="notice__k"><span class="live__dot" aria-hidden="true"></span>AI receptionist · Live</p>
+      <p class="notice__v"><b>${ans}</b> call${ans === 1 ? '' : 's'} answered today</p><p class="notice__s">${booked ? booked + ' booked into your calendar' : 'Answering 24/7, even when you are on a job'}</p>
+      <a class="notice__a" href="#/calls">See calls ${ico('arrow')}</a></div>`;
     const tabIds = role() === 'owner' ? ['today', 'leads', 'calls', 'jobs'] : ['today', 'jobs', 'team', 'ask'].filter(can);
     const inMore = !tabIds.includes(page);
     $('#tabs').innerHTML = tabIds.map(id => { const p = PAGES.find(x => x.id === id); return `<a href="#/${id}" ${id === page ? 'aria-current="page"' : ''}>${ico(p.icon)}<span>${id === 'team' ? 'Chat' : label(p)}</span>${badge(id)}</a>`; }).join('') +
@@ -905,6 +911,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       case 'close': closeToBase(); break;
       case 'more': moreSheet(); break;
       case 'signout': S.session = null; save(); closeLayers(true); location.hash = '#/today'; render(); break;
+      case 'nav-stage': e.preventDefault(); ui.stage = a.dataset.stage; ui.move = null; if (route().page !== 'leads' || route().id) location.hash = '#/leads'; else render(); break;
       case 'stage-tab': ui.stage = a.dataset.stage; ui.move = null; render(); break;
       case 'move-open': ui.move = ui.move === id ? null : id; render(); break;
       case 'move': moveLead(id, a.dataset.stage, a.closest('.drawer') ? '' : ''); if (!a.closest('.drawer')) ui.stage = a.dataset.stage; render(); break;
@@ -1002,6 +1009,13 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
   window.addEventListener('storage', e => { if (e.key === NL.INBOX) importInbox(true); });
   window.addEventListener('focus', () => importInbox(true));
   document.addEventListener('visibilitychange', () => { if (!document.hidden) importInbox(true); });
+  (function fold() {
+    const b = $('#fold'); if (!b) return;
+    const set = on => { document.documentElement.classList.toggle('side-mini', on); b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', on ? 'Expand menu' : 'Shrink menu'); b.title = b.getAttribute('aria-label'); };
+    let on = false; try { on = localStorage.getItem('prxy-side-mini') === '1'; } catch (e) { /* ignore */ }
+    set(on);
+    b.addEventListener('click', () => { on = !on; set(on); try { localStorage.setItem('prxy-side-mini', on ? '1' : '0'); } catch (e) { /* ignore */ } });
+  })();
   window.addEventListener('hashchange', () => { ui.compose = ui.compose && route().id === ui.compose.id ? ui.compose : null; ui.move = null; closeSheet(); render(); });
   window.addEventListener('resize', () => { if (!$('#results').hidden) placeResults(); });
 
