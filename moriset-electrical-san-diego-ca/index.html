@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" data-niche="electrical">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moriset Electrical: electrical in San Diego CA (sample site by PRXY Designs)</title>
+<meta name="description" content="Ask Moriset Electrical in San Diego CA for an electrician, online at any hour or by phone. A sample website by PRXY Designs.">
+<!-- a sample made to show the owner: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moriset Electrical: electrical in San Diego CA (sample site)">
+<meta property="og:description" content="Sample website made by PRXY Designs for Moriset Electrical. Not the official site.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0d0f12">
+<!-- <link rel="canonical" href="https://[the client's domain]/"> once the client has a domain -->
+<link rel="preload" href="../shared/ef0b38e3/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../shared/ef0b38e3/fonts/fonts.css">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* ---------------------------------------------------------------- tokens (one accent per niche) */
+:root {
+  --dark: #0d0f12; --dark-2: #171a1f; --on-dark: #ffffff; --on-dark-soft: #c3c6cc;
+  --bg: #f3f1ec; --surface: #e8e5de; --card: #ffffff; --ink: #14161a; --muted: #55595f; --line: rgba(20, 22, 26, .12);
+  --accent: #f2a63b; --accent-ink: #14161a; --accent-deep: #8f4f00;
+  --font: "Schibsted Grotesk", system-ui, sans-serif;
+  --gut: clamp(16px, 4.5vw, 56px);
+  --max: 1320px;
+  --r-lg: clamp(20px, 2.4vw, 32px); --r-md: 16px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --bar: 0px;
+}
+html[data-niche="remodeling"] { --dark: #12100e; --dark-2: #1c1916; --accent: #e8925c; --accent-deep: #9b4218; }
+html[data-niche="haircuts"] { --dark: #130f0c; --dark-2: #1e1813; --accent: #e0a46a; --accent-deep: #8a4a1c; --bg: #f4f0ea; --surface: #e9e1d6; }
+html[data-niche="cleaning"] { --dark: #08171a; --dark-2: #0f2226; --accent: #5fd0bd; --accent-deep: #0b6a5d; --bg: #f1f4f3; --surface: #e2e9e7; }
+
+/* ---------------------------------------------------------------- base */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--dark); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { color: var(--on-dark); font: 400 17px/1.6 var(--font); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+input, textarea { caret-color: var(--accent-deep); }
+.wrap { width: min(100% - 2 * var(--gut), var(--max)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 12px; top: -60px; z-index: 100; background: var(--accent); color: var(--accent-ink); padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; }
+.skip:focus { top: 12px; }
+.ico { width: 1.1em; height: 1.1em; flex: none; }
+
+/* ---------------------------------------------------------------- buttons */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border-radius: 999px;
+  font: 600 17px/1 var(--font); text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;
+  transition: transform .35s var(--ease), background-color .25s, box-shadow .35s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn--accent { background: var(--accent); color: var(--accent-ink); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, .5); }
+.btn--accent:hover { box-shadow: 0 18px 32px -14px rgba(0, 0, 0, .55); }
+.btn--glass { background: rgba(255, 255, 255, .12); color: #fff; border: 1px solid rgba(255, 255, 255, .28); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.btn--glass:hover { background: rgba(255, 255, 255, .2); }
+.btn--ink { background: var(--ink); color: #fff; }
+.btn .arrow { transition: transform .35s var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+/* ---------------------------------------------------------------- header */
+.top { position: absolute; inset: 0 0 auto; z-index: 40; color: #fff; }
+.notice { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px var(--gut); font-size: 13px; line-height: 1.35; text-align: center;
+  background: rgba(0, 0, 0, .55); color: #fff; }
+.notice .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); flex: none; }
+.bar { display: flex; align-items: center; gap: 24px; height: 68px; transition: height .4s var(--ease); }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; letter-spacing: -.02em; text-decoration: none; min-width: 0; }
+.logo span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mono { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 17px; flex: none; }
+.links { display: none; gap: 30px; margin-left: auto; font-size: 15.5px; font-weight: 500; }
+.links a { text-decoration: none; opacity: .85; transition: opacity .2s; }
+.links a:hover { opacity: 1; }
+.bar .btn { min-height: 44px; padding: 0 18px; font-size: 15px; margin-left: auto; }
+.bar .call-sm { margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .14); border: 1px solid rgba(255, 255, 255, .28); color: #fff; flex: none; }
+.bar .btn { display: none; }
+@media (min-width: 900px) {
+  .links { display: flex; }
+  .bar .btn { display: inline-flex; margin-left: 8px; }
+  .bar .call-sm { display: none; }
+}
+/* with script: the bar stays on screen and turns solid once the hero has gone by */
+.js .top { position: fixed; transition: background-color .4s, transform .4s var(--ease); }
+.js .top.is-solid { background: color-mix(in srgb, var(--dark) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); transform: translateY(calc(-1 * var(--notice-h, 0px))); }
+.js .top.is-solid .bar { height: 60px; }
+
+/* ---------------------------------------------------------------- hero */
+.hero { position: relative; min-height: 100svh; min-height: max(100svh, 640px); display: flex; align-items: flex-end; color: #fff; background: var(--dark); overflow: hidden; isolation: isolate; }
+.hero__media { position: absolute; inset: 0; z-index: -2; }
+.hero__media img, .hero__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero__media img { object-position: var(--ly-pos, 50% 50%); }
+.hero__media video { opacity: 0; transition: opacity 1.6s var(--ease); }
+.hero__media video.is-ready { opacity: 1; }
+.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 26%, rgba(0,0,0,.30) 48%, color-mix(in srgb, var(--dark) 92%, transparent) 84%, var(--dark) 100%),
+    linear-gradient(90deg, rgba(0,0,0,.45), transparent 70%); }
+.hero__inner { padding: 150px 0 calc(40px + var(--bar)); }
+@media (max-width: 899px) {
+  /* phones: the action bar carries call and quote, so the hero keeps to the name and the words, clear of the chat button */
+  .hero .hero__cta { display: none; }
+  .hero__inner { padding-bottom: calc(var(--bar) + 76px); }
+  .hero::after { background: linear-gradient(180deg, rgba(0,0,0,.6) 0%, rgba(0,0,0,.2) 24%, rgba(0,0,0,.55) 46%, color-mix(in srgb, var(--dark) 94%, transparent) 80%, var(--dark) 100%); }
+}
+.hero h1 { font-weight: 700; letter-spacing: -.035em; }
+.h-name { display: block; font-size: clamp(2.75rem, 11.6vw, 6rem); line-height: .94; text-transform: uppercase; max-width: 14ch; overflow-wrap: break-word; }
+.hero__eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; opacity: .85; margin: 0 0 18px; }
+.h-name strong, .h-name .acc { color: var(--accent); font-weight: inherit; }
+.h-sub { display: block; margin-top: 18px; font-size: clamp(1.3rem, 2.6vw, 2rem); line-height: 1.15; letter-spacing: -.02em; color: var(--accent); font-weight: 600; }
+.hero__lead { margin-top: 18px; max-width: 34em; font-size: clamp(1rem, 1.4vw, 1.15rem); color: var(--on-dark-soft); }
+.hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.rating-chip { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; padding: 8px 14px 8px 10px; border-radius: 999px;
+  background: rgba(0, 0, 0, .38); border: 1px solid rgba(255, 255, 255, .2); font-size: 14px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.stars { position: relative; display: inline-block; width: 86px; height: 16px; flex: none;
+  background: linear-gradient(90deg, var(--accent) calc(var(--r, 5) / 5 * 100%), rgba(255,255,255,.3) 0);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 16'%3E%3Cg%3E%3Cpath id='s' d='M8 .6l2.2 4.7 5.1.6-3.8 3.5 1 5.1L8 12l-4.5 2.5 1-5.1L.7 5.9l5.1-.6z'/%3E%3Cuse href='%23s' x='17.5'/%3E%3Cuse href='%23s' x='35'/%3E%3Cuse href='%23s' x='52.5'/%3E%3Cuse href='%23s' x='70'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 86 16'%3E%3Cg%3E%3Cpath id='s' d='M8 .6l2.2 4.7 5.1.6-3.8 3.5 1 5.1L8 12l-4.5 2.5 1-5.1L.7 5.9l5.1-.6z'/%3E%3Cuse href='%23s' x='17.5'/%3E%3Cuse href='%23s' x='35'/%3E%3Cuse href='%23s' x='52.5'/%3E%3Cuse href='%23s' x='70'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.dock { display: none; }
+@media (min-width: 900px) {
+  .hero__inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 48px; padding-bottom: 64px; }
+  .dock { display: grid; gap: 2px; width: 300px; padding: 6px; border-radius: 20px; background: rgba(120, 128, 136, .22); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .dock div { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 15px; font-size: 15px; }
+  .dock div:first-child { background: rgba(255,255,255,.1); }
+  .dock .ico { color: var(--accent); width: 20px; height: 20px; }
+}
+
+/* hero entrance: the photo settles, the name rises out of its slot word by word, the rest follows */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__media { animation: settle 2.2s var(--ease) both; }
+  @keyframes settle { from { transform: scale(1.12); filter: blur(6px) brightness(.6); } }
+  .hero.go .sw-o { display: inline-block; overflow: hidden; vertical-align: top; padding: .06em .08em .1em; margin: -.06em -.08em -.1em; }
+  .hero.go .sw-i { display: inline-block; animation: pull 1.15s var(--ease) both; animation-delay: calc(.25s + var(--i) * 90ms); }
+  @keyframes pull { from { transform: translateY(105%); } }
+  .hero .rise { animation: rise 1s var(--ease) both; animation-delay: calc(.55s + var(--d, 0) * 110ms); }
+  @keyframes rise { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+}
+
+/* ---------------------------------------------------------------- shared section bits */
+.sheet { position: relative; background: var(--bg); color: var(--ink); border-radius: var(--r-lg) var(--r-lg) 0 0; margin-top: calc(-1 * var(--r-lg)); z-index: 2; }
+.sec { padding: clamp(72px, 10vw, 140px) 0; }
+.h2 { font-size: clamp(2rem, 5.4vw, 4rem); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 18ch; }
+.lede { margin-top: 18px; font-size: clamp(1.02rem, 1.4vw, 1.2rem); color: var(--muted); max-width: 40em; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 5% cover 28%; }
+    @keyframes reveal { from { opacity: .15; transform: translateY(48px); } }
+  }
+}
+
+/* ---------------------------------------------------------------- how it works */
+.statement { font-size: clamp(1.6rem, 4.6vw, 3.4rem); line-height: 1.14; letter-spacing: -.03em; font-weight: 600; max-width: 24ch; }
+.statement strong { color: var(--accent-deep); font-weight: 700; }
+.steps { list-style: none; padding: 0; display: grid; gap: 14px; margin-top: clamp(48px, 7vw, 88px); counter-reset: step; }
+.step { position: relative; padding: 26px 24px 28px; border-radius: var(--r-md); background: var(--card); border: 1px solid var(--line); counter-increment: step;
+  box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 18px 40px -28px rgba(20,22,26,.35); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.step:hover { transform: translateY(-4px); box-shadow: 0 1px 0 rgba(0,0,0,.02), 0 26px 50px -26px rgba(20,22,26,.4); }
+.step::before { content: counter(step); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; font-size: 18px; margin-bottom: 22px; }
+.step h3 { font-size: 1.3rem; line-height: 1.2; letter-spacing: -.02em; }
+.step p { margin-top: 8px; color: var(--muted); font-size: 16px; }
+@media (min-width: 760px) { .steps { grid-template-columns: repeat(3, 1fr); gap: 18px; } .step:nth-child(2) { --stagger: 1; } .step:nth-child(3) { --stagger: 2; } }
+
+/* ---------------------------------------------------------------- services */
+.svc { display: grid; gap: clamp(32px, 5vw, 72px); align-items: start; }
+.rows { list-style: none; padding: 0; margin-top: 34px; border-top: 1px solid var(--line); }
+.rows li { border-bottom: 1px solid var(--line); }
+.rows a { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 4px; text-decoration: none;
+  font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 600; letter-spacing: -.02em; transition: padding .45s var(--ease), color .25s; }
+.rows a:hover { padding-left: 14px; color: var(--accent-deep); }
+.rows .arrow { flex: none; width: 40px; height: 40px; padding: 11px; border-radius: 50%; background: var(--surface); transition: background-color .25s, color .25s, transform .45s var(--ease); }
+.rows a:hover .arrow { background: var(--accent); color: var(--accent-ink); transform: rotate(-45deg); }
+.photo-card { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4 / 5; background: var(--surface); }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card figcaption { position: absolute; left: 14px; bottom: 14px; right: 14px; display: flex; }
+.photo-card figcaption span { padding: 10px 14px; border-radius: 12px; background: rgba(13, 15, 18, .72); color: #fff; font-size: 14px; font-weight: 600; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+@media (min-width: 900px) { .svc { grid-template-columns: 1fr 1fr; } .photo-card { position: sticky; top: 96px; aspect-ratio: 5 / 6; } }
+
+/* big photographs: zoom out as they come into view, and drift (scroll-linked, CSS only) */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .zoom img { animation: zoom linear both; animation-timeline: view(); animation-range: entry 0% exit 0%; }
+    @keyframes zoom { from { transform: scale(1.22); } to { transform: scale(1); } }
+    .drift img { animation: drift linear both; animation-timeline: view(); scale: 1.18; }
+    .drift--b img { animation-name: drift-b; }
+    @keyframes drift { from { translate: 0 -7%; } to { translate: 0 7%; } }
+    @keyframes drift-b { from { translate: 0 7%; } to { translate: 0 -7%; } }
+  }
+}
+
+/* ---------------------------------------------------------------- styles menu board (salon only) */
+.board { position: relative; border-radius: var(--r-lg); padding: clamp(28px, 6vw, 80px) clamp(20px, 6vw, 88px) clamp(28px, 5vw, 64px); color: var(--on-dark);
+  background: radial-gradient(120% 80% at 20% 0%, rgba(255,255,255,.06), transparent 60%), radial-gradient(90% 70% at 100% 100%, rgba(255,255,255,.04), transparent 60%), var(--dark-2);
+  box-shadow: 0 40px 80px -50px rgba(20,22,26,.7); }
+/* a thin inner frame, like the edge of a menu board */
+.board::before { content: ""; position: absolute; inset: clamp(8px, 1.2vw, 14px); border: 1px solid rgba(255,255,255,.14); border-radius: calc(var(--r-lg) - 8px); pointer-events: none; }
+.board__head { text-align: center; }
+.board__eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--accent); font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; }
+.board__eyebrow::before, .board__eyebrow::after { content: ""; width: 28px; height: 1px; background: currentColor; opacity: .6; }
+.board .h2 { margin: 14px auto 0; text-transform: uppercase; letter-spacing: -.02em; max-width: none; }
+.board__line { margin-top: 12px; color: var(--on-dark-soft); }
+.board__cols { margin-top: clamp(32px, 5vw, 64px); }
+.mb-group { break-inside: avoid; padding-bottom: clamp(28px, 4vw, 44px); }
+.mb-group h3 { display: flex; align-items: center; gap: 12px; color: var(--accent); font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.2); }
+.mb-group ul { list-style: none; padding: 0; }
+.mb-group li { display: flex; align-items: center; gap: 12px; min-height: 52px; border-bottom: 1px solid rgba(255,255,255,.07); }
+.mb-name { font-size: clamp(1.08rem, 1.6vw, 1.25rem); font-weight: 600; letter-spacing: -.01em; min-width: 0; overflow-wrap: anywhere; }
+.mb-dots { flex: 1 1 16px; min-width: 16px; height: 1px; align-self: center; margin-top: .45em; background-image: radial-gradient(circle, rgba(255,255,255,.34) 1px, transparent 1.4px); background-size: 7px 3px; background-repeat: repeat-x; }
+.mb-book { flex: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; position: relative; transition: background-color .25s, color .25s; }
+.mb-book::after { content: ""; position: absolute; inset: -6px -4px; } /* a 48px tap target around the small pill */
+.mb-book:hover { background: var(--accent); color: var(--accent-ink); }
+.board__foot { display: grid; gap: 18px; justify-items: center; text-align: center; margin-top: clamp(4px, 1vw, 12px); padding-top: clamp(24px, 3vw, 36px); border-top: 1px solid rgba(255,255,255,.2); }
+.board__note { color: var(--on-dark-soft); font-size: 15px; }
+.board__foot .hero__cta { margin-top: 0; justify-content: center; }
+@media (max-width: 420px) { .board__foot .btn { width: 100%; } .board__foot .hero__cta { width: 100%; } }
+@media (min-width: 900px) { .board__cols { columns: 2; column-gap: clamp(56px, 7vw, 112px); } }
+
+/* ---------------------------------------------------------------- checklist pair */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: clamp(36px, 5vw, 64px); }
+.pair figure { margin: 0; border-radius: var(--r-md); overflow: hidden; aspect-ratio: 3 / 4; background: var(--surface); }
+.pair figure:nth-child(2) { margin-top: 48px; }
+.pair img { width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 900px) {
+  .check { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+  .pair { margin-top: 0; gap: 20px; }
+  .pair figure { border-radius: var(--r-lg); }
+  .pair figure:nth-child(2) { margin-top: 96px; }
+}
+
+/* ---------------------------------------------------------------- review */
+.review { background: var(--dark); color: #fff; }
+.review .wrap { display: grid; gap: 40px; }
+.review blockquote { font-size: clamp(1.5rem, 3.8vw, 2.9rem); line-height: 1.2; letter-spacing: -.025em; font-weight: 600; max-width: 28ch; }
+.review .qmark { width: 56px; height: 56px; color: var(--accent); margin-bottom: 20px; }
+.review figcaption { margin-top: 24px; color: var(--on-dark-soft); font-size: 15px; }
+.review figcaption a { color: #fff; text-underline-offset: 4px; }
+.score { display: flex; align-items: center; gap: 22px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,.16); }
+.score__num { font-size: clamp(4rem, 12vw, 7rem); line-height: .9; font-weight: 700; letter-spacing: -.04em; }
+.score__txt { display: grid; gap: 8px; font-size: 15px; color: var(--on-dark-soft); }
+.score__txt b { color: #fff; font-weight: 600; font-size: 17px; }
+@media (min-width: 900px) { .review .wrap { grid-template-columns: 8fr 4fr; align-items: end; gap: 72px; } .score { border-top: 0; padding-top: 0; flex-direction: column; align-items: flex-start; } }
+
+/* ---------------------------------------------------------------- quote form */
+.quote { position: relative; color: #fff; background: var(--dark); overflow: hidden; isolation: isolate; }
+.quote__bg { position: absolute; inset: 0; z-index: -2; margin: 0; }
+.quote__bg img { width: 100%; height: 100%; object-fit: cover; }
+.quote::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, color-mix(in srgb, var(--dark) 74%, transparent), color-mix(in srgb, var(--dark) 92%, transparent)); }
+.quote .wrap { display: grid; gap: 40px; }
+.quote .h2 { font-size: clamp(2.4rem, 7vw, 5.2rem); max-width: 12ch; }
+.quote .lede { color: var(--on-dark-soft); }
+.quote__call { display: inline-flex; align-items: center; gap: 12px; margin-top: 28px; font-size: clamp(1.2rem, 2.4vw, 1.6rem); font-weight: 700; letter-spacing: -.02em; text-decoration: none; }
+.quote__call .ico { width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); }
+.form { display: grid; gap: 16px; padding: clamp(22px, 3vw, 36px); border-radius: var(--r-lg); background: var(--bg); color: var(--ink); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7); }
+.field { display: grid; gap: 7px; }
+.field label { font-weight: 600; font-size: 15px; }
+.field input, .field textarea { width: 100%; font: 400 17px/1.4 var(--font); color: var(--ink); background: var(--card); border: 1.5px solid #c9c6bf; border-radius: 12px; padding: 14px 15px; transition: border-color .2s, box-shadow .2s; }
+.field textarea { min-height: 120px; resize: vertical; }
+.field input:hover, .field textarea:hover { border-color: #9d9a93; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 45%, transparent); }
+.field [aria-invalid="true"] { border-color: #b3261e; }
+.field__error { color: #b3261e; font-size: 14px; font-weight: 500; }
+.form .btn { width: 100%; margin-top: 4px; }
+.form__status { font-weight: 600; color: var(--accent-deep); min-height: 1.4em; }
+.form__status:empty { display: none; }
+@media (min-width: 600px) { .form { grid-template-columns: 1fr 1fr; } .field--full, .form .btn, .form__status { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .quote .wrap { grid-template-columns: 1fr minmax(0, 520px); align-items: center; gap: 80px; } }
+
+/* ---------------------------------------------------------------- close + footer */
+.close { background: var(--dark); color: #fff; padding: clamp(16px, 2vw, 24px) 0 0; }
+.close__frame { position: relative; border-radius: var(--r-lg); overflow: hidden; min-height: 70svh; display: flex; align-items: flex-end; isolation: isolate; margin-inline: clamp(8px, 1.5vw, 24px); }
+.close__frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.close__frame::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.15) 10%, rgba(0,0,0,.6) 45%, rgba(0,0,0,.88)), linear-gradient(90deg, rgba(0,0,0,.45), transparent 75%); }
+.close__body { padding: clamp(28px, 5vw, 72px); width: 100%; }
+.close .h2 { font-size: clamp(2.2rem, 6.4vw, 5rem); max-width: 14ch; }
+.close .lede { color: var(--on-dark-soft); }
+.close .hero__cta { margin-top: 28px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .close__frame { animation: open linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+    @keyframes open { from { clip-path: inset(8% 6% 0 6% round var(--r-lg)); } to { clip-path: inset(0 0 0 0 round var(--r-lg)); } }
+  }
+}
+.foot { padding: 56px 0 calc(40px + var(--bar)); color: var(--on-dark-soft); font-size: 15px; }
+.foot__grid { display: grid; gap: 32px; }
+.foot .logo { color: #fff; }
+.foot h3 { color: #fff; font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+.foot ul { list-style: none; padding: 0; display: grid; gap: 8px; }
+.foot a { text-decoration: none; }
+.foot a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.legal { margin-top: 44px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 14px; }
+.legal span { color: #fff; }
+@media (min-width: 760px) { .foot__grid { grid-template-columns: 2fr 1fr 1fr; } }
+
+/* ---------------------------------------------------------------- mobile action bar */
+.actionbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px;
+  padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: color-mix(in srgb, var(--dark) 90%, transparent);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,.1); }
+.actionbar .btn { min-height: 52px; padding: 0 14px; font-size: 16px; }
+@media (max-width: 899px) { :root { --bar: 74px; } }
+@media (min-width: 900px) { .actionbar { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .actionbar { animation: barin .8s var(--ease) 1.2s both; }
+  @keyframes barin { from { transform: translateY(110%); } }
+}
+/* the sample chat sits above the action bar on phones */
+@media (max-width: 899px) {
+  html body .pc-btn { bottom: calc(env(safe-area-inset-bottom, 0px) + 86px); padding: 11px 15px 11px 12px; font-size: 14px; }
+  html body .pc-panel { bottom: calc(env(safe-area-inset-bottom, 0px) + 148px); max-height: calc(100svh - 210px); }
+}
+html body .pc-btn { background: var(--ink); color: #fff; font-family: var(--font); }
+html body .pc-you { color: var(--accent-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-top>
+  <p class="notice"><span class="dot" aria-hidden="true"></span>Sample website made by PRXY Designs for Moriset Electrical. Not the official site.</p>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mono" aria-hidden="true" data-initial>Moriset Electrical</span><span>Moriset Electrical</span></a>
+    <nav class="links" aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#services">Services</a>
+      
+      <a href="#quote">Free quote</a>
+    </nav>
+    <a class="btn btn--accent" href="tel:+16199445439"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+16199445439</a>
+    <a class="call-sm" href="tel:+16199445439" aria-label="Call Moriset Electrical at +16199445439"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hero__media">
+      <img src="../shared/ef0b38e3/img/photo-f64896225.webp" srcset="../shared/ef0b38e3/img/photo-f64896225-500.webp 500w, ../shared/ef0b38e3/img/photo-f64896225-960.webp 960w, ../shared/ef0b38e3/img/photo-f64896225-1280.webp 1280w, ../shared/ef0b38e3/img/photo-f64896225.webp 1920w" sizes="(max-aspect-ratio: 3/4) calc(100vw * 2.90), (max-width: 1023px) calc(100vw * 1.33), 100vw" width="1920" height="1440" alt="A finished kitchen with white cabinets, stone counters and a gas range" fetchpriority="high" decoding="async" data-source="stand-in" data-subject="finished kitchen" style="--ly-pos: 62% 50%">
+      <!-- a short muted loop made from the same licensed photographs; script picks the shape and plays it, and
+           without script or with reduced motion the photograph stays -->
+      <video muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-video-p="../shared/ef0b38e3/video/electrical-p.mp4" data-video-l="../shared/ef0b38e3/video/electrical-l.mp4"></video>
+    </div>
+    <div class="wrap hero__inner">
+      <div>
+        <p class="hero__eyebrow rise">Electrical / San Diego CA</p>
+        <h1 id="hero-h"><span class="sr-only">Moriset Electrical: Electrical work in San Diego CA. </span><span class="h-name" data-split>Power you can <strong>trust.</strong></span></h1>
+        <p class="hero__lead rise" style="--d:2">Tell Moriset Electrical what you need wired, fixed or upgraded and ask for an electrician. The form takes a minute, day or night.</p>
+        <div class="hero__cta rise" style="--d:3">
+          <a class="btn btn--accent" href="#quote">Get a free quote<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn--glass" href="tel:+16199445439">Call +16199445439</a>
+        </div>
+        
+      </div>
+      <div class="dock rise" style="--d:4">
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>Free quotes, no pressure</div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Ask any time, day or night</div>
+        <div><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Based in San Diego CA</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="sheet">
+    <section class="sec" id="how" aria-labelledby="how-h">
+      <div class="wrap">
+        <h2 class="sr-only" id="how-h">How it works</h2>
+        <p class="statement reveal">A dead circuit or a sparking outlet does not wait for office hours. Leave your name, your number and what is going on, and the request goes straight to Moriset Electrical&#39;s <strong>phone</strong>.</p>
+        <ol class="steps">
+          <li class="step reveal"><h3>Tell us what you need</h3><p>Use the form or the chat, at any hour. It takes about a minute.</p></li>
+          <li class="step reveal"><h3>Moriset Electrical calls you back</h3><p>Your name, number and request go straight to their phone.</p></li>
+          <li class="step reveal"><h3>Get your free quote</h3><p>Talk the job through, ask your questions, then decide.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="sec" id="services" aria-labelledby="services-h" style="padding-top: 0">
+      <div class="wrap svc">
+        <div>
+          <h2 class="h2 reveal" id="services-h">Electrical services from Moriset Electrical</h2>
+          <p class="lede">Name any of these in your request, or describe the job in your own words.</p>
+          <ul class="rows">
+            <li><a href="#quote"><span>Electrical repair</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#quote"><span>Panel upgrades</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#quote"><span>Outlets and switches</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#quote"><span>Lighting</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#quote"><span>EV chargers</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            <li><a href="#quote"><span>Generators</span><svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+            
+          </ul>
+        </div>
+        <figure class="photo-card zoom"><img src="../shared/ef0b38e3/img/photo-f145484409.webp" srcset="../shared/ef0b38e3/img/photo-f145484409-500.webp 500w, ../shared/ef0b38e3/img/photo-f145484409-960.webp 960w, ../shared/ef0b38e3/img/photo-f145484409.webp 1280w" sizes="(max-width: 899px) 100vw, 50vw" width="1280" height="1707" alt="A room under renovation, a circular saw on the subfloor and a saw bench by the wall" loading="lazy" decoding="async" data-source="stand-in" data-subject="room under renovation"><figcaption><span>Electrical in San Diego CA</span></figcaption></figure>
+      </div>
+    </section>
+
+    
+
+    <section class="sec" id="checklist" aria-labelledby="checklist-h" style="padding-top: 0">
+      <div class="wrap check">
+        <div>
+          <h2 class="h2 reveal" id="checklist-h">What to put in an electrical request</h2>
+          <p class="lede">What is not working or what you want added, which room, and a good time to call you back. A phone photo of the panel helps.</p>
+        </div>
+        <div class="pair">
+          <figure class="drift"><img src="../shared/ef0b38e3/img/photo-f6678144.webp" srcset="../shared/ef0b38e3/img/photo-f6678144-500.webp 500w, ../shared/ef0b38e3/img/photo-f6678144-960.webp 960w, ../shared/ef0b38e3/img/photo-f6678144.webp 1280w" sizes="(max-width: 899px) calc(50vw * 1.78), calc(30vw * 1.78)" width="1280" height="960" alt="New timber wall framing and sheathing panels in a stripped room" loading="lazy" decoding="async" data-source="stand-in" data-subject="new wall framing"></figure>
+          <figure class="drift drift--b"><img src="../shared/ef0b38e3/img/photo-f146045616.webp" srcset="../shared/ef0b38e3/img/photo-f146045616-500.webp 500w, ../shared/ef0b38e3/img/photo-f146045616-960.webp 960w, ../shared/ef0b38e3/img/photo-f146045616.webp 1280w" sizes="(max-width: 899px) calc(50vw * 1.78), calc(30vw * 1.78)" width="1280" height="960" alt="A kitchen island with dark wood doors and a stone top over a wood floor" loading="lazy" decoding="async" data-source="stand-in" data-subject="finished kitchen island"></figure>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  
+
+  <section class="sec quote" id="quote" aria-labelledby="quote-h">
+    <figure class="quote__bg drift"><img src="../shared/ef0b38e3/img/photo-f146045640.webp" srcset="../shared/ef0b38e3/img/photo-f146045640-500.webp 500w, ../shared/ef0b38e3/img/photo-f146045640-960.webp 960w, ../shared/ef0b38e3/img/photo-f146045640.webp 1280w" sizes="(max-width: 899px) calc(100vw * 3.33), 100vw" width="1280" height="960" alt="A steel apron-front sink set into dark grey kitchen cabinets" loading="lazy" decoding="async" data-source="stand-in" data-subject="new kitchen sink"></figure>
+    <div class="wrap">
+      <div class="reveal">
+        <h2 class="h2" id="quote-h">Get your free quote</h2>
+        <p class="lede">Send your name, your number and a line about the job, so Moriset Electrical can call you back.</p>
+        <a class="quote__call" href="tel:+16199445439"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Or call +16199445439</a>
+      </div>
+      <!-- The sample form: no field has a name, so nothing typed can ever be sent anywhere. Without script the
+           browser opens sample-form.html, which says what the status line says after a submit. -->
+      <form class="form" action="sample-form.html" method="get" novalidate data-sample-form data-biz="Moriset Electrical" data-city="San Diego CA" data-trade="electrical">
+        <div class="field"><label for="f-name">Your name</label>
+          <input id="f-name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+          <p class="field__error" id="f-name-err" hidden>Write your name, so they know who is asking.</p></div>
+        <div class="field"><label for="f-phone">Phone number</label>
+          <input id="f-phone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-phone-err">
+          <p class="field__error" id="f-phone-err" hidden>Write a phone number they can call you back on.</p></div>
+        <div class="field field--full"><label for="f-need">What you need</label>
+          <textarea id="f-need" rows="4" required aria-describedby="f-need-err"></textarea>
+          <p class="field__error" id="f-need-err" hidden>Write a line about the job, like two outlets in the garage stopped working.</p></div>
+        <button class="btn btn--accent" type="submit">Send my quote request<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="form__status" role="status" data-form-status></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="close" id="contact" aria-labelledby="close-h">
+  <div class="close__frame">
+    <img src="../shared/ef0b38e3/img/photo-f94379265.webp" srcset="../shared/ef0b38e3/img/photo-f94379265-500.webp 500w, ../shared/ef0b38e3/img/photo-f94379265-960.webp 960w, ../shared/ef0b38e3/img/photo-f94379265.webp 1280w" sizes="(max-width: 899px) calc(100vw * 2.96), 100vw" width="1280" height="720" alt="The timber frame of a two-storey house going up under a blue sky" loading="lazy" decoding="async" data-source="stand-in" data-subject="house frame">
+    <div class="close__body">
+      <h2 class="h2" id="close-h">Ask Moriset Electrical for an electrician</h2>
+      <p class="lede">Asking costs nothing, and the form works at any hour.</p>
+      <div class="hero__cta">
+        <a class="btn btn--accent" href="#quote">Get a free quote<svg class="ico arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn--glass" href="tel:+16199445439">Call +16199445439</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot">
+    <div class="foot__grid">
+      <div><a class="logo" href="#top"><span class="mono" aria-hidden="true" data-initial>Moriset Electrical</span><span>Moriset Electrical</span></a><p style="margin-top:12px">Electrical in San Diego CA</p></div>
+      <div><h3>Pages</h3><ul><li><a href="#how">How it works</a></li><li><a href="#services">Services</a></li><li><a href="#quote">Quote form</a></li></ul></div>
+      <div><h3>Phone</h3><ul><li><a href="tel:+16199445439">+16199445439</a></li></ul></div>
+    </div>
+    <div class="legal">
+      <span>Sample website made by PRXY Designs for Moriset Electrical. Not the official site.</span>
+      <a href="credits.html">Photographs via Wikimedia Commons</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick actions">
+  <a class="btn btn--accent" href="tel:+16199445439"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call now</a>
+  <a class="btn btn--glass" href="#quote">Free quote</a>
+</nav>
+
+<script>
+// Page motion and the form check. Everything here only adds to a page that already reads fully without it.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // monogram: the first letter of the business name
+  document.querySelectorAll('[data-initial]').forEach(el => { el.textContent = (el.textContent.trim().match(/[A-Za-z0-9]/) || ['?'])[0].toUpperCase(); });
+
+  // the hero name: shrink until its longest word fits, then split into words that rise out of their slot
+  const name = document.querySelector('[data-split]');
+  const fit = () => { name.style.fontSize = ''; let s = parseFloat(getComputedStyle(name).fontSize);
+    while (name.scrollWidth > name.clientWidth + 1 && s > 26) { s -= 2; name.style.fontSize = s + 'px'; } };
+  fit(); addEventListener('resize', fit);
+  if (!reduce) {
+    let i = 0; const acc = new Set([...name.querySelectorAll('strong')].flatMap(e => e.textContent.trim().split(/\s+/))); const words = name.textContent.trim().split(/\s+/); name.textContent = '';
+    const said = document.createElement('span'); said.className = 'sr-only'; said.textContent = words.join(' '); name.append(said);
+    words.forEach((w, n) => { const o = document.createElement('span'); o.className = 'sw-o'; o.setAttribute('aria-hidden', 'true'); const s = document.createElement('span'); s.className = 'sw-i'; s.textContent = w; if (acc.has(w)) s.classList.add('acc');
+      s.style.setProperty('--i', i++); o.append(s); name.append(o); if (n < words.length - 1) name.append(' '); });
+    name.closest('.hero').classList.add('go');
+  }
+
+  // the hero loop: the portrait cut on phones, the wide one elsewhere; paused off screen; never with reduced motion
+  const v = document.querySelector('.hero video');
+  if (v && !reduce && !(navigator.connection && navigator.connection.saveData)) {
+    v.muted = true;
+    v.src = matchMedia('(max-aspect-ratio: 1/1)').matches ? v.dataset.videoP : v.dataset.videoL;
+    v.preload = 'auto';
+    v.addEventListener('playing', () => v.classList.add('is-ready'), { once: true });
+    new IntersectionObserver(([e]) => e.isIntersecting ? v.play().catch(() => {}) : v.pause()).observe(v);
+  }
+
+  // header: turns solid once the hero has gone by
+  const top = document.querySelector('[data-top]'), hero = document.querySelector('.hero');
+  const notice = top.querySelector('.notice');
+  const setH = () => top.style.setProperty('--notice-h', notice.offsetHeight + 'px'); setH(); addEventListener('resize', setH);
+  // solid once less than 140px of the hero is left on screen, so the sample notice is always seen first
+  new IntersectionObserver(([e]) => top.classList.toggle('is-solid', !e.isIntersecting), { rootMargin: '-140px 0px 0px 0px', threshold: 0 })
+    .observe(hero);
+
+  // real numbers only: the rating counts up from zero the first time it is seen (the number is in the page already)
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const end = parseFloat(el.dataset.count); if (reduce || !Number.isFinite(end)) return;
+    const dec = (el.dataset.count.split('.')[1] || '').length;
+    new IntersectionObserver(([e], io) => { if (!e.isIntersecting) return; io.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const tick = t => { const k = Math.min(1, (t - t0) / dur), ease = 1 - Math.pow(1 - k, 4);
+        el.textContent = (end * ease).toFixed(dec); if (k < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick); }, { threshold: .6 }).observe(el);
+  });
+
+  // styles menu: a Book link starts the request with the style's name, if the box is still empty
+  const need = document.getElementById('f-need');
+  document.querySelectorAll('[data-book]').forEach(a => a.addEventListener('click', () => { if (need && !need.value.trim()) need.value = a.dataset.book + ', '; }));
+
+  // the sample form: check the three fields; when they pass, sample-form.js says what the real site would do
+  document.querySelectorAll('form[data-sample-form]').forEach(form => {
+    const fields = [...form.querySelectorAll('[required]')];
+    const check = f => { const ok = f.value.trim().length > (f.type === 'tel' ? 6 : 0);
+      f.setAttribute('aria-invalid', String(!ok)); document.getElementById(f.getAttribute('aria-describedby')).hidden = ok; return ok; };
+    fields.forEach(f => f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); }));
+    form.addEventListener('submit', e => {
+      const bad = fields.filter(f => !check(f));
+      if (bad.length) { e.preventDefault(); bad[0].focus(); }
+    });
+  });
+})();
+</script>
+<!-- the sample form: runs after the check above; when the fields pass, nothing is sent and the status line says what
+     the real site would do -->
+<script type="module" src="sample-form.js"></script>
+<script defer src="chat.js" data-business="Moriset Electrical" data-niche="electrical" data-phone="+16199445439"></script>
+</body>
+</html>
