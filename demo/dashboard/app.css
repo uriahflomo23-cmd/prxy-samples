@@ -901,3 +901,10 @@ mark{background:rgba(255,90,31,.3)}
 .seg--dark button[aria-pressed=true]{background:var(--orange);color:#121211}
 .demo-bar{background:#161614}
 .funnel__bar{background:#d8d3ca}.funnel__c:nth-child(2) .funnel__bar{background:#8f8a82}.funnel__c:nth-child(3) .funnel__bar{background:#5c5953}.funnel__bar.is-won{background:var(--orange)}
+/* Plan members */
+@media (min-width:900px){.kpis--4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.plan-due .t{flex:1;min-width:0}.plan-due .t b{display:block}.plan-due .t small{color:var(--ink-3)}
+.plan-due .late{color:var(--warn);font-weight:650}
+.plan-msg{padding:14px 16px;border-radius:14px 14px 14px 4px;background:var(--sunk);font-size:14.5px;line-height:1.45;margin-bottom:12px}
+.plan-meta{font-size:13.5px;color:var(--ink-3);margin-bottom:14px}
+.plan-due .t small b.late{display:inline}

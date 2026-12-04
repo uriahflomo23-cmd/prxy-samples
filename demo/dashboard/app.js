@@ -44,6 +44,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     if (delta > 0) { NL.shift(S, delta); S.anchor = dkey(today()); }
     S.done = S.done || {};
     S.goals = S.goals || null;
+    S.plan = S.plan || { invited: [], booked: [] };
     importInbox(false);
     save();
   }
@@ -178,6 +179,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     { id: 'jobs', label: 'Jobs', crew: 'My jobs', icon: 'cal' },
     { id: 'revenue', label: 'Revenue', icon: 'dollar' },
     { id: 'goals', label: 'Goals', icon: 'target' },
+    { id: 'plans', label: 'Plan members', icon: 'reset' },
     { id: 'team', label: 'Team chat', icon: 'chat' },
     { id: 'ask', label: 'Ask AI', icon: 'spark' },
     { id: 'settings', label: 'Settings', icon: 'gear' }
@@ -461,6 +463,40 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
         <section class="panel" aria-labelledby="so-h"><div class="panel__h"><div><h2 id="so-h">What stands out</h2><p>Written for you from this month's numbers</p></div></div><ul class="stands">${notes.map(x => `<li>${ico('spark')}<p>${x}</p></li>`).join('')}</ul></section>
         <section class="panel" aria-labelledby="set-h"><div class="panel__h"><div><h2 id="set-h">Set your goals</h2><p>${S.goals ? 'Your numbers' : 'Change any number and save'}</p></div></div>
           <form class="goal-form" data-form="goals">${form}<button class="btn btn--dark" type="submit">Save goals</button></form></section>
+      </div>`;
+  };
+
+  /* ================= PLAN MEMBERS: maintenance plan + invite past customers (Dec 4 2026, from the "$7M HVAC CRM" TikTok) ================= */
+  const PLAN = (() => {
+    const t = (new URLSearchParams(location.search).get('trade') || '').toLowerCase();
+    const n = { hvac: ['Comfort Club', 'Furnace and AC tune-up twice a year, priority service, 10% off repairs'], plumbing: ['Peace of Mind Plan', 'Yearly water heater flush and plumbing check, priority service, 10% off repairs'], electrical: ['Safety Plan', 'Yearly panel and safety check, priority service, 10% off repairs'] }[t]
+      || ['Roof Care Plan', 'Spring and fall roof check, gutter clean-out, priority storm service, 10% off repairs'];
+    return { name: n[0], what: n[1], price: 19 };
+  })();
+  function planPeople() {
+    const h = s => { let x = 7; for (const c of s) x = (x * 31 + c.charCodeAt(0)) % 100003; return x; };
+    const last = {};
+    Q.paid().forEach(i => { if (!last[i.customer] || i.paidAt > last[i.customer].paidAt) last[i.customer] = i; });
+    const all = Object.values(last).map(i => ({ name: i.customer, lastJob: i.type, lastAt: i.paidAt, k: h(i.customer) }));
+    const members = all.filter(c => c.k % 3 === 0).map(c => ({ ...c, next: NL.addDays(today(), c.k % 75 - 10) }));
+    const others = all.filter(c => c.k % 3 !== 0).sort((a, b) => a.lastAt < b.lastAt ? 1 : -1);
+    return { members, others };
+  }
+  VIEWS.plans = function () {
+    const { members, others } = planPeople(), soon = members.filter(m => m.next < NL.addDays(today(), 30)).sort((a, b) => a.next - b.next);
+    const inv = new Set(S.plan.invited), booked = new Set(S.plan.booked), notInv = others.filter(o => !inv.has(o.name));
+    const stat = (l, v, d) => `<div class="kpi"><span class="kpi__l">${l}</span><span class="kpi__v">${v}</span><span class="kpi__d">${d}</span></div>`;
+    const dl = d => { const n = Math.round((d - today()) / DAY); return n < 0 ? `<b class="late">${-n} days overdue</b>` : n === 0 ? 'Due today' : `Due in ${pl(n, 'day')}`; };
+    const rows = soon.map(m => `<li><span class="av av--c">${initials(m.name)}</span><span class="t"><b>${esc(m.name)}</b><small>${dl(m.next)} · last job: ${esc(m.lastJob)}</small></span>${booked.has(m.name) ? `<span class="st on">Text sent</span>` : `<button class="btn btn--sm" data-act="plan-book" data-name="${esc(m.name)}">Text to book</button>`}</li>`).join('') || '<li class="empty">No visits due in the next 30 days.</li>';
+    const sample = `Hi [first name], it's ${esc(NL.SHORT)}. Thanks again for having us out. We started the ${PLAN.name} (${PLAN.what}) for $${PLAN.price}/mo. Want me to sign you up? Reply YES or STOP to opt out.`;
+    return `<header class="ph"><div><h1>Plan <em class="serif">members</em></h1><p>${PLAN.name}: ${esc(PLAN.what)}. $${PLAN.price}/mo (sample price).</p></div></header>
+      <div class="kpis kpis--4">${stat('Members', members.length, 'On the plan now')}${stat('Plan income', money(members.length * PLAN.price) + '/mo', 'Comes in every month')}${stat('Visits due', soon.length, 'Next 30 days')}${stat('Past customers', others.length, 'Not on the plan yet')}</div>
+      <div class="goals-low">
+        <section class="panel" aria-labelledby="due-h"><div class="panel__h"><div><h2 id="due-h">Tune-ups due</h2><p>The AI texts them to pick a time</p></div></div><ul class="team plan-due">${rows}</ul></section>
+        <section class="panel" aria-labelledby="inv-h"><div class="panel__h"><div><h2 id="inv-h">Invite past customers</h2><p>${notInv.length ? pl(notInv.length, 'past customer') + ' not invited yet' : 'Everyone has been invited'}</p></div></div>
+          <div class="panel__b"><p class="plan-msg">${sample}</p>
+          <p class="plan-meta">Goes out one at a time over a few days. Replies land in Calls and Leads, and the AI answers them.${inv.size ? ` <b>${pl(inv.size, 'invite')} sent so far.</b>` : ''}</p>
+          ${notInv.length ? `<button class="btn btn--dark" data-act="plan-invite">Invite ${pl(notInv.length, 'past customer')}</button>` : ''}</div></section>
       </div>`;
   };
 
@@ -984,6 +1020,8 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       case 'close': closeToBase(); break;
       case 'more': moreSheet(); break;
       case 'signout': S.session = null; save(); closeLayers(true); location.hash = '#/today'; render(); break;
+      case 'plan-book': { const n = a.dataset.name; if (!S.plan.booked.includes(n)) S.plan.booked.push(n); save(); render(); toast('Booking text sent to ' + first(n) + ' (demo: nothing was sent)'); break; }
+      case 'plan-invite': { const { others } = planPeople(), add = others.map(o => o.name).filter(n => !S.plan.invited.includes(n)); S.plan.invited.push(...add); save(); render(); toast(pl(add.length, 'invite') + ' queued (demo: nothing was sent)'); break; }
       case 'nav-stage': e.preventDefault(); ui.stage = a.dataset.stage; ui.move = null; if (route().page !== 'leads' || route().id) location.hash = '#/leads'; else render(); break;
       case 'stage-tab': ui.stage = a.dataset.stage; ui.move = null; render(); break;
       case 'move-open': ui.move = ui.move === id ? null : id; render(); break;
