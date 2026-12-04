@@ -866,3 +866,37 @@ a.kpi:hover{border-color:var(--line-2)}
 @media (max-width:900px){.goals-low{grid-template-columns:1fr}.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.goals{grid-template-columns:1fr 1fr;gap:10px}.goal{padding:12px}.goal__c b{font-size:22px}.goal__top h2{font-size:13.5px}.goal__ic{display:none}.goal__t{font-size:13px}}
 @media (max-width:520px){.goal__top{flex-wrap:wrap;gap:6px}.goal__top h2{flex-basis:100%;order:-1}}
+
+/* ================= DARK THEME (Uriah, Dec 4 2026: "make it dark", matches prxydesigns.com) ================= */
+:root{
+  --bg:#0f0f0e; --panel:#181816; --panel-2:#1e1e1c; --sunk:#252523;
+  --line:rgba(230,226,218,.09); --line-2:rgba(230,226,218,.18);
+  --ink:#e8e4dc; --ink-2:#bdb8af; --ink-3:#8f8a82;
+  --slate:#121211; --slate-2:#1a1a18; --slate-3:#2a2a27; --on-slate:#e8e4dc; --on-slate-2:#9a958d;
+  --orange-ink:#ff8a5c; --orange-tint:rgba(255,90,31,.14);
+  --good:#5fd08f; --good-bg:rgba(95,208,143,.13); --warn:#f0b75a; --warn-bg:rgba(240,183,90,.13); --bad:#ff7b6e; --bad-bg:rgba(255,123,110,.13); --info:#7fb2ea; --info-bg:rgba(127,178,234,.13);
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 24px -14px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+mark{background:rgba(255,90,31,.3)}
+/* things that used dark ink as a fill: now orange or raised dark */
+.btn--dark,.todo input:checked,.chip[aria-pressed=true],.stage-seg button[aria-pressed=true],.daystrip button[aria-pressed=true],.composer .send,.role:has(input:checked) .tick{background:var(--orange);border-color:var(--orange);color:#121211}
+.btn--dark:hover{background:var(--orange-2);border-color:var(--orange-2)}
+.daystrip button[aria-pressed=true] b{color:#121211}
+.todo input:checked::after,.role:has(input:checked) .tick::after{border-color:#121211;background:transparent}
+.role:has(input:checked) .tick::after{background:#121211}
+.tip,.toast{background:#2a2a27;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2),0 12px 30px rgba(0,0,0,.5)}
+.tx .caller,.q{background:#2c2b28;color:var(--ink)}
+.biz__mark{background:#0b0b0a}
+.av{color:var(--ink)}
+@media (min-width:1024px){
+  .side{background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.06),transparent 55%),radial-gradient(90% 40% at 100% 100%,rgba(255,90,31,.14),transparent 60%),linear-gradient(170deg,#1c1c1a,#121211)}
+  .notice__card{color:var(--ink);background:radial-gradient(120% 90% at 100% 0%,rgba(255,90,31,.35),transparent 60%),linear-gradient(160deg,#262522,#1b1b19);box-shadow:inset 0 0 0 1px rgba(230,226,218,.08),0 10px 24px -14px rgba(0,0,0,.7)}
+}
+@media (max-width:1023px){
+  .tabs{background:rgba(24,24,22,.86);border-color:rgba(230,226,218,.1);box-shadow:0 10px 30px rgba(0,0,0,.5),0 1px 0 rgba(255,255,255,.05) inset}
+  .tabs [aria-current=page]{background:rgba(255,90,31,.16)}
+}
+.top{background:rgba(15,15,14,.86);border-bottom-color:var(--line)}
+.seg--dark button[aria-pressed=true]{background:var(--orange);color:#121211}
+.demo-bar{background:#161614}
