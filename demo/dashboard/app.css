@@ -829,3 +829,40 @@ a.kpi:hover{border-color:var(--line-2)}
 }
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(46,157,91,.55)}70%{box-shadow:0 0 0 7px rgba(46,157,91,0)}100%{box-shadow:0 0 0 0 rgba(46,157,91,0)}}
 @media (prefers-reduced-motion:reduce){.notice__k .live__dot{animation:none}.app{transition:none}}
+
+/* ================= GOALS (Dec 4 2026, from "Admin Dashboard V20" TikTok) ================= */
+.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:16px}
+.goal{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 16px 18px;display:grid;gap:10px;overflow:hidden}
+.goal::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--line-2)}
+.goal--on::before{background:var(--orange)} .goal--done::before{background:var(--good)} .goal--behind::before{background:#d9a441}
+.goal__top{display:flex;align-items:center;gap:10px}
+.goal__top h2{font:650 15px/1.2 var(--ui);flex:1}
+.goal__ic{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--sunk);color:var(--ink-2)}
+.goal__ic .i{width:17px;height:17px}
+.goal__st{font-size:12px;font-weight:650;padding:4px 9px;border-radius:99px;background:var(--sunk);color:var(--ink-2);white-space:nowrap}
+.goal--on .goal__st{background:var(--orange-tint);color:var(--orange-ink)}
+.goal--done .goal__st{background:var(--good-bg);color:var(--good)}
+.goal--behind .goal__st{background:var(--warn-bg);color:var(--warn)}
+.goal__ring{position:relative;width:min(100%,168px);aspect-ratio:1;margin:4px auto 0}
+.goal__ring svg{width:100%;height:100%;transform:rotate(0)}
+.goal__track{stroke:var(--sunk)} .goal__fill{stroke:var(--orange);transition:stroke-dasharray .9s var(--ease)}
+.goal--done .goal__fill{stroke:var(--good)} .goal--behind .goal__fill{stroke:#d9a441}
+.goal__pace{stroke:var(--ink)}
+.goal__c{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.goal__c b{font:700 30px/1 var(--num);letter-spacing:-.02em}
+.goal__c small{display:block;margin-top:4px;font-size:12.5px;color:var(--ink-3)}
+.goal__t{font-size:14px;color:var(--ink-2);text-align:center}
+.goal__prev{font-size:12.5px;color:var(--ink-3);text-align:center}
+.goals-low{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px}
+.stands{list-style:none;margin:0;padding:4px 16px 14px;display:grid;gap:2px}
+.stands li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.stands li:first-child{border-top:0}
+.stands .i{width:16px;height:16px;flex:none;margin-top:3px;color:var(--orange)}
+.stands p{font-size:14.5px;line-height:1.45}
+.goal-form{display:grid;gap:12px;padding:4px 16px 16px}
+.goal-form label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--ink-2)}
+.goal-form input{min-height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:10px;background:var(--panel-2);color:var(--ink);font:600 16px var(--num)}
+.goal-form input:focus{outline:2px solid var(--orange);outline-offset:1px}
+@media (max-width:900px){.goals-low{grid-template-columns:1fr}.goals{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.goals{grid-template-columns:1fr 1fr;gap:10px}.goal{padding:12px}.goal__c b{font-size:22px}.goal__top h2{font-size:13.5px}.goal__ic{display:none}.goal__t{font-size:13px}}
+@media (max-width:520px){.goal__top{flex-wrap:wrap;gap:6px}.goal__top h2{flex-basis:100%;order:-1}}

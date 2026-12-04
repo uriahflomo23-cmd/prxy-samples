@@ -43,6 +43,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     const delta = Math.round((today() - P(S.anchor)) / DAY);
     if (delta > 0) { NL.shift(S, delta); S.anchor = dkey(today()); }
     S.done = S.done || {};
+    S.goals = S.goals || null;
     importInbox(false);
     save();
   }
@@ -176,6 +177,7 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     { id: 'calls', label: 'Calls', icon: 'phone' },
     { id: 'jobs', label: 'Jobs', crew: 'My jobs', icon: 'cal' },
     { id: 'revenue', label: 'Revenue', icon: 'dollar' },
+    { id: 'goals', label: 'Goals', icon: 'target' },
     { id: 'team', label: 'Team chat', icon: 'chat' },
     { id: 'ask', label: 'Ask AI', icon: 'spark' },
     { id: 'settings', label: 'Settings', icon: 'gear' }
@@ -390,6 +392,77 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
       ${owner ? `<section class="panel lift panel--dark" aria-labelledby="ins-pace"><div class="panel__h"><div><h2 id="ins-pace">This month</h2><p>Compared with last month</p></div></div><div class="panel__b">${ring}</div></section>` : ''}
     </div>`;
   }
+
+  /* ================= GOALS: monthly targets with pace rings ================= */
+  function goalNumbers() {
+    const d = today(), y = d.getFullYear(), m = d.getMonth();
+    const inMonth = (iso, yy, mm) => { if (!iso) return false; const x = P(iso); return x.getFullYear() === yy && x.getMonth() === mm; };
+    const pm = new Date(y, m - 1, 1), py = pm.getFullYear(), pmm = pm.getMonth();
+    const booked = (yy, mm) => S.jobs.filter(j => inMonth(j.bookedAt || (j.date + 'T08:00'), yy, mm));
+    const ai = (yy, mm) => booked(yy, mm).filter(j => ['ai', 'website', 'chat'].includes(j.bookedBy));
+    const leads = (yy, mm) => S.leads.filter(l => inMonth(l.created, yy, mm));
+    return {
+      revenue: { cur: Q.sum(Q.paidIn(y, m)), prev: Q.sum(Q.paidIn(py, pmm)) },
+      jobs: { cur: booked(y, m).length, prev: booked(py, pmm).length },
+      ai: { cur: ai(y, m).length, prev: ai(py, pmm).length },
+      leads: { cur: leads(y, m).length, prev: leads(py, pmm).length }
+    };
+  }
+  const GOALS = [
+    ['revenue', 'Money collected', 'dollar', true],
+    ['jobs', 'Jobs booked', 'cal'],
+    ['ai', 'Booked by AI & website', 'spark'],
+    ['leads', 'New leads', 'users']
+  ];
+  function goalTargets(n) {
+    if (S.goals) return S.goals;
+    const up = (v, step, min) => Math.max(min, Math.ceil(v * 1.1 / step) * step);
+    const cnt = (k, min) => Math.max(min, Math.ceil(n[k].prev * 1.1), n[k].cur + Math.ceil(n[k].cur * 0.6) + 2);
+    return { revenue: up(n.revenue.prev, 500, 5000), jobs: cnt('jobs', 10), ai: cnt('ai', 5), leads: cnt('leads', 10) };
+  }
+  VIEWS.goals = function () {
+    const n = goalNumbers(), t = goalTargets(n), d = today();
+    const dim = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(), dayPct = d.getDate() / dim, left = dim - d.getDate();
+    const wksLeft = Math.max(1, left / 7);
+    const fmt = (k, v) => k === 'revenue' ? money(v) : String(v);
+    const cards = GOALS.map(([k, l, ic, isMoney]) => {
+      const cur = n[k].cur, tg = Math.max(1, +t[k] || 1), pct = Math.min(1, cur / tg), need = Math.max(0, tg - cur);
+      const st = cur >= tg ? ['done', 'Goal hit'] : pct >= dayPct - 0.03 ? ['on', 'On pace'] : ['behind', 'Behind pace'];
+      const perWk = need / wksLeft, perTxt = isMoney ? money(perWk) : (perWk < 1 ? 'about 1' : Math.ceil(perWk));
+      const C = 2 * Math.PI * 15.915, mark = (dayPct * 100).toFixed(1);
+      return `<section class="goal goal--${st[0]}" aria-labelledby="g-${k}">
+        <div class="goal__top"><span class="goal__ic">${ico(ic)}</span><h2 id="g-${k}">${l}</h2><span class="goal__st">${st[1]}</span></div>
+        <div class="goal__ring"><svg viewBox="0 0 42 42" aria-hidden="true"><circle r="15.915" cx="21" cy="21" fill="none" class="goal__track" stroke-width="4"/><circle r="15.915" cx="21" cy="21" fill="none" class="goal__fill" stroke-width="4" stroke-linecap="round" stroke-dasharray="${(pct * 100).toFixed(1)} ${(100 - pct * 100).toFixed(1)}" stroke-dashoffset="25" pathLength="100"/><circle r="15.915" cx="21" cy="21" fill="none" class="goal__pace" stroke-width="5.5" stroke-dasharray="0.6 99.4" stroke-dashoffset="${(25 - mark).toFixed(1)}" pathLength="100"/></svg>
+          <div class="goal__c"><b class="num">${Math.round(pct * 100)}%</b><small>${fmt(k, cur)} of ${fmt(k, tg)}</small></div></div>
+        <p class="goal__t">${cur >= tg ? `Done with ${left} days to spare.` : `${fmt(k, need)} to go. That's ${perTxt} a week for the rest of the month.`}</p>
+        <p class="goal__prev">Last month: ${fmt(k, n[k].prev)}</p>
+      </section>`;
+    }).join('');
+
+    // What stands out (plain words, made from the data)
+    const notes = [];
+    const src = Q.sources(30).filter(r => r.value);
+    if (src[0]) notes.push(`Most new leads came from <b>${esc(src[0].key === 'ai_call' ? 'the AI receptionist' : src[0].label)}</b> (${src[0].value} in the last 30 days).`);
+    const hrs = {}; S.calls.filter(c => P(c.at) >= Q.daysAgo(29)).forEach(c => { const h = P(c.at).getHours(); hrs[h] = (hrs[h] || 0) + 1; });
+    const hb = Object.entries(hrs).sort((a, b) => b[1] - a[1])[0];
+    if (hb) { const h = +hb[0], lab = (h % 12 || 12) + (h < 12 ? ' AM' : ' PM'); notes.push(`Your phone rings most around <b>${lab}</b>. That's when the AI saves you the most.`); }
+    const after = S.calls.filter(c => { const x = P(c.at), h = x.getHours(); return x >= Q.daysAgo(29) && c.outcome !== 'missed' && (h < 7 || h >= 18 || x.getDay() === 0); }).length;
+    if (after) notes.push(`<b>${pl(after, 'call')}</b> came in after hours or on Sunday and still got answered.`);
+    const big = Q.paidIn(d.getFullYear(), d.getMonth()).sort((a, b) => b.amount - a.amount)[0];
+    if (big) notes.push(`Biggest payment this month: <b>${money(big.amount)}</b> from ${esc(big.customer)}.`);
+    const behind = GOALS.filter(([k]) => n[k].cur < (+t[k] || 1) && n[k].cur / (+t[k] || 1) < dayPct - 0.03);
+    notes.push(behind.length ? `Behind on ${behind.map(g => g[1].toLowerCase()).join(' and ')}. Calling back this week's quotes is the fastest fix.` : 'Every goal is on pace or done. Nice month.');
+
+    const form = GOALS.map(([k, l, , isMoney]) => `<label><span>${l}</span><input name="${k}" inputmode="numeric" value="${isMoney ? t[k] : t[k]}" aria-label="${l} goal"></label>`).join('');
+    const mLabel = d.toLocaleDateString('en-US', { month: 'long' });
+    return `<header class="ph"><div><h1>${mLabel} <em class="serif">goals</em></h1><p>${left} days left. The thin mark on each ring shows where you should be by today.</p></div></header>
+      <div class="goals">${cards}</div>
+      <div class="goals-low">
+        <section class="panel" aria-labelledby="so-h"><div class="panel__h"><div><h2 id="so-h">What stands out</h2><p>Written for you from this month's numbers</p></div></div><ul class="stands">${notes.map(x => `<li>${ico('spark')}<p>${x}</p></li>`).join('')}</ul></section>
+        <section class="panel" aria-labelledby="set-h"><div class="panel__h"><div><h2 id="set-h">Set your goals</h2><p>${S.goals ? 'Your numbers' : 'Change any number and save'}</p></div></div>
+          <form class="goal-form" data-form="goals">${form}<button class="btn btn--dark" type="submit">Save goals</button></form></section>
+      </div>`;
+  };
 
   /* ================= TODAY ================= */
   function greet(name) { const h = now().getHours(); return (h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening') + ', <em class="serif">' + esc(first(name)) + '</em>.'; }
@@ -962,6 +1035,9 @@ function demoEmail(role) { const m = NL.TEAM[role === 'owner' ? 0 : 1]; return m
     } else if (f.dataset.form === 'text') {
       e.preventDefault(); const l = Q.lead(f.dataset.id), v = $('#c-text').value.trim(); if (!l || !v) return;
       logLead(l, { type: 'text', text: `You texted: "${v.slice(0, 300)}"`, auto: false }); ui.compose = null; save(); render(); toast('Text logged (demo: nothing was sent)');
+    } else if (f.dataset.form === 'goals') {
+      e.preventDefault(); const g = {}; GOALS.forEach(([k]) => { const v = Math.round(+String(f.elements[k].value).replace(/[^\d.]/g, '')); g[k] = v > 0 ? v : 1; });
+      S.goals = g; save(); render(); toast('Goals saved');
     } else if (f.dataset.form === 'quote') {
       e.preventDefault(); const l = Q.lead(f.dataset.id), v = Math.round(+String($('#c-amt').value).replace(/[^\d.]/g, '')); if (!l || !v) return;
       l.value = v; logLead(l, { type: 'quote', text: 'Quote sent: ' + money(v), auto: false }); l.quoteAt = NL.stamp(now());
