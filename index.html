@@ -16,6 +16,7 @@
 <link rel="stylesheet" href="assets/css/v2.css">
 <link rel="stylesheet" href="assets/css/story.css">
 <link rel="stylesheet" href="assets/css/dark.css">
+<link rel="stylesheet" href="assets/css/extra.css">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__prxyReady)document.documentElement.classList.add('no-reveal')},2500);</script>
 <script type="importmap">
 { "imports": {
@@ -383,6 +384,30 @@
       </div>
     </section>
 
+    <section class="sec" id="parts" aria-labelledby="parts-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker reveal">(Who does what)</span>
+          <h2 class="h2 reveal" id="parts-h">You run jobs. We do the&nbsp;rest.</h2>
+          <p class="reveal">Your part takes about an hour, spread over a week or two.</p>
+        </div>
+        <div class="parts">
+          <div class="part reveal"><span class="tiny">Your part</span><h3>About an hour</h3><ul>
+            <li>A short call so we learn your business, your area and the jobs you want more of.</li>
+            <li>Send your logo and a few photos of your work. No photos? We start with what's on your Google listing.</li>
+            <li>Look at your sample site and tell us what to change.</li>
+          </ul></div>
+          <div class="part ours reveal"><span class="tiny">Our part</span><h3>Everything else</h3><ul>
+            <li>Build your website, written for your trade and your towns.</li>
+            <li>Set up the AI receptionist and the texts that go out to missed callers.</li>
+            <li>Set up your dashboard so every call and lead is in one place.</li>
+            <li>Get you on Google: your Google Business Profile, plus the behind-the-scenes setup that helps Google show your site.</li>
+            <li>Keep it running every month: hosting, edits, check-ups, and a report on calls and leads.</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="pricing" aria-labelledby="price-h">
       <div class="wrap">
         <div class="sec-head">
@@ -470,6 +495,38 @@
             </ul>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="sec" id="payback" aria-labelledby="pb-h">
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="kicker reveal">(Does it pay for itself?)</span>
+          <h2 class="h2 reveal" id="pb-h">What missed calls cost&nbsp;you.</h2>
+          <p class="reveal">Move the sliders to your real numbers. It's simple math, nothing hidden.</p>
+        </div>
+        <div class="pb reveal" data-payback="">
+          <div class="pb-in">
+            <fieldset class="pb-trades">
+              <legend>Your trade</legend>
+              <label><input type="radio" name="trade" value="hvac" checked><span>Heating &amp; AC</span></label>
+              <label><input type="radio" name="trade" value="plumbing"><span>Plumbing</span></label>
+              <label><input type="radio" name="trade" value="roofing"><span>Roofing</span></label>
+              <label><input type="radio" name="trade" value="electrical"><span>Electrical</span></label>
+              <label><input type="radio" name="trade" value="other"><span>Other</span></label>
+            </fieldset>
+            <div class="pb-row"><label for="pb-val">What one job is worth to you <output data-o="val"></output></label><input id="pb-val" type="range" name="val" min="100" max="15000" step="50" value="450"></div>
+            <div class="pb-row"><label for="pb-calls">Calls you miss in a week <output data-o="calls"></output></label><input id="pb-calls" type="range" name="calls" min="0" max="20" step="1" value="3"></div>
+            <div class="pb-row"><label for="pb-rate">How many of those would have booked <output data-o="rate"></output></label><input id="pb-rate" type="range" name="rate" min="10" max="80" step="5" value="30"></div>
+          </div>
+          <div class="pb-out" aria-live="polite">
+            <div class="pb-big"><b data-o="lost">$0</b><span>a month in jobs that could be going to the next company on Google</span></div>
+            <p class="pb-line">That's about <b data-o="jobs">0</b> jobs a month. Our Growth plan is $397 a month, so it pays for itself after <b data-o="need">1 booked job</b>.</p>
+            <p class="pb-fine">An estimate from the numbers you put in, not a promise. The starting job value for each trade is only a guess, so change it to yours.</p>
+            <a class="btn btn-accent" href="#start">Get my free sample site <span class="arrow"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+        <p class="pb-go reveal">See how it works for your trade: <a href="hvac/">Heating &amp; AC</a><a href="plumbing/">Plumbing</a><a href="roofing/">Roofing</a><a href="electrical/">Electrical</a></p>
       </div>
     </section>
 
@@ -674,6 +731,7 @@
 </div>
 
 <script src="assets/js/lead.js" defer></script>
+<script src="assets/js/payback.js" defer></script>
 <script src="assets/js/main.js" defer></script>
 <script src="assets/js/motion.js" defer></script>
 <script src="assets/js/story.js" defer></script>
