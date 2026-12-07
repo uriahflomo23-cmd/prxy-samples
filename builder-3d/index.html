@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sample: 3D home walkthrough for builders | PRXY Designs</title>
+<title>Sample: watch your home get built | PRXY Designs</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Sample builder website: scroll to walk up to a home before it's built. Made by PRXY Designs.">
+<meta name="description" content="Sample builder website: scroll and watch a home go up from bare dirt to move-in ready. Made by PRXY Designs.">
 <style>
 @font-face{font-family:A;src:url(../assets/fonts/archivo-latin-standard-normal.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:I;src:url(../assets/fonts/inter-tight-latin-wght-normal.woff2);font-weight:100 900;font-display:swap}
 :root{--bg:#0d0d0c;--ink:#f1ede4;--mute:#a8a397;--acc:#e8a04a}
 *{margin:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:400 18px/1.55 I,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-.tag{position:fixed;top:14px;left:50%;translate:-50% 0;z-index:5;font:600 12px I;letter-spacing:.12em;text-transform:uppercase;background:#0d0d0ccc;border:1px solid #ffffff22;padding:7px 14px;border-radius:999px;color:var(--mute);backdrop-filter:blur(8px)}
+.tag{white-space:nowrap;position:fixed;top:14px;left:50%;translate:-50% 0;z-index:5;font:600 12px I;letter-spacing:.12em;text-transform:uppercase;background:#0d0d0ccc;border:1px solid #ffffff22;padding:7px 14px;border-radius:999px;color:var(--mute);backdrop-filter:blur(8px)}
 .tag a{color:var(--ink)}
 .scrub{height:520vh;position:relative}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -26,6 +26,7 @@ canvas{width:100%;height:100%;display:block;object-fit:cover}
 .end h2{font:800 clamp(34px,5vw,64px)/1.05 A;letter-spacing:-.025em;margin-bottom:22px;max-width:18ch}
 .end p{color:var(--mute);max-width:56ch;margin-bottom:30px}
 .cta{display:inline-block;background:var(--acc);color:#1a0e02;font:800 17px A;padding:15px 26px;border-radius:999px;text-decoration:none}
+.cta2{display:inline-block;margin-left:18px;color:var(--mute);font-size:16px}
 .fine{color:#6f6b63;font-size:14px;padding:30px clamp(16px,6vw,90px) 50px;border-top:1px solid #ffffff14}
 .fine a{color:inherit}
 .load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px;background:var(--bg);transition:opacity .5s}
@@ -34,23 +35,26 @@ canvas{width:100%;height:100%;display:block;object-fit:cover}
 </head>
 <body>
 <p class="tag">Sample · <a href="../">PRXY Designs</a></p>
-<section class="scrub" aria-label="Walk up to the house as you scroll">
+<section class="scrub" aria-label="Scroll to watch the house get built">
   <div class="stage">
-    <canvas id="c" width="1280" height="720" role="img" aria-label="3D model of a two-story farmhouse with a garage, seen from the street and then up close at the front porch"></canvas>
+    <canvas id="c" width="1280" height="720" role="img" aria-label="A two-story house being built from bare dirt: foundation, framing, roof, siding, then finished with a lawn and driveway"></canvas>
     <div class="shade"></div>
-    <p class="line" data-at="0">See your home <em>before it's built.</em></p>
-    <p class="line" data-at=".34">Walk the lot. Check the view from the street.</p>
-    <p class="line" data-at=".68">Right up to the <em>front door.</em></p>
+    <p class="line" data-at="0">Start with <em>dirt.</em></p>
+    <p class="line" data-at=".2">Foundation. Framing. Every stud.</p>
+    <p class="line" data-at=".45">Trusses up. <em>Roof on.</em></p>
+    <p class="line" data-at=".72">Siding, windows, front door.</p>
+    <p class="line" data-at=".9">Your home. <em>Move-in ready.</em></p>
     <div class="bar" id="bar"></div>
     <div class="load" id="load">Loading the walkthrough…</div>
   </div>
 </section>
 <section class="end">
-  <h2>Your buyers can walk the house from your website.</h2>
-  <p>We turn your plans into a 3D walkthrough that plays as people scroll. It's a page they'll remember, and it gets them to call you instead of the next builder.</p>
-  <a class="cta" href="../#start">Ask about this for your homes</a>
+  <h2>Show buyers their home going up, dirt to done.</h2>
+  <p>We turn your plans into a build you can scroll through. Buyers see exactly what you'd build for them, and they call you instead of the next builder.</p>
+  <a class="cta" href="tel:+17634630767">Call (763) 463-0767</a>
+  <a class="cta2" href="../#start">or ask about it online</a>
 </section>
-<p class="fine">This is a sample made by PRXY Designs. The house is a made-up 3D model, not a real home or a real builder. <a href="../">prxydesigns.com</a> · (763) 463-0767</p>
+<p class="fine">This is a sample made by PRXY Designs. The house is a made-up 3D model, not a real home or a real builder. Textures, sky and trees are free CC0 assets from Poly Haven. <a href="../">prxydesigns.com</a> · (763) 463-0767</p>
 <script>
 (()=>{const N=96,c=document.getElementById('c'),x=c.getContext('2d'),imgs=[],sec=document.querySelector('.scrub'),lines=[...document.querySelectorAll('.line')],bar=document.getElementById('bar');
 let loaded=0,cur=-1;
