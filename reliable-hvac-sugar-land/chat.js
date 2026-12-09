@@ -12,7 +12,7 @@
   .pc-btn{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:60;display:flex;align-items:center;gap:10px;
     padding:12px 18px 12px 14px;border:0;border-radius:999px;background:var(--accent,#8a5a14);color:var(--accent-ink,#fff);font:600 15px/1.2 inherit;font-family:inherit;
     box-shadow:0 10px 30px rgba(0,0,0,.18);cursor:pointer;transition:transform .15s ease}
-  .pc-btn:hover{transform:translateY(-2px)}.pc-btn:active{transform:translateY(0) scale(.98)}
+  .pc-btn{transition:opacity .2s,transform .2s}.pc-btn.pc-away{opacity:0;transform:translateY(12px);pointer-events:none}.pc-btn:hover{transform:translateY(-2px)}.pc-btn:active{transform:translateY(0) scale(.98)}
   .pc-btn:focus-visible,.pc-panel button:focus-visible,.pc-panel input:focus-visible{outline:2px solid var(--ink,#222);outline-offset:2px}
   .pc-dot{width:9px;height:9px;border-radius:50%;background:#3fcf8a;box-shadow:0 0 0 3px rgba(63,207,138,.25)}
   .pc-panel{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 64px);z-index:61;width:min(370px,calc(100vw - 32px));
@@ -55,6 +55,12 @@
   const note = el('p', 'pc-note', 'Sample chat made by PRXY Designs. Nothing you type is sent.');
   panel.append(head, log, form, note);
   document.body.append(panel, btn);
+  // Step aside while a form's send button is on screen, so it never covers it (phones).
+  if ('IntersectionObserver' in window) {
+    const seen = new Set();
+    const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); btn.classList.toggle('pc-away', seen.size > 0 && panel.hidden); }, { rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('form:not(.pc-form) [type=submit], form:not(.pc-form) button:not([type=button])').forEach(b => io.observe(b));
+  }
 
   const say = (who, text) => { const m = el('div', 'pc-m ' + (who === 'bot' ? 'pc-bot' : 'pc-you'), text); log.append(m); log.scrollTop = log.scrollHeight; };
   const bot = (text) => new Promise(res => {
